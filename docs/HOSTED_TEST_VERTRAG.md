@@ -1,5 +1,11 @@
 # Hosted-Testvertrag · Task 011A
 
+## Task 011C · Stand der Teilnehmerfreigabe
+
+Der aktuelle Anbieterabgleich bestätigt alle sechs Migrationen, RLS, RPC-Zugriff, die exakten internen Rückwege und die geschützte Preview. Die beiden öffentlichen App-Werte sind nur für Preview hinterlegt. Die vorhandene öffentliche Projektdomain zeigt auf eine ältere Auslieferung. Eine Teilnehmeradresse und der reale Mailversand sind offen. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+
+Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+
 Der Merge von PR #5 ist manuell als geschützte Preview ausgerollt. Alle sechs Migrationen sind eingespielt. Für das Prüfergebnis der ersten HTTPS-Produktabfrage und der isolierten Konten gilt die aktuelle Hosted-Abnahme. [Abnahmestand](USER_TEST_RELEASE.md)
 
 **Freigabe für Haushaltstests: BLOCKIERT.** Stand der Vorbereitung am 27.11.2026. Die lokale Baseline lässt sich bauen und ihr Gast-Routing funktioniert. Es gibt in diesem Lauf keinen Nachweis für ein dediziertes Hosted-Projekt, eine HTTPS-Auslieferung oder eine zugestellte E-Mail.
