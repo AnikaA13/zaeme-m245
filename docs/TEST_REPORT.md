@@ -1,5 +1,9 @@
 # Prüfbericht
 
+## Task 011C · Stand der Teilnehmerfreigabe
+
+Am 28.11.2026 bestanden die 17 fokussierten Auth-, Scanner- und Proxy-Tests. Die geschützte HTTPS-Preview lieferte intern das Manifest, alle vier Icons und die Produktantworten (bekannt 200 in 1061 ms, unbekannt 404 in 532 ms). Ein frischer Browser ohne Vercel-Zugang landete bei der Vercel-Anmeldung. Es gibt keine neuen Mail- oder Gerätemessungen. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+
 Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
 
 ## Hosted-Abnahme vom 28. November 2026

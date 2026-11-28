@@ -1,5 +1,11 @@
 # zäme 0.1.0 · Technische Freigabeprüfung vom 28. November 2026
 
+## Task 011C · Stand der Teilnehmerfreigabe
+
+**CODE MERGED, RELEASE BLOCKED.** Der geprüfte interne HTTPS-Stand bleibt 123d02b. Für Haushalte gibt es noch keine freigegebene Adresse. Custom SMTP ist ausgeschaltet. Die PO kann Android bereitstellen; ein iPhone für die Prüfung wird noch benötigt. Die folgenden Angaben vom Abschluss 011B bleiben als historischer Nachweis erhalten. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+
+## Historischer Abschluss 011B
+
 **READY FOR CODE MERGE, RELEASE BLOCKED.** Der Code ist bereits in main integriert. Die geschützte interne Preview funktioniert. Für die Einladung von Haushalten fehlen reale E-Mail-Zustellung, Geräteabnahme und der Entscheid der Projektgruppe über Teilnehmerzugang und Datenaufbewahrung.
 
 | Freigabepunkt               | Beleg                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |

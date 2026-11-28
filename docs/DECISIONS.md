@@ -1,5 +1,9 @@
 # Technische Entscheidungen
 
+## Task 011C · Stand der Teilnehmerfreigabe
+
+Die PO verantwortet Code und Produkt und hat die Wahl des nächsten Zugangsschritts delegiert. Codex verwendete für die HTTP-Nachprüfung einen auf die bestehende Preview begrenzten Kurzzeitlink und widerrief ihn direkt danach. Die öffentliche Schulprojektdomain, der Mailversand und der Beginn der Einladungen sind weiterhin eigene Freigaben. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+
 Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
 
 Nach ERR_MODULE_NOT_FOUND im Vercel-Laufzeitprotokoll verwendet der relative Function-Import die ESM-Ausgabeendung .js. Die fachliche EAN-Validierung bleibt gemeinsam mit dem Browsercode. [Abnahmestand](USER_TEST_RELEASE.md)

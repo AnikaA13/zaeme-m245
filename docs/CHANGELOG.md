@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## Task 011C · Stand der Teilnehmerfreigabe
+
+Technische Abnahme aktualisiert: Anbieterzustand, anonymer Einstieg, 17 Fokustests und neun geschützte HTTPS-Ressourcen geprüft. Zwei physische Geräteprotokolle, gemeinsames Synchronisationsblatt und Mailprotokoll vorbereitet. Es gab keine Änderung an Anwendung, Datenbank oder Deployment. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+
 Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
 
 Der serverseitige EAN-Import verwendet den kompilierten JavaScript-Modulpfad. Die vier Browser mit realem Hosted-Backend und die erste geschützte Preview sind dokumentiert. [Abnahmestand](USER_TEST_RELEASE.md)
