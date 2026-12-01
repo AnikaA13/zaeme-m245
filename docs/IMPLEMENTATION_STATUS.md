@@ -1,10 +1,14 @@
 # Nachweis je Anforderung
 
-## Task 011C · Stand der Teilnehmerfreigabe
+## F01 · Änderung per 1. Dezember 2026
+
+Die aktuellen Kriterien AK01.1 und AK01.2 verwenden Benutzername, Passwort und Einmal-Rettungscode. Der Mailversand aus früheren Matrizen gehört zur abgelösten Ausführung. Haushaltseinladungen und Freigaben für physische Geräte bleiben unverändert.
+
+## Historischer Abnahmestand 011C vom 28. November
 
 F01: Reale gehostete Anmeldung historisch geprüft, Zustellung von Bestätigung und Recovery ausstehend. F04: Desktop-Mehrpersonenlauf belegt, Synchronisation zwischen physischen Geräten offen. F06 und F15: HTTPS-Funktion, PWA-Ressourcen und Kameraregeln erneut geprüft, beide physischen Scanserien und Installationen offen. Der Bewertungsstand G01–G08 bleibt offen. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
 
 F02–F05, F07–F10, F17 und F19 haben technische Nachweise gegen das echte Hosted-Backend. F06 ist auf der ersten Vercel-Preview wegen HTTP 500 blockiert. F01 wartet auf realen Mailversand, F11 und F15 auf die Geräteabnahme. [Abnahmestand](USER_TEST_RELEASE.md)
 

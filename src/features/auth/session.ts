@@ -8,7 +8,6 @@ type Snapshot = {
   phase: 'initial' | 'guest' | 'loading' | 'ready' | 'error' | 'config';
   user: string | null;
   account: Account | null;
-  recovery: boolean;
   callbackError: boolean;
   notice: string;
   epoch: number;
@@ -19,7 +18,6 @@ let state: Snapshot = {
   phase: 'initial',
   user: null,
   account: null,
-  recovery: false,
   callbackError: false,
   notice: '',
   epoch: 0,
@@ -45,7 +43,6 @@ let flight: Promise<void> | null = null;
 let generation: string | null = null;
 let scopeRevision = 0;
 let loggingOut = false;
-let recoveryUser: string | null = null;
 export const operations = new Operations();
 function invalidate() {
   scopeRevision++;
@@ -157,7 +154,6 @@ function accept(next: Session | null) {
   if (previous && previous !== id) intent.clear();
   session = id ? next : null;
   if (id) intent.bind(id, next?.user.email);
-  if (recoveryUser !== id) recoveryUser = null;
   const localOnly = !id && sessionStorage.getItem('zaeme-local-logout') === '1';
   sessionStorage.removeItem('zaeme-local-logout');
   const notice = localOnly
@@ -171,17 +167,12 @@ function accept(next: Session | null) {
     phase: id ? 'loading' : 'guest',
     checkingConnection: false,
     account: null,
-    recovery: !!id && recoveryUser === id,
     notice,
   });
   if (id)
     setTimeout(() => {
       if (state.user === id) void refresh();
     }, 0);
-}
-export function completeRecovery() {
-  recoveryUser = null;
-  update({ recovery: false, notice: 'Dein neues Passwort ist gespeichert.' });
 }
 export function dismissCallback() {
   update({ callbackError: false });
@@ -195,11 +186,9 @@ export async function logout() {
   clear();
   intent.clear();
   session = null;
-  recoveryUser = null;
   update({
     user: null,
     account: null,
-    recovery: false,
     phase: 'initial',
     epoch: state.epoch + 1,
     notice: '',
@@ -237,24 +226,8 @@ export async function startSession() {
     return;
   }
   if (callback) {
-    intent.restore();
-    try {
-      if (!callback.code) throw new Error();
-      const { data, error } = await client.auth.exchangeCodeForSession(
-        callback.code,
-      );
-      if (error || !data.session) throw new Error();
-      if (callback.recovery) {
-        if (!('redirectType' in data) || data.redirectType !== 'recovery')
-          throw new Error();
-        recoveryUser = data.session.user.id;
-      } else if ('redirectType' in data && data.redirectType === 'recovery')
-        throw new Error();
-      accept(data.session);
-    } catch {
-      intent.clear();
-      update({ callbackError: true });
-    }
+    intent.clear();
+    update({ callbackError: true });
   }
   const { data } = client.auth.onAuthStateChange((event, s) => {
     accept(s);

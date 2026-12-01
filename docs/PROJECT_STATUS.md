@@ -1,10 +1,14 @@
 # Projektstand
 
-## Task 011C · Stand der Teilnehmerfreigabe
+## Dauerhafter Benutzerzugang · 1. Dezember 2026
+
+Die PO hat für sämtliche zäme-Versionen Benutzername und Passwort gewählt. Beim lesenden Abgleich vor der Umstellung hatte das Hosted-Testprojekt null Konten. Die Mail-Abnahme aus 011C ist für den neuen Stand abgelöst. Geräteprüfungen, Teilnehmerzugang, Meldeweg und Aufbewahrungsentscheid bleiben eigene Freigaben.
+
+## Historischer Abnahmestand 011C vom 28. November
 
 **CODE MERGED, RELEASE BLOCKED.** Die letzte Prüfung bestätigt die interne Auslieferung. Für die Freigabe fehlen Teilnehmerzugang, realer Mailversand, Android-/iPhone-Abnahme und die betrieblichen Entscheide vor den Einladungen. Die PO hat ein Android-Handy. Das iPhone kann für die Prüfung ausgeliehen werden. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
 
 PR #5 und der main-Build sind grün. Die geschützte Preview startet, alle sechs Hosted-Migrationen und die technische Datenisolation sind verifiziert. Der erste HTTPS-Produktabruf scheiterte beim Laden des Moduls. [Abnahmestand](USER_TEST_RELEASE.md)
 

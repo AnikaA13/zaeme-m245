@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## Benutzerkonten · 1. Dezember 2026
+
+Registrierung, Login und Passwortwiederherstellung erfolgen ohne Postfach. Die Migration 20261201000100 ergänzt private Nachweise für Rettungscodes und Versuchslimits. Die serverseitige Kontofunktion verwendet die Supabase-Admin-API für die beiden festgelegten Vorgänge.
+
 ## Task 011C · Stand der Teilnehmerfreigabe
 
 Technische Abnahme aktualisiert: Anbieterzustand, anonymer Einstieg, 17 Fokustests und neun geschützte HTTPS-Ressourcen geprüft. Zwei physische Geräteprotokolle, gemeinsames Synchronisationsblatt und Mailprotokoll vorbereitet. Es gab keine Änderung an Anwendung, Datenbank oder Deployment. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)

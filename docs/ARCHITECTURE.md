@@ -1,6 +1,10 @@
 # Architektur
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+## Kontofunktion für Benutzername und Passwort
+
+POST /api/account akzeptiert die Aktionen register und recover. Die geschützte Vercel-Preview beherbergt diese Funktion neben api/product. Bei der Anmeldung nutzt die App direkt Supabase Auth mit einer reservierten, nicht zustellbaren Kennung. Anmeldung und Wiederherstellung benötigen kein SMTP. Für lokale Vite-Aufrufe lädt nur die Server-Middleware den vertraulichen Schlüssel.
+
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
 
 Vercel kompiliert die TypeScript-Function zu einem ES-Modul. Ihr relativer EAN-Import adressiert die JavaScript-Ausgabedatei. Der Node-Test führt das emittierte Modul ohne Vite aus. [Abnahmestand](USER_TEST_RELEASE.md)
 
@@ -28,7 +32,7 @@ Der Browser schreibt über eine explizite Liste öffentlicher Haushalts- und Vor
 
 ## Browseranwendung ab Task 006
 
-React Router führt Gäste auf `/welcome`, `/auth/login`, `/auth/register`, `/auth/confirm` und `/auth/forgot-password`. Das SDK verwaltet die Sitzung. Bei PKCE verarbeitet die Anwendung genau einen Code über `exchangeCodeForSession`. Die automatische URL-Erkennung ist ausgeschaltet. Der Browser entfernt Query und Fragment vor dem Austausch. Nur der vom SDK beim erfolgreichen Austausch bestätigte Recovery-Vorgang öffnet das Passwortformular für das zugehörige Konto. Nach Neuladen dieses Formulars braucht es einen neuen Link. [Supabase PKCE](https://supabase.com/docs/guides/auth/sessions/pkce-flow)
+React Router führt Gäste auf `/welcome`, `/auth/login`, `/auth/register` und `/auth/forgot-password`. Das SDK verwaltet die Sitzung. Alte Auth-Rückwege entfernen URL-Parameter und zeigen eine ungültige Verknüpfung an. Die aktuelle App verarbeitet keine Mail-Links.
 
 `/profile/setup` legt den Anzeigenamen mit Version 0 an. `/` zeigt nach abgeschlossener Zugangsprüfung das Onboarding oder den persönlichen Start. `/household/create`, `/join` und `/household` verwenden die generierten Typen. Der Client liest zuerst das eigene Profil und die eigene Mitgliedschaft, anschliessend den autorisierten Haushalt mit eingebetteten Mitgliedern und Anzeigenamen. Die bestätigte Rolle stammt aus dem Vergleich mit dem gelesenen Owner. Fehler unterbrechen den Zugriff bis zur erfolgreichen Wiederholung.
 
@@ -38,7 +42,7 @@ Eine Einladungsabsicht bleibt im RAM. Für die Rückkehr aus einer Bestätigungs
 
 ## Freigabe für gehostete Authentifizierung
 
-**NOT RUN.** Vor einer kontrollierten HTTPS-Abnahme sind folgende Schritte erforderlich.
+**Historischer Prüfauftrag vor 011B.** Vor einer kontrollierten HTTPS-Abnahme sind folgende Schritte erforderlich.
 
 1. Separates Supabase-Testprojekt anlegen. PostgreSQL-Version, Berechtigungen der Migrationsrolle und tatsächlich exponierte Data-API-Schemas prüfen. Migrationen und Autorisierungstests dort ausführen.
 2. E-Mail-Bestätigung aktivieren, Passwortminimum auf acht Zeichen abstimmen und Rate-Limits passend zum Testbetrieb setzen. SMTP-Anbieter, Absenderdomain und Zustellbarkeit prüfen.

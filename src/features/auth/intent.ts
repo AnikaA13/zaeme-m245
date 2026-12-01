@@ -35,31 +35,9 @@ export const intent = {
       sessionStorage.removeItem(key);
     }
   },
-  forEmail(email: string) {
+  expectAccount(identifier: string) {
     const i = this.get();
-    if (i) {
-      i.email = email.trim().toLowerCase();
-      sessionStorage.setItem(key, JSON.stringify(i));
-    }
-  },
-  restore() {
-    const raw = sessionStorage.getItem(key);
-    sessionStorage.removeItem(key);
-    if (!raw) return;
-    try {
-      const i = JSON.parse(raw);
-      if (
-        (i.purpose === 'create' || i.purpose === 'join') &&
-        typeof i.email === 'string' &&
-        typeof i.token === 'string' &&
-        (!i.token || validToken(i.token)) &&
-        i.until > Date.now() &&
-        i.until <= Date.now() + lifetime
-      )
-        current = i;
-    } catch {
-      /* Veralteten Eintrag verwerfen. */
-    }
+    if (i) i.email = identifier.toLowerCase();
   },
   clear() {
     current = null;
@@ -73,15 +51,7 @@ export function captureEntry(url: URL) {
     intent.set('join', validToken(value) ? value : '');
   }
   if (path === '/auth/callback' || path === '/auth/reset-password') {
-    const codes = url.searchParams.getAll('code');
-    const valid =
-      codes.length === 1 &&
-      [...url.searchParams.keys()].every((k) => k === 'code') &&
-      (!url.hash || url.hash === '#' || url.hash === '#_');
-    return {
-      code: valid ? codes[0] : '',
-      recovery: path === '/auth/reset-password',
-    };
+    return true;
   }
-  return null;
+  return false;
 }

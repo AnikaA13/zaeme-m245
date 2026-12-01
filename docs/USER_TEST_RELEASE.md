@@ -1,6 +1,10 @@
 # zäme 0.1.0 · Technische Freigabeprüfung vom 28. November 2026
 
-## Task 011C · Stand der Teilnehmerfreigabe
+## Teilnahme mit Benutzername und Passwort
+
+Nach Freigabe den privat erhaltenen Link öffnen. Über «Konto erstellen» einen freien Benutzernamen und mindestens acht Zeichen für das Passwort wählen. «Weiter» antippen, den angezeigten Rettungscode privat speichern und die Kontoerstellung bestätigen. Anschliessend einen Anzeigenamen setzen. Eine Person erstellt den Haushalt; die anderen treten mit der Haushaltseinladung bei. Bei vergessenem Passwort «Passwort vergessen?» wählen und den bisherigen Rettungscode verwenden. Der dabei ausgegebene neue Code ersetzt den alten. Für diese Version wird kein Postfach benötigt. Die untenstehenden Mailprüfungen sind historische Befunde.
+
+## Historischer Abnahmestand 011C vom 28. November
 
 **CODE MERGED, RELEASE BLOCKED.** Der geprüfte interne HTTPS-Stand bleibt 123d02b. Für Haushalte gibt es noch keine freigegebene Adresse. Custom SMTP ist ausgeschaltet. Die PO kann Android bereitstellen; ein iPhone für die Prüfung wird noch benötigt. Die folgenden Angaben vom Abschluss 011B bleiben als historischer Nachweis erhalten. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
 

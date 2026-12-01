@@ -182,8 +182,7 @@ describe('Einladungsabsicht', () => {
     expect(intent.get()).toBeNull();
     captureEntry(new URL('https://app.test/join#invite=' + 'A'.repeat(43)));
     expect(intent.get()?.token).toHaveLength(43);
-    intent.forEmail('A@B.CH');
-    intent.restore();
+    intent.expectAccount('A@B.CH');
     expect(sessionStorage.length).toBe(0);
     intent.bind('u', 'a@b.ch');
     expect(intent.get()?.user).toBe('u');
@@ -194,8 +193,7 @@ describe('Einladungsabsicht', () => {
     vi.useFakeTimers();
     try {
       intent.set('create');
-      intent.forEmail('a@b.ch');
-      intent.restore();
+      intent.expectAccount('a@b.ch');
       intent.bind('u', 'b@b.ch');
       expect(intent.get()).toBeNull();
       intent.set('join');
@@ -209,11 +207,10 @@ describe('Einladungsabsicht', () => {
     expect(
       captureEntry(
         new URL('https://app.test/auth/reset-password?type=recovery'),
-      )?.code,
-    ).toBe('');
+      ),
+    ).toBe(true);
     expect(
-      captureEntry(new URL('https://app.test/auth/callback?code=a&next=/'))
-        ?.code,
-    ).toBe('');
+      captureEntry(new URL('https://app.test/auth/callback?code=a&next=/')),
+    ).toBe(true);
   });
 });

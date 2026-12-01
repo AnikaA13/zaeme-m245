@@ -26,10 +26,11 @@ assert.equal(stack.MAILPIT_URL ?? stack.INBUCKET_URL, mail);
 process.env.VITE_SUPABASE_URL = api;
 process.env.VITE_SUPABASE_PUBLISHABLE_KEY =
   stack.PUBLISHABLE_KEY || stack.ANON_KEY;
-const run = randomUUID(),
+process.env.SUPABASE_SECRET_KEY = stack.SECRET_KEY || stack.SERVICE_ROLE_KEY;
+const run = randomUUID().slice(0, 12),
   password = randomBytes(18).toString('hex');
-const address = (n) => 'task006-' + run + '-' + n + '@example.invalid';
-const messages = new Set();
+const handle = (n) => 'tt-' + run + '-' + n.toLowerCase();
+const codes = new Map();
 let browser,
   mobileBrowser,
   server,
@@ -57,59 +58,24 @@ const button = (p, name) => p.getByRole('button', { name, exact: true });
 const link = (p, name) => p.getByRole('link', { name, exact: true });
 const heading = (p, name) =>
   p.getByRole('heading', { name, exact: true }).waitFor();
-async function fillAuthEmail(p, title, email) {
-  // Die drei Auth-Formulare haben gleich beschriftete E-Mail-Felder.
+async function fillUsername(p, title, username) {
   await heading(p, title);
-  await p.getByLabel('E-Mail-Adresse').fill(email);
+  await p.getByLabel('Benutzername').fill(username);
 }
-async function mailLink(email, kind, skip = new Set()) {
-  for (let i = 0; i < 40; i++) {
-    const result = await fetch(
-      mail + '/api/v1/search?query=' + encodeURIComponent('to:' + email),
-    );
-    for (const m of (await result.json()).messages ?? []) {
-      if (skip.has(m.ID)) continue;
-      const data = await (await fetch(mail + '/api/v1/message/' + m.ID)).json();
-      messages.add(m.ID);
-      for (const match of data.Text.matchAll(/https?:\/\/[^\s<>")]+/g)) {
-        const url = new URL(match[0].replaceAll('&amp;', '&'));
-        if (
-          url.origin === api &&
-          url.pathname === '/auth/v1/verify' &&
-          url.searchParams.get('type') === kind
-        )
-          return url.href;
-      }
-    }
-    await wait(250);
-  }
-  throw new Error();
+async function saveCode(p) {
+  await button(p, 'Weiter').click();
+  const code = await p.getByLabel('Neuer Rettungscode').inputValue();
+  assert.match(code, /^(?:[0-9A-F]{5}-){7}[0-9A-F]{5}$/);
+  await p.getByRole('checkbox').check();
+  return code;
 }
 async function register(p, n) {
   await link(p, 'Konto erstellen').click();
-  await fillAuthEmail(p, 'Konto erstellen', address(n));
+  await fillUsername(p, 'Konto erstellen', handle(n));
   if (n === 'Anna') await layout(p);
   await p.getByLabel('Passwort', { exact: true }).fill(password);
-  const [signup] = await Promise.all([
-    p.waitForResponse(
-      (r) =>
-        r.url().startsWith(api + '/auth/v1/signup') &&
-        r.request().method() === 'POST',
-    ),
-    button(p, 'Konto erstellen').click(),
-  ]);
-  assert.equal(signup.status(), 200, 'Registrierung über GoTrue');
-  await heading(p, 'E-Mail bestätigen');
-  const skip = new Set();
-  if (n === 'Anna') {
-    await mailLink(address(n), 'signup');
-    for (const id of messages) skip.add(id);
-    await p
-      .getByRole('button', { name: 'Erneut senden', exact: true })
-      .click({ timeout: 45000 });
-    await p.getByText(/Falls eine Bestätigung aussteht/).waitFor();
-  }
-  await p.goto(await mailLink(address(n), 'signup', skip));
+  codes.set(n, await saveCode(p));
+  await button(p, 'Konto erstellen').click();
   await heading(p, 'Wie heisst du?');
   if (n === 'Anna') await layout(p);
   assert.equal(new URL(p.url()).search + new URL(p.url()).hash, '');
@@ -118,7 +84,7 @@ async function register(p, n) {
 }
 async function login(p, n, pw = password) {
   await p.goto(origin + '/auth/login');
-  await fillAuthEmail(p, 'Anmelden', address(n));
+  await fillUsername(p, 'Anmelden', handle(n));
   await p.getByLabel('Passwort', { exact: true }).fill(pw);
   await button(p, 'Anmelden').click();
 }
@@ -168,7 +134,7 @@ try {
       ' ' +
       process.arch,
   );
-  await step('A Registrierung und Bestätigung', async () => {
+  await step('A Registrierung und persönlicher Rettungscode', async () => {
     a = await page();
     await a.goto(origin);
     await heading(a, 'Gemeinsam alles im Blick.');
@@ -335,7 +301,7 @@ try {
         ]);
         await signOut(tab);
         await link(tab, 'Anmelden').click();
-        await fillAuthEmail(tab, 'Anmelden', address('Dani'));
+        await fillUsername(tab, 'Anmelden', handle('Dani'));
         await tab.getByLabel('Passwort', { exact: true }).fill(password);
         await button(tab, 'Anmelden').click();
         await tab.getByText('Euer Vorrat ist noch leer.').waitFor();
@@ -417,7 +383,11 @@ try {
       },
       { times: 1 },
     );
-    await b.evaluate(() => window.dispatchEvent(new Event('focus')));
+    // Ein laufender Refresh darf den gezielt zurückgehaltenen Lesezugriff nicht verschlucken.
+    await b.evaluate(async () => {
+      const { refresh } = await import('/src/features/auth/session.ts');
+      void refresh(true);
+    });
     await Promise.race([
       intercepted,
       wait(8000).then(() => {
@@ -427,7 +397,7 @@ try {
     try {
       await signOut(b);
       await link(b, 'Anmelden').click();
-      await fillAuthEmail(b, 'Anmelden', address('Dani'));
+      await fillUsername(b, 'Anmelden', handle('Dani'));
       await b.getByLabel('Passwort', { exact: true }).fill(password);
       await button(b, 'Anmelden').click();
       await heading(b, 'Dein Haushalt');
@@ -445,21 +415,13 @@ try {
     await signOut(b);
     await link(b, 'Anmelden').click();
     await link(b, 'Passwort vergessen?').click();
-    await fillAuthEmail(b, 'Passwort vergessen?', address('Bea'));
-    await button(b, 'Link anfordern').click();
-    await b
-      .getByRole('status')
-      .filter({ hasText: 'Post' })
-      .or(b.getByText(/Falls ein Konto/))
-      .first()
-      .waitFor();
-    await b.goto(await mailLink(address('Bea'), 'recovery'));
-    await heading(b, 'Neues Passwort setzen');
-    assert.equal(new URL(b.url()).search + new URL(b.url()).hash, '');
+    await fillUsername(b, 'Passwort vergessen?', handle('Bea'));
+    await b.getByLabel('Bisheriger Rettungscode').fill(codes.get('Bea'));
     await layout(b);
     const changed = randomBytes(20).toString('hex');
     await b.getByLabel('Neues Passwort', { exact: true }).fill(changed);
-    await b.getByLabel('Passwort bestätigen', { exact: true }).fill(changed);
+    const previousCode = codes.get('Bea');
+    codes.set('Bea', await saveCode(b));
     await button(b, 'Passwort speichern').click();
     await heading(b, 'Dein Haushalt');
     await signOut(b);
@@ -467,6 +429,17 @@ try {
     await b.getByRole('alert').filter({ hasText: 'stimmen nicht' }).waitFor();
     await login(b, 'Bea', changed);
     await heading(b, 'Dein Haushalt');
+    // Derselbe Rettungscode bleibt auch in einer frischen Sitzung verbraucht.
+    const replay = await b.request.post(origin + '/api/account', {
+      data: {
+        action: 'recover',
+        username: handle('Bea'),
+        password,
+        nextCode: randomBytes(20).toString('hex'),
+        recoveryCode: previousCode,
+      },
+    });
+    assert.equal(replay.status(), 400);
     await b.goto(origin + '/auth/reset-password?type=recovery');
     await heading(b, 'Link nicht mehr gültig');
     assert.equal(
@@ -545,7 +518,7 @@ try {
       ]);
       await signOut(p);
       await link(p, 'Anmelden').click();
-      await fillAuthEmail(p, 'Anmelden', address('Dani'));
+      await fillUsername(p, 'Anmelden', handle('Dani'));
       await p.getByLabel('Passwort', { exact: true }).fill(password);
       await button(p, 'Anmelden').click();
       await heading(p, 'Dein Haushalt');
@@ -564,83 +537,102 @@ try {
     );
     assert.equal(new URL(p.url()).pathname, '/');
   });
+  await step('Frühere Mailrückwege bleiben ohne Wirkung', async () => {
+    for (const path of ['/auth/callback', '/auth/reset-password']) {
+      const tab = await page();
+      await tab.goto(origin + path + '?code=ungueltig');
+      await heading(tab, 'Link nicht mehr gültig');
+      assert.equal(new URL(tab.url()).search, '');
+      assert.equal(await button(tab, 'Abmelden').count(), 0);
+      await tab.context().close();
+    }
+  });
   await step(
-    'PKCE – vertauschte Callback-Routen, fehlender Verifier und verbrauchter Link',
+    'Rettungscode an das richtige Konto gebunden und nur einmal einlösbar',
     async () => {
-      for (const recovery of [false, true]) {
-        const p = await page();
-        const email = address(recovery ? 'Anna' : 'Callback');
-        await p.goto(
-          origin + (recovery ? '/auth/forgot-password' : '/auth/register'),
+      const request = (username, recoveryCode, newPassword, nextCode) =>
+        a.request.post(origin + '/api/account', {
+          data: {
+            action: 'recover',
+            username,
+            password: newPassword,
+            recoveryCode,
+            nextCode,
+          },
+        });
+      const next = () => randomBytes(20).toString('hex');
+      const denied = await request(
+        handle('Anna'),
+        codes.get('Bea'),
+        next(),
+        next(),
+      );
+      assert.equal(denied.status(), 400);
+      const variants = [0, 1].map(() => ({ password: next(), code: next() }));
+      const results = await Promise.all(
+        variants.map((v) =>
+          request(handle('Cora'), codes.get('Cora'), v.password, v.code),
+        ),
+      );
+      assert.equal(
+        results.filter((result) => result.status() === 200).length,
+        1,
+      );
+      for (const [index, v] of variants.entries()) {
+        const result = await a.request.post(
+          api + '/auth/v1/token?grant_type=password',
+          {
+            headers: { apikey: process.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+            data: {
+              email: handle('Cora') + '@login.zaeme.invalid',
+              password: v.password,
+            },
+          },
         );
-        await fillAuthEmail(
-          p,
-          recovery ? 'Passwort vergessen?' : 'Konto erstellen',
-          email,
-        );
-        if (!recovery)
-          await p.getByLabel('Passwort', { exact: true }).fill(password);
-        await button(
-          p,
-          recovery ? 'Link anfordern' : 'Konto erstellen',
-        ).click();
-        if (recovery) await p.getByText(/Falls ein Konto/).waitFor();
-        else await heading(p, 'E-Mail bestätigen');
-        const url = await mailLink(email, recovery ? 'recovery' : 'signup');
-        const response = await fetch(url, { redirect: 'manual' });
-        const callback = new URL(response.headers.get('location'));
-        assert.equal(callback.origin, origin);
-        assert.equal(
-          callback.pathname,
-          recovery ? '/auth/reset-password' : '/auth/callback',
-        );
-        assert.ok(callback.searchParams.get('code'));
-        const invalid = async (tab, url) => {
-          await tab.goto(url);
-          await heading(tab, 'Link nicht mehr gültig');
-          assert.equal(
-            await tab.getByLabel('Neues Passwort', { exact: true }).count(),
-            0,
-          );
-          assert.equal(new URL(tab.url()).search + new URL(tab.url()).hash, '');
-        };
-        const fresh = await page();
-        await invalid(fresh, callback.href);
-        callback.pathname = recovery
-          ? '/auth/callback'
-          : '/auth/reset-password';
-        // Für die Routenprüfung muss der echte Austausch erfolgreich sein.
-        const exchange = p.waitForResponse(
-          (r) =>
-            r.url().startsWith(api + '/auth/v1/token?grant_type=pkce') &&
-            r.request().method() === 'POST',
-        );
-        await invalid(p, callback.href);
-        assert.equal((await exchange).status(), 200);
-        await invalid(fresh, url);
+        assert.equal(result.ok(), results[index].status() === 200);
       }
+      const duplicate = await a.request.post(origin + '/api/account', {
+        data: {
+          action: 'register',
+          username: handle('Anna').toUpperCase(),
+          password,
+          nextCode: next(),
+        },
+      });
+      assert.equal(duplicate.status(), 409);
+      const mailbox = await fetch(
+        mail +
+          '/api/v1/search?query=' +
+          encodeURIComponent('to:' + handle('Anna') + '@login.zaeme.invalid'),
+      );
+      assert.equal((await mailbox.json()).messages.length, 0);
     },
   );
   await step('Kontowechsel während einer echten Registrierung', async () => {
     const p = await page();
     await p.goto(origin + '/auth/register');
-    const email = address('Kontowechsel');
-    await fillAuthEmail(p, 'Konto erstellen', email);
+    const username = handle('Kontowechsel');
+    await fillUsername(p, 'Konto erstellen', username);
     await p.getByLabel('Passwort', { exact: true }).fill(password);
+    await saveCode(p);
+    const persisted = Promise.withResolvers();
+    const released = Promise.withResolvers();
     const gate = Promise.withResolvers();
     await p.route(
-      '**/auth/v1/signup*',
+      '**/api/account',
       async (route) => {
         const response = await route.fetch();
+        persisted.resolve(response.status());
         await gate.promise;
-        await route.fulfill({ response });
+        try {
+          await route.fulfill({ response });
+        } catch {
+          // Beim Sitzungswechsel bricht die App den alten Fetch ab.
+        } finally {
+          released.resolve();
+        }
       },
       { times: 1 },
-    );
-    const completed = p.waitForResponse(
-      (r) =>
-        r.url().startsWith(api + '/auth/v1/signup') &&
-        r.request().method() === 'POST',
     );
     const visited = [];
     p.on('framenavigated', (frame) => {
@@ -648,20 +640,21 @@ try {
     });
     try {
       await button(p, 'Konto erstellen').click();
-      await mailLink(email, 'signup');
+      assert.equal(await persisted.promise, 200);
       const secondTab = await p.context().newPage();
       await login(secondTab, 'Dani');
       await heading(p, 'Dein Haushalt');
     } finally {
       gate.resolve();
     }
-    assert.equal((await completed).status(), 200);
+    await released.promise;
     await p.getByText('Anzeigenamen bearbeiten', { exact: true }).click();
     assert.equal(
       await p.getByLabel('Anzeigename', { exact: true }).inputValue(),
       'Dani',
     );
-    assert.ok(!visited.includes('/auth/confirm'));
+    assert.ok(!visited.includes('/profile/setup'));
+    assert.equal(await p.getByLabel('Neuer Rettungscode').count(), 0);
   });
 } catch (error) {
   // Playwright-Fehler können URLs und Eingabewerte enthalten. Nur sichere Diagnose ausgeben.
@@ -688,9 +681,9 @@ try {
   localStatus();
   checkBindings();
   const ids =
-    "select id from auth.users where email like 'task006-" +
+    "select id from auth.users where email like 'tt-" +
     run +
-    "-%@example.invalid'";
+    "-%@login.zaeme.invalid'";
   sql(
     'begin; delete from public.households where owner_id in (' +
       ids +
@@ -698,14 +691,6 @@ try {
       ids +
       '); commit;',
   );
-  for (const id of messages) {
-    const r = await fetch(mail + '/api/v1/messages', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ IDs: [id] }),
-    });
-    assert.ok(r.ok);
-  }
   assert.equal(sql('select count(*) from (' + ids + ') u'), '0');
   console.log('Testkonten bereinigt.');
 }

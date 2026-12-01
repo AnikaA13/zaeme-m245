@@ -10,7 +10,7 @@ import { operationId } from './fixtures.mjs';
 import { api, browserPort, localStatus } from './local.mjs';
 
 test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel', async (t) => {
-  const f = apiFixture(t);
+  const f = apiFixture(t, true);
   const user = await f.profiled('PWA-Test');
   f.success(
     await f.rpc(user, 'create_household', {
@@ -87,7 +87,7 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
     );
   }
   await page.goto(origin + '/auth/login');
-  await page.getByLabel('E-Mail-Adresse').fill(user.email);
+  await page.getByLabel('Benutzername').fill(user.email.split('@')[0]);
   await page.getByLabel('Passwort', { exact: true }).fill(user.password);
   await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
   await page

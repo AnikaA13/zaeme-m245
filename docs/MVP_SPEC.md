@@ -90,8 +90,8 @@ Alle Kriterien sind Soll-Kriterien, keine Aussage über bereits erfolgte Umsetzu
 
 **Story:** Als Mitglied möchte ich ein persönliches Konto, um auf meinem Gerät auf unseren Haushalt zuzugreifen.
 
-- AK01.1 Registrierung, Anmeldung und Abmeldung mit E-Mail/Passwort über Supabase Auth funktionieren; ggf. E-Mail-Verifikation und Weiterleitung sind konfiguriert.
-- AK01.2 Falsche Daten erzeugen verständliche Fehler; Passwort-Zurücksetzung funktioniert über konfigurierten Link.
+- AK01.1 Registrierung und Anmeldung verwenden dauerhaft Benutzername und Passwort. Supabase Auth verwaltet Passwort und Sitzung. Eine persönliche Mailadresse und der Versand von Nachrichten entfallen.
+- AK01.2 Falsche Daten erzeugen verständliche Fehler. Ein privat gespeicherter Rettungscode ermöglicht eine einmalige Passwort-Zurücksetzung. Dabei erhält das Konto einen neuen Rettungscode.
 - AK01.3 Gültige Sitzung bleibt beim Neuladen bestehen.
 - AK01.4 Nicht angemeldete Personen können keine Haushaltsdaten lesen/schreiben.
 - AK01.5 Nach Logout werden private Daten und Query-Caches gelöscht, Subscriptions beendet.
@@ -254,7 +254,7 @@ Push erfordert serverseitig geplanten Versand, sichere Subscription-Verwaltung u
 | ID   | Anforderung/Abnahme                                                                                                                                                       | Prio |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
 | NF01 | RLS auf allen privaten Tabellen; direkte fremde SELECT/INSERT/UPDATE/DELETE und RPC-Zugriffe abgelehnt.                                                                   | P0   |
-| NF02 | Datenminimierung: E-Mail, Anzeigename, notwendige Haushaltsdaten; keine Kamerabilder, keine Secrets/PII in Logs.                                                          | P0   |
+| NF02 | Datenminimierung: Benutzername, Anzeigename, notwendige Haushaltsdaten; keine Kamerabilder, keine Secrets/PII in Logs.                                                    | P0   |
 | NF03 | Vorrat mit 200 Einträgen lädt <=3 s auf dokumentiertem Testgerät bei stabiler Verbindung.                                                                                 | P0   |
 | NF04 | 320–1440 CSS-px ohne horizontales Scrollen.                                                                                                                               | P0   |
 | NF05 | iOS Safari und Android Chrome auf dokumentierten Testgeräten; Kamera und Standalone separat prüfen.                                                                       | P0   |
