@@ -1,5 +1,9 @@
 # Technische Entscheidungen
 
+## Benutzername und Rettungscode · PO-Entscheid vom 1. Dezember 2026
+
+Die dauerhafte Änderung gilt für die gesamte Anwendung. Jede Person registriert sich mit eigenem Benutzernamen und Passwort. Ein neuer zufälliger 160-Bit-Code ersetzt nach erfolgreicher Wiederherstellung den bisherigen Code. Ohne Passwort und ohne gespeicherten Code kann die Person das Konto nicht selbst wiederherstellen. Die früher diskutierte SMTP-Einrichtung entfällt.
+
 ## Task 011C · Stand der Teilnehmerfreigabe
 
 Die PO verantwortet Code und Produkt und hat die Wahl des nächsten Zugangsschritts delegiert. Codex verwendete für die HTTP-Nachprüfung einen auf die bestehende Preview begrenzten Kurzzeitlink und widerrief ihn direkt danach. Die öffentliche Schulprojektdomain, der Mailversand und der Beginn der Einladungen sind weiterhin eigene Freigaben. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)

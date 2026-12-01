@@ -50,13 +50,9 @@ export function App() {
             src="/Gruppe23_ProjektlogoGross.svg"
             alt="zäme"
           />
-          {session.phase === 'ready' &&
-            session.account?.home &&
-            !session.recovery && (
-              <span className="household-name">
-                {session.account.home.name}
-              </span>
-            )}
+          {session.phase === 'ready' && session.account?.home && (
+            <span className="household-name">{session.account.home.name}</span>
+          )}
         </header>
         <Routes>
           {paths.map((path) => (

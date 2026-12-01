@@ -1,5 +1,9 @@
 # Prüfbericht
 
+## Benutzerkonten · Prüfumfang vom 1. Dezember 2026
+
+Die früheren Mailpit- und Hosted-Berichte bleiben historische Evidenz für den damaligen Commit. Die neue Regression umfasst zusätzlich Kontowiederherstellung und genau eine erfolgreiche Einlösung konkurrierender Rettungscode-Anfragen.
+
 ## Task 011C · Stand der Teilnehmerfreigabe
 
 Am 28.11.2026 bestanden die 17 fokussierten Auth-, Scanner- und Proxy-Tests. Die geschützte HTTPS-Preview lieferte intern das Manifest, alle vier Icons und die Produktantworten (bekannt 200 in 1061 ms, unbekannt 404 in 532 ms). Ein frischer Browser ohne Vercel-Zugang landete bei der Vercel-Anmeldung. Es gibt keine neuen Mail- oder Gerätemessungen. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)

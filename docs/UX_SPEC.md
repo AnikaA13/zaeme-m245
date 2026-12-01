@@ -186,7 +186,7 @@ Alle Produktansichten verwenden echte Daten. German labels below are the UI copy
 - Original logo; title «Gemeinsam alles im Blick.»; one sentence: «Wisst, was ihr zu Hause habt, was bald abläuft und was ihr noch einkaufen müsst.»
 - Primary «Haushalt erstellen», secondary «Haushalt beitreten», link «Anmelden».
 - Request only necessary identity data and display name. No compulsory multi-page tutorial. Returning signed-in members skip welcome.
-- E-Mail/Passwort mit Registrierung, Anmeldung, Abmeldung, Passwortreset und gültiger persistenter Sitzung. Nach einem Anmeldefehler bleibt die Beitrittsabsicht erhalten.
+- Benutzername und Passwort mit Registrierung, Anmeldung, Abmeldung, Passwortreset mit persönlichem Einmal-Rettungscode und gültiger persistenter Sitzung. Nach einem Anmeldefehler bleibt die Beitrittsabsicht erhalten.
 
 ### S02 — Create / join household
 
@@ -493,7 +493,7 @@ These paths other than `docs/UX_SPEC.md` are proposals, not existing verified re
 | Undo                                                                   | Zurückgestellt                                   | Nur nach späterem PO-Entscheid.                               |
 | Reservierungen                                                         | P0, F17                                          | Eigene vor freier Menge, Fremdmengen geschützt.               |
 | Haushalt                                                               | F02                                              | Austritt, Entfernung und bestätigte Auflösung prüfen.         |
-| Auth und Einladung                                                     | F01/F02                                          | E-Mail/Passwort, Ablauf und Widerruf prüfen.                  |
+| Auth und Einladung                                                     | F01/F02                                          | Benutzername und Passwort, Ablauf und Widerruf prüfen.        |
 | Plattform                                                              | Installierbare mobile PWA                        | M0-Stack beibehalten.                                         |
 | Produktdaten                                                           | Open Food Facts und EAN-13                       | Bibliothek, Abdeckung, Nutzungsbedingungen und Geräte prüfen. |
 | Offline                                                                | Online-only                                      | Veralteten Stand kennzeichnen und bei Reconnect neu laden.    |

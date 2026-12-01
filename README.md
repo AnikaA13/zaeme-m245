@@ -1,6 +1,10 @@
 # zäme
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](docs/review/task011b/RELEASE_ABNAHME.md)
+## Konto für zäme erstellen
+
+«Konto erstellen» wählen, einen freien Benutzernamen und ein Passwort eingeben. Den persönlichen Rettungscode privat speichern und die Erstellung bestätigen. Nach der Anmeldung einen Haushalt erstellen oder mit einer Einladung beitreten. Für die lokale Serverfunktion /api/account gehört der Schlüssel des gewählten lokalen Supabase-Stacks in `SUPABASE_SECRET_KEY` der ignorierten .env.local oder in die Serverumgebung. Diese Variable darf kein VITE_-Präfix haben.
+
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](docs/review/task011b/RELEASE_ABNAHME.md)
 
 Die erste interne HTTPS-Preview und alle sechs Hosted-Migrationen sind verifiziert. Die Produktabfrage auf der ersten Preview und die physischen Geräte blockieren den Haushaltstest. [Abnahmestand](docs/USER_TEST_RELEASE.md)
 
@@ -64,7 +68,7 @@ blockiert, verwende dort `npm.cmd`. `npm ci` installiert die in
 
 Vite verwendet `http://127.0.0.1:5173` mit festem Port. Bestätigung und Passwortreset kehren auf genau diesen Ursprung zurück. Auth-Sitzung, Profil, Einladungen und Haushaltsverwaltung sind angeschlossen. Die verantwortliche Person kann die Warnfrist ändern. Haushaltsmitglieder sehen die dringendsten Daten auf Start, suchen im gemeinsamen Vorrat und erfassen separate Chargen. Im Detail können sie Mengen verbrauchen und für sich reservieren. Bearbeiten enthält die Korrektur fehlerhafter Einträge. Die gemeinsame Einkaufsliste, authentifizierte Synchronisierung und EAN-13-Erfassung mit manueller Alternative sind integriert. Installationsdateien und Offline-Hinweis sind im Produktionsbuild enthalten. [Routen und Integrationsvertrag](docs/TASK_008_ANSCHLUSS.md)
 
-Für die Browserprüfung den Entwicklungsserver beenden, den lokalen Datenbankstack laufen lassen und `npx playwright install chromium` sowie `npm run test:browser` ausführen. Der Test startet Vite selbst auf Port 5173, verwendet Mailpit und räumt seine synthetischen Konten auf. Unit-Tests mit `npm run test` benötigen keinen laufenden Stack. [Prüfstand](docs/TEST_REPORT.md) · [Hosting-Voraussetzungen](docs/ARCHITECTURE.md)
+Für die Browserprüfung den Entwicklungsserver beenden, den lokalen Datenbankstack laufen lassen und `npx playwright install chromium` sowie `npm run test:browser` ausführen. Der Test startet Vite selbst auf Port 5173, prüft die Konto- und Haushaltsabläufe und räumt seine synthetischen Konten auf. Unit-Tests mit `npm run test` benötigen keinen laufenden Stack. [Prüfstand](docs/TEST_REPORT.md) · [Hosting-Voraussetzungen](docs/ARCHITECTURE.md)
 
 ## CI
 

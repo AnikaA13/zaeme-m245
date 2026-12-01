@@ -1,6 +1,8 @@
 # Mail, Zugang und Entscheide für den Haushaltstest
 
-## Was jetzt ansteht
+Die Mailplanung auf diesem Blatt dokumentiert den Stand vom 28. November. Die PO hat am 1. Dezember dauerhaft Benutzername und Passwort mit Rettungscode gewählt. Für den aktuellen Zugang gilt die [Anleitung zur Teilnahme](../../USER_TEST_RELEASE.md).
+
+## Damalige Planung
 
 Die PO hat für zäme keinen Maildienst eingerichtet. Der erste Schritt ist eine Frage an die betreuende Lehrperson oder Schul-IT: «Dürfen wir einen Schul- oder Projektabsender für Bestätigungs- und Passwortmails an unsere Testhaushalte verwenden? Wer kann den SMTP-Zugang einrichten?» Ein freigegebener Dienst, seine Versandbedingungen und die Zuständigkeit für den Absender genügen zunächst als Rückmeldung. Passwörter und Schlüssel gehören direkt in die Anbieteroberfläche.
 

@@ -394,6 +394,7 @@ export type Database = {
       };
     };
     Functions: {
+      allow_account_request: { Args: { p_bucket: string }; Returns: boolean };
       check_shopping: {
         Args: {
           checked: Json;
@@ -541,6 +542,10 @@ export type Database = {
           isOneToOne: true;
           isSetofReturn: false;
         };
+      };
+      find_account_recovery: {
+        Args: { p_old_hash: string; p_username: string };
+        Returns: string;
       };
       join_household: {
         Args: { op: string; token: string };

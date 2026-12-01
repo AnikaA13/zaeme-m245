@@ -1,6 +1,6 @@
 import { lazy, Suspense, useSyncExternalStore } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
-import { AuthForm, ConfirmPage, ResetPage } from '../features/auth/AuthPages';
+import { AuthForm } from '../features/auth/AuthPages';
 import { intent } from '../features/auth/intent';
 import {
   dismissCallback,
@@ -88,15 +88,14 @@ export function Application() {
         <>
           <h1>Link nicht mehr gültig</h1>
           <p>
-            Öffne den neuesten Link im Browser, in dem du ihn angefordert hast.
-            Bei einem Gerätewechsel kannst du dich nach der E-Mail-Bestätigung
-            anmelden und den ursprünglichen Einladungslink erneut öffnen.
+            Melde dich mit deinem Benutzernamen an. Falls du dein Passwort
+            vergessen hast, verwende deinen gespeicherten Rettungscode.
           </p>
           <Link onClick={dismissCallback} to="/auth/login">
             Zur Anmeldung
           </Link>
           <Link onClick={dismissCallback} to="/auth/forgot-password">
-            Neuen Passwortlink anfordern
+            Passwort wiederherstellen
           </Link>
         </>
       );
@@ -111,7 +110,7 @@ export function Application() {
         case '/auth/register':
           return <AuthForm key="register" mode="register" />;
         case '/auth/confirm':
-          return <ConfirmPage />;
+          return target('/auth/login');
         case '/auth/forgot-password':
           return <AuthForm key="forgot" mode="forgot" />;
         case '/household/create':
@@ -123,7 +122,6 @@ export function Application() {
           return target('/welcome');
       }
     }
-    if (state.recovery) return <ResetPage />;
     if (phase === 'error' || !account)
       return (
         <>
@@ -213,7 +211,7 @@ export function Application() {
   }
   return (
     <div key={state.epoch + '-' + (account?.home?.g ?? '')} className="content">
-      {user && account?.home && !state.recovery && <HouseholdSync />}
+      {user && account?.home && <HouseholdSync />}
       {user && <PendingWrites />}
       {!online && account?.home && (
         <p role="alert">
@@ -223,7 +221,7 @@ export function Application() {
       )}
       {state.notice && <p role="status">{state.notice}</p>}
       {page()}
-      {user && account?.home && !state.recovery && <Navigation />}
+      {user && account?.home && <Navigation />}
       {user && (
         <button className="text-button" onClick={() => void logout()}>
           Abmelden

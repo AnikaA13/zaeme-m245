@@ -1,10 +1,14 @@
 # Hosted-Testvertrag · Task 011A
 
-## Task 011C · Stand der Teilnehmerfreigabe
+## Aktueller Kontovertrag · 1. Dezember 2026
+
+Für die geschützte Preview mit Benutzernamen gilt der neue F01-Vertrag. Vor dem Deployment Projektidentität, sechs Vorgängermigrationen, Konten- und Haushaltsbestand sowie Migration im Dry Run prüfen. Für /api/account ist zusätzlich zur öffentlichen Frontend-Konfiguration ein projektgebundener `SUPABASE_SECRET_KEY` nur als vertrauliche Preview-Servervariable nötig. Kontofunktion, falsches Passwort, Wiederherstellung und einmalige Verwendung des Codes über HTTPS prüfen. Frühere SMTP-, Vorlagen- und Callbackvorgaben beziehen sich auf die abgelöste App-Version.
+
+## Historischer Abnahmestand 011C vom 28. November
 
 Der aktuelle Anbieterabgleich bestätigt alle sechs Migrationen, RLS, RPC-Zugriff, die exakten internen Rückwege und die geschützte Preview. Die beiden öffentlichen App-Werte sind nur für Preview hinterlegt. Die vorhandene öffentliche Projektdomain zeigt auf eine ältere Auslieferung. Eine Teilnehmeradresse und der reale Mailversand sind offen. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
 
 Der Merge von PR #5 ist manuell als geschützte Preview ausgerollt. Alle sechs Migrationen sind eingespielt. Für das Prüfergebnis der ersten HTTPS-Produktabfrage und der isolierten Konten gilt die aktuelle Hosted-Abnahme. [Abnahmestand](USER_TEST_RELEASE.md)
 

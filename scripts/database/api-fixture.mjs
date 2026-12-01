@@ -3,13 +3,14 @@ import { randomUUID, randomBytes } from 'node:crypto';
 import { api, localStatus, project, sql, checkBindings } from './local.mjs';
 import { invitation, operationId as op } from './fixtures.mjs';
 
-export function apiFixture(t) {
+export function apiFixture(t, usernameAccounts = false) {
   const status = localStatus();
   checkBindings();
   const guest = status.ANON_KEY;
   const admin = status.SERVICE_ROLE_KEY;
   assert.ok(guest && admin);
   const run = randomUUID();
+  const prefix = 'pwa-' + run.slice(0, 12) + '-';
   const start = new Date().toISOString();
   async function request(path, jwt, method = 'GET', body, extra = {}) {
     const response = await fetch(api + path, {
@@ -26,12 +27,21 @@ export function apiFixture(t) {
     return { status: response.status, body: s ? JSON.parse(s) : null };
   }
   async function account(label, confirmed = true) {
-    const email = project + '-' + run + '-' + label + '@example.invalid';
+    const email = usernameAccounts
+      ? prefix + label.toLowerCase() + '@login.zaeme.invalid'
+      : project + '-' + run + '-' + label + '@example.invalid';
     const password = randomBytes(20).toString('hex');
     const created = await request('/auth/v1/admin/users', admin, 'POST', {
       email,
       password,
       email_confirm: confirmed,
+      ...(usernameAccounts
+        ? {
+            app_metadata: {
+              zaeme_recovery_digest: randomBytes(32).toString('hex'),
+            },
+          }
+        : {}),
     });
     assert.equal(created.status, 200);
     const login = await request(
@@ -102,12 +112,15 @@ export function apiFixture(t) {
   t.after(() => {
     localStatus();
     checkBindings();
-    const ids =
-      "select id from auth.users where email like '" +
-      project +
-      '-' +
-      run +
-      "-%@example.invalid'";
+    const ids = usernameAccounts
+      ? "select id from auth.users where email like '" +
+        prefix +
+        "%@login.zaeme.invalid'"
+      : "select id from auth.users where email like '" +
+        project +
+        '-' +
+        run +
+        "-%@example.invalid'";
     sql(
       'begin; delete from public.households where owner_id in (' +
         ids +
