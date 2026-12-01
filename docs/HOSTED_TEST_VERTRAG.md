@@ -1,5 +1,9 @@
 # Hosted-Testvertrag · Task 011A
 
+## Ausgelieferter Kontostand · 1. Dezember 2026
+
+Die siebte Migration ist angewendet. Für den Gruppenzugang gilt ausschliesslich die geschützte, auf App-Commit `b91f81c` festgelegte Preview mit einem von Anika privat geteilten Deployment-Link. Der interne Prüflink ist widerrufen. Die produktive Standarddomain ist kein Einstieg für diese Gruppe. [Deployment und Prüfnachweis](review/task011c/SITZUNGSUEBERGABE.md) · [Freigabeanleitung](../README.md)
+
 ## Aktueller Kontovertrag · 1. Dezember 2026
 
 Für die geschützte Preview mit Benutzernamen gilt der neue F01-Vertrag. Vor dem Deployment Projektidentität, sechs Vorgängermigrationen, Konten- und Haushaltsbestand sowie Migration im Dry Run prüfen. Für /api/account ist zusätzlich zur öffentlichen Frontend-Konfiguration ein projektgebundener `SUPABASE_SECRET_KEY` nur als vertrauliche Preview-Servervariable nötig. Kontofunktion, falsches Passwort, Wiederherstellung und einmalige Verwendung des Codes über HTTPS prüfen. Frühere SMTP-, Vorlagen- und Callbackvorgaben beziehen sich auf die abgelöste App-Version.

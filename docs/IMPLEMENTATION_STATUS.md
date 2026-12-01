@@ -1,5 +1,9 @@
 # Nachweis je Anforderung
 
+## F01 · Hosted-Nachweis vom 1. Dezember 2026
+
+AK01.1 und AK01.2 sind für die neue Kontovariante auf der geschützten HTTPS-Preview `b91f81c` technisch geprüft. Selbstregistrierung, Profil und einmalige Passwortwiederherstellung waren erfolgreich. Die übrigen P0-Geräteprüfungen und G01–G08 bleiben gemäss ihren bisherigen Nachweisen offen oder teilweise verifiziert. [Nachweis](review/task011c/SITZUNGSUEBERGABE.md)
+
 ## F01 · Änderung per 1. Dezember 2026
 
 Die aktuellen Kriterien AK01.1 und AK01.2 verwenden Benutzername, Passwort und Einmal-Rettungscode. Der Mailversand aus früheren Matrizen gehört zur abgelösten Ausführung. Haushaltseinladungen und Freigaben für physische Geräte bleiben unverändert.

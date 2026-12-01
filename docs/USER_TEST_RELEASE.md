@@ -1,8 +1,10 @@
-# zäme 0.1.0 · Technische Freigabeprüfung vom 28. November 2026
+# zäme 0.1.0 · Freigabe für den Haushaltstest
 
-## Teilnahme mit Benutzername und Passwort
+## Stand am 1. Dezember 2026
 
-Nach Freigabe den privat erhaltenen Link öffnen. Über «Konto erstellen» einen freien Benutzernamen und mindestens acht Zeichen für das Passwort wählen. «Weiter» antippen, den angezeigten Rettungscode privat speichern und die Kontoerstellung bestätigen. Anschliessend einen Anzeigenamen setzen. Eine Person erstellt den Haushalt; die anderen treten mit der Haushaltseinladung bei. Bei vergessenem Passwort «Passwort vergessen?» wählen und den bisherigen Rettungscode verwenden. Der dabei ausgegebene neue Code ersetzt den alten. Für diese Version wird kein Postfach benötigt. Die untenstehenden Mailprüfungen sind historische Befunde.
+**CODE MERGED, RELEASE BLOCKED.** Die geschützte Preview mit App-Commit `b91f81c` ist bereit für die interne Geräteprüfung. Zwei synthetische Personen konnten eigene Konten ohne Postfach erstellen. Wiederherstellung und Bereinigung wurden auf dieser Preview geprüft. Der interne Link ist widerrufen. Ein freigegebener Gruppenlink, die physischen Geräteprüfungen und die offenen Projektentscheide stehen noch aus.
+
+[Anleitung für die Gruppe und Freigabelink für Anika](../README.md) · [Prüfungen und offene Entscheide](review/task011c/SITZUNGSUEBERGABE.md)
 
 ## Historischer Abnahmestand 011C vom 28. November
 

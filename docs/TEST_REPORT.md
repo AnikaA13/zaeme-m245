@@ -1,5 +1,9 @@
 # Prüfbericht
 
+## Kontoprüfung auf der geschützten Preview · 1. Dezember 2026
+
+20:12 Uhr MEZ, App `b91f81c`: zwei erfolgreiche Selbstregistrierungen mit Profil, einmalige Wiederherstellung, Ablehnung des verbrauchten Codes und des alten Passworts sowie erfolgreiche Anmeldung mit neuem Passwort. Beide Testkonten wurden entfernt und der interne Zugang widerrufen. Android, iPhone und Messungen auf beiden Geräten sind weiterhin NOT RUN. [Revision, CI und Prüfergebnisse](review/task011c/SITZUNGSUEBERGABE.md)
+
 ## Benutzerkonten · Prüfumfang vom 1. Dezember 2026
 
 Die früheren Mailpit- und Hosted-Berichte bleiben historische Evidenz für den damaligen Commit. Die neue Regression umfasst zusätzlich Kontowiederherstellung und genau eine erfolgreiche Einlösung konkurrierender Rettungscode-Anfragen.

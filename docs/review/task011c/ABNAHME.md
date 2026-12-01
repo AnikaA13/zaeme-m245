@@ -1,5 +1,9 @@
 # Freigabe für Haushaltstests · zäme 0.1.0
 
+## Nachtrag vom 1. Dezember 2026
+
+Für F01 gilt seit PR #9 der PO-Entscheid für Benutzername und Rettungscode. Stand und Zeitpunkte der Hosted-Prüfungen sowie offene Geräte- und Zugangsnachweise stehen in der [Sitzungsübergabe](SITZUNGSUEBERGABE.md). Die folgende Matrix dokumentiert die frühere Mail-Version.
+
 **CODE MERGED, RELEASE BLOCKED.** Es gibt noch keinen verifizierten Einstieg für Testhaushalte. Die bisherige Adresse ist die interne [HTTPS-Preview](https://zaeme-m245-182mg7h5p-zaeme1.vercel.app).
 
 Diese Matrix ist das führende Abnahmeprotokoll. Die Uhrzeiten sind Schweizer Ortszeit (MEZ). «Offen» in der Zeitspalte bedeutet, dass kein Ausführungszeitpunkt vorliegt. Die Beobachtungen unter B stammen von Codex auf Windows am 28.11.2026, 23:43–23:49, ausser wo anders angegeben. Revision R bezeichnet den ausgelieferten Commit `123d02b674759dfc2253827ab4af5a47710cbf43`, Baum `b4bdb0714987730045e2b3998a40c265babbf5ca`. Die Dokumentation von 011B endet bei `696db847ad49389961cb4e54fbc4a5796dc4e780`. Der spätere Dokumentationsstand bezeichnet keine App-Version.

@@ -1,0 +1,36 @@
+{
+  "preview": {
+    "id": "dpl_5QFdBQj9mQX8XbHbengn69dA4iJx",
+    "url": "https://zaeme-m245-dduvjh6tk-zaeme1.vercel.app",
+    "team": "team_tg8GVUUZuGvxM834vJPf0DJG",
+    "project": "prj_zOBuG3OC2Bin9crch9YhLLRurWKw",
+    "revision": "b91f81c788bad32fb960165471cb736c8d437e53",
+    "state": "READY",
+    "target": "preview",
+    "anonymous": "302",
+    "date": "2026-12-01T20:12:11.8489583+01:00"
+  },
+  "hosted": {
+    "origin": "https://zaeme-m245-dduvjh6tk-zaeme1.vercel.app",
+    "time": "2026-12-01T19:12:26.625Z",
+    "checks": [
+      "Selbstregistrierung und Profil 1",
+      "Selbstregistrierung und Profil 2",
+      "Rettungscode und neues Passwort",
+      "Verbrauchter Rettungscode abgewiesen",
+      "Frischer Browser lehnt altes Passwort ab und akzeptiert neues",
+      "Geladene App-Skripte ohne Servergeheimnis"
+    ],
+    "cleaned": 2,
+    "passed": true
+  },
+  "cleanup": {
+    "active_test_links": 0,
+    "rows": {
+      "profiles": 0,
+      "recovery": 0,
+      "users": 0
+    },
+    "time": "2026-12-01T20:13:13.6997384+01:00"
+  }
+}
