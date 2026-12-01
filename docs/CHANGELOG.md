@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## Testanleitung und Hosted-Nachweis · 1. Dezember 2026
+
+Die README führt drei Testpersonen von der Kontoerstellung in denselben Haushalt. Anikas Vercel-Schritte sind separat aufklappbar. Die lokale Entwicklungsanleitung ist unter [Lokale Entwicklung](LOKALE_ENTWICKLUNG.md) erhalten. Die [Sitzungsübergabe](review/task011c/SITZUNGSUEBERGABE.md) dokumentiert die geprüfte App-Version, die Bereinigung und die offenen Freigaben.
+
 ## Benutzerkonten · 1. Dezember 2026
 
 Registrierung, Login und Passwortwiederherstellung erfolgen ohne Postfach. Die Migration 20261201000100 ergänzt private Nachweise für Rettungscodes und Versuchslimits. Die serverseitige Kontofunktion verwendet die Supabase-Admin-API für die beiden festgelegten Vorgänge.

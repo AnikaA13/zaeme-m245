@@ -1,5 +1,11 @@
 # zäme 0.1.0 · Übergabe zur technischen Teilnehmerfreigabe
 
+## Aktuelle Übergabe für die Gruppe
+
+App-Commit `b91f81c` ist die geprüfte geschützte Preview vom 1. Dezember 2026. Für den aktuellen Stand gelten die [Sitzungsübergabe](SITZUNGSUEBERGABE.md) und die [Anleitung für Testpersonen](../../../README.md). Ältere Angaben zu Deployment und E-Mail-Abnahme beziehen sich auf die Vorgängerversion.
+
+## Historische Übergabe vom 28. November 2026
+
 **CODE MERGED, RELEASE BLOCKED.** Der ausgelieferte Anwendungscommit ist `123d02b674759dfc2253827ab4af5a47710cbf43`, der zugehörige Git-Baum `b4bdb0714987730045e2b3998a40c265babbf5ca`. Das 011B-Belegarchiv im Git endet bei `696db847ad49389961cb4e54fbc4a5796dc4e780`. Dieser Stand und die Aktualisierungen in Task 011C betreffen die Dokumentation. Es wurde keine neue App ausgeliefert.
 
 Im Repository stehen die Arbeitsblätter in diesem Verzeichnis. Im ZIP steht eine zweite Kopie dieser Übergabe im Stamm. `revisionen.json` im Archiv enthält den genauen Git- und Reviewstand der Übergabe.

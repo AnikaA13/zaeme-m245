@@ -1,107 +1,41 @@
-# zäme
+# zäme – Vorrat und Einkauf für den ganzen Haushalt
 
-## Konto für zäme erstellen
+## So startest du mit deiner Testgruppe
 
-«Konto erstellen» wählen, einen freien Benutzernamen und ein Passwort eingeben. Den persönlichen Rettungscode privat speichern und die Erstellung bestätigen. Nach der Anmeldung einen Haushalt erstellen oder mit einer Einladung beitreten. Für die lokale Serverfunktion /api/account gehört der Schlüssel des gewählten lokalen Supabase-Stacks in `SUPABASE_SECRET_KEY` der ignorierten .env.local oder in die Serverumgebung. Diese Variable darf kein VITE_-Präfix haben.
+Von Anika bekommst du einen **privaten Testlink**. Öffne ihn auf deinem Handy in Chrome (Android) oder Safari (iPhone). Du kannst direkt im Browser starten. Du brauchst eine Internetverbindung. Ein Vercel-Konto, eine E-Mail-Adresse und eine Installation sind für den Einstieg über den Testlink nicht nötig.
 
-Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](docs/review/task011b/RELEASE_ABNAHME.md)
+### 1. Dein eigenes Konto erstellen
 
-Die erste interne HTTPS-Preview und alle sechs Hosted-Migrationen sind verifiziert. Die Produktabfrage auf der ersten Preview und die physischen Geräte blockieren den Haushaltstest. [Abnahmestand](docs/USER_TEST_RELEASE.md)
+1. Tippe auf **Anmelden → Konto erstellen**.
+2. Wähle einen freien **Benutzernamen** und ein **Passwort** mit mindestens acht Zeichen. Der Benutzername hat 3–32 Zeichen, beginnt mit einem Buchstaben oder einer Ziffer und darf `a–z`, `0–9`, `-` und `_` enthalten. Tippe auf **Weiter**.
+3. Speichere den **Rettungscode** privat, zum Beispiel in deinem Passwortmanager. Bestätige **Ich habe den Rettungscode gespeichert.** und tippe auf **Konto erstellen**. Mit dem Code kannst du dein Passwort einmal zurücksetzen.
+4. Gib einen **Anzeigenamen** ein und tippe auf **Namen speichern**. Ein Spitzname genügt. Diesen Namen sehen die anderen im Haushalt.
 
-Lebensmittelmanagement für Haushalte ab drei Personen. zäme ist ein Schulprojekt
-für die GBS-Höhle der Löwen in der Schweiz. Die App soll den gemeinsamen
-Lebensmittelvorrat, Ablaufdaten und Einkäufe im Haushalt leichter koordinierbar
-machen.
+### 2. In denselben Haushalt kommen
 
-**Testfreigabe:** Der Haushaltstest wartet auf die Hosted- und Geräteabnahme. [Freigabestand und Anleitung](docs/USER_TEST_RELEASE.md)
+**Eine Person erstellt den Haushalt.** Wähle **Haushalt erstellen**, gib einen Haushaltsnamen ein und bestätige mit **Haushalt erstellen**. Öffne danach **Haushalt → Einladung erstellen → Code kopieren**. Schicke den **Einladungscode** privat an die anderen beiden.
 
-## Technik
+**Die anderen treten bei.** Öffnet zuerst Anikas Testlink und erstellt je ein eigenes Konto wie oben beschrieben. Wählt danach **Haushalt beitreten**, fügt den **Einladungscode** ein und tippt auf **Einladung prüfen**. Wenn der richtige Haushaltsname erscheint, tippt auf **Beitritt bestätigen**.
 
-React, TypeScript im Strict-Modus, Vite und React Router bilden das Frontend.
-Vitest und React Testing Library dienen für Tests, ESLint und Prettier für
-Codequalität und Formatierung. Ein Web-App-Manifest und die Vercel-Konfiguration
-bereiten den Betrieb vor. Supabase Auth, PostgreSQL und PostgREST tragen die lokale Haushaltsdatenbank.
+### 3. Gemeinsam ausprobieren
 
-## Lokal starten
+Eine Person wählt **Hinzufügen → Manuell hinzufügen**, erfasst zum Beispiel eine Packung Reis und tippt auf **Zum Vorrat hinzufügen**. Die anderen öffnen **Vorrat** und sehen nach, ob der Reis erscheint. Probiert anschliessend unter **Einkauf**, ob ein neuer Eintrag auf den anderen Handys erscheint und sich abhaken lässt. Verwendet für den Test Beispieldaten.
 
-Auth, Haushalt und Vorratsdatenbank benötigen Node 24, npm 11 und eine lokale Linux-Docker-Engine. Im gemeinsamen Entwicklungsstack verwenden API, PostgreSQL und Mailpit die Loopback-Ports 54321, 54322 und 54324. Die erste Ausführung lädt die Service-Images. Separate Teststacks sind unten beschrieben.
+**Beim nächsten Besuch** öffnest du denselben privaten Testlink. Falls du abgemeldet bist, wähle **Anmelden** und gib Benutzername und Passwort ein. Bei **Passwort vergessen?** brauchst du deinen Benutzernamen, den gespeicherten Rettungscode und ein neues Passwort. Sichere auch den neuen Rettungscode.
 
-```sh
-npm ci
-npx --no-install supabase --version
-npm run db:start
-npm run db:migrate
-```
+**Falls Vercel nach einer Anmeldung fragt**, öffne den vollständigen privaten Testlink von Anika nochmals im selben Browser. Falls das nicht hilft, bitte sie um den aktuellen Link. Bei App-Fehlern melde ihr privat den letzten Schritt, die sichtbare Meldung und deinen Browser. Gib Passwort und Rettungscode niemals weiter. Schicke in einer Fehlermeldung auch keine Testlinks oder Haushaltseinladungen mit.
 
-`db:migrate` wendet ausstehende Migrationen lokal an. `db:reset` ersetzt den Inhalt der Wegwerfdatenbank und spielt alle Migrationen erneut ein. Das Skript prüft Projekt-ID, fehlende Remote-Verknüpfung, lokalen Docker-Endpunkt, Containerlabel, API- und DB-Adresse und Portbindungen. `db:types` schreibt die Typen nach `src/database.types.ts`. `db:stop` erhält den lokalen Datenstand. API-Tests entfernen ihre synthetischen Konten nach jedem Lauf.
+<details>
+<summary>Anika needs to do … · Testlink in Vercel bereitstellen (nur für Anika)</summary>
 
-Falls der Start eine allgemeine Portbindung meldet, in Docker Desktop unter **Settings → Resources → Network** die Standard-Portbindung auf **localhost** setzen, anwenden und den Start wiederholen. Diese Einstellung betrifft den Rechner. Alternativ dieselben Befehle auf einem isolierten Linux-Rechner mit Docker Engine ausführen. [Testbericht](docs/TEST_REPORT.md) · [Docker-Netzwerk](https://docs.docker.com/desktop/features/networking/) · [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
+1. Melde dich bei Vercel an und öffne die [geprüfte Bereitstellung im Projekt zaeme-m245](https://vercel.com/zaeme1/zaeme-m245/5QFdBQj9mQX8XbHbengn69dA4iJx). Kontrolliere die Preview-Adresse `zaeme-m245-dduvjh6tk-zaeme1.vercel.app` und den App-Stand `b91f81c`.
+2. Öffne **Share**. Wähle **Anyone with the link** und kopiere mit **Copy Link** den Freigabelink für **dieses Deployment**. Falls Vercel auch einen Link auf den jeweils neuesten Branch-Stand anbietet, wähle die feste Deployment-Version. Der vollständige Freigabelink ist vertraulich. Die Adresse aus der Browserzeile allein öffnet die App für Gäste nicht.
+3. Öffne den kopierten Link in einem privaten Browserfenster ohne Vercel-Anmeldung. Er soll die zäme-Startseite mit **Anmelden** öffnen. Falls eine Vercel-Anmeldung erscheint, prüfe die gewählte Freigabe vor dem Versenden.
+4. Nach der Testfreigabe schickst du jeder vorgesehenen Person **nur den privaten Testlink**, deinen privaten Kontakt für Rückmeldungen und das vereinbarte Testende. Sag einer Person, dass sie den Haushalt erstellt. Die anderen bekommen den Haushaltseinladungscode von ihr. Zugangsdaten für Vercel oder vorbereitete zäme-Konten musst du niemandem geben.
+5. Am Testende öffnest du beim selben Deployment erneut **Share** und widerrufst den Link. Prüfe in einem frischen privaten Fenster, dass er wieder eine Vercel-Anmeldung verlangt. Der Widerruf betrifft den Zugang über den Link. Für die Testdaten gilt der separat vereinbarte Löschtermin.
 
-Der vollständige Regressionstest mit eigener Wegwerfdatenbank steht unten.
+Wer den vollständigen Link erhält, kann die geschützte Preview öffnen und ein eigenes zäme-Konto erstellen. Teile ihn nur privat. Falls Vercel auf ein Linklimit hinweist, prüfe zuerst, wofür ein bestehender Link verwendet wird. [Vercel-Anleitung zur Freigabe](https://vercel.com/docs/deployments/sharing-deployments)
 
-### Frontend
+</details>
 
-Nach `npm ci` und `npm run db:start` die Vorlage `.env.example` nach `.env.local` kopieren. Der folgende Befehl gibt ausschliesslich den öffentlichen Schlüssel des identifizierten lokalen Stacks aus. Diesen als `VITE_SUPABASE_PUBLISHABLE_KEY` übernehmen und die App starten.
-
-```sh
-node --input-type=module -e "import {localStatus} from './scripts/database/local.mjs'; const s=localStatus(); console.log(s.PUBLISHABLE_KEY || s.ANON_KEY)"
-npm run dev
-```
-
-Öffne die von Vite ausgegebene lokale Adresse. Falls PowerShell das npm-Skript
-blockiert, verwende dort `npm.cmd`. `npm ci` installiert die in
-`package-lock.json` festgehaltenen Versionen.
-
-| Befehl                 | Zweck                                         |
-| ---------------------- | --------------------------------------------- |
-| `npm run dev`          | Lokalen Entwicklungsserver starten            |
-| `npm run build`        | Typen prüfen und Produktionsdateien erstellen |
-| `npm run preview`      | Produktionsbuild lokal ansehen                |
-| `npm run lint`         | ESLint ohne zulässige Warnungen ausführen     |
-| `npm run typecheck`    | Strikte TypeScript-Prüfung ohne Dateiausgabe  |
-| `npm run test`         | Tests einmalig ausführen                      |
-| `npm run test:watch`   | Tests bei Änderungen erneut ausführen         |
-| `npm run format`       | Dateien mit Prettier formatieren              |
-| `npm run format:check` | Formatierung prüfen                           |
-
-## Umgebung und aktueller Umfang
-
-Vite verwendet `http://127.0.0.1:5173` mit festem Port. Bestätigung und Passwortreset kehren auf genau diesen Ursprung zurück. Auth-Sitzung, Profil, Einladungen und Haushaltsverwaltung sind angeschlossen. Die verantwortliche Person kann die Warnfrist ändern. Haushaltsmitglieder sehen die dringendsten Daten auf Start, suchen im gemeinsamen Vorrat und erfassen separate Chargen. Im Detail können sie Mengen verbrauchen und für sich reservieren. Bearbeiten enthält die Korrektur fehlerhafter Einträge. Die gemeinsame Einkaufsliste, authentifizierte Synchronisierung und EAN-13-Erfassung mit manueller Alternative sind integriert. Installationsdateien und Offline-Hinweis sind im Produktionsbuild enthalten. [Routen und Integrationsvertrag](docs/TASK_008_ANSCHLUSS.md)
-
-Für die Browserprüfung den Entwicklungsserver beenden, den lokalen Datenbankstack laufen lassen und `npx playwright install chromium` sowie `npm run test:browser` ausführen. Der Test startet Vite selbst auf Port 5173, prüft die Konto- und Haushaltsabläufe und räumt seine synthetischen Konten auf. Unit-Tests mit `npm run test` benötigen keinen laufenden Stack. [Prüfstand](docs/TEST_REPORT.md) · [Hosting-Voraussetzungen](docs/ARCHITECTURE.md)
-
-## CI
-
-GitHub Actions verwendet die Node-Version aus `package.json`, installiert mit
-`npm ci` und führt Lint, Typprüfung, Formatprüfung, Tests und Build aus.
-`package-lock.json` gehört zusammen mit dem Workflow ins Repository.
-
-## Integration 007.1 reproduzieren
-
-Für den separaten Wegwerfstack in PowerShell `$env:ZAEME_TEST_STACK = 'integration'` setzen. Unter Linux `export ZAEME_TEST_STACK=integration` verwenden. Alle Befehle im selben Terminal ausführen. Der Stack verwendet das Projekt `zaeme-integration-0071`, den Container und das Volume `supabase_db_zaeme-integration-0071` sowie API 55821, PostgreSQL 55822 und Mailpit 55824 auf Loopback. Der Browserlauf verwendet in diesem Stack Port 6673, einschliesslich Auth-Rückkehr.
-
-```sh
-npm ci
-npm run db:start
-npm run db:reset
-npm run db:upgrade:check
-npm run db:test
-npm run db:test:api
-npm run db:types
-npm run db:types:check
-npm run lint
-npm run typecheck
-npm run format:check
-npm run test
-npm run build
-npx --no-install playwright install chromium
-npm run test:browser
-npm run db:stop
-git diff --check
-```
-
-Reset und Upgradeprüfung ersetzen die Daten des ausgewählten Wegwerfstacks. Vor beiden prüft das Skript Projekt-ID, lokale Endpunkte, Containerlabel und Listener. Der Upgradevergleich erhält Profile, Haushalte, Mitgliedschaften und Einladungen aus Task 005. Browser und HTTP-Suite verwenden ihre eigenen synthetischen Konten nacheinander. Für ein vollständig leeres Integrationsvolume auch die internen GoTrue-Audit- und PKCE-Zeilen nach dem Test durch einen abschliessenden `npm run db:reset` im gewählten Wegwerfstack bereinigen, danach `npm run db:stop` ausführen.
-
-Ohne Auswahl gilt die gemeinsame Konfiguration `zaeme-task005-local` mit den Ports 54321, 54322 und 54324. Für eine parallele Arbeitskopie kann eine Tasknummer wie `ZAEME_TEST_STACK=task007` angegeben werden (55321, 55322, 55324). Die abgeleiteten Dateien liegen unter `.local-stack/`. Ein neuer Terminalprozess ohne Variable oder `Remove-Item Env:ZAEME_TEST_STACK` in PowerShell wechselt zur gemeinsamen Entwicklungskonfiguration zurück.
-
-Der Datenbankworkflow führt die erweiterten SQL-, HTTP-, Typ- und Browserprüfungen sequenziell aus. GitHub startet ihn beim Pull Request oder manuell. [Task-008-Vertrag](docs/TASK_008_VERTRAG.md) · [Testbericht](docs/TEST_REPORT.md)
+[Freigabestand und Geräteprüfungen](docs/USER_TEST_RELEASE.md) · [Technische Übergabe](docs/review/task011c/SITZUNGSUEBERGABE.md) · [Lokale Entwicklung und Tests](docs/LOKALE_ENTWICKLUNG.md)

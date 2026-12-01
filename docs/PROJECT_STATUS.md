@@ -1,5 +1,9 @@
 # Projektstand
 
+## Geschützte Testversion · 1. Dezember 2026
+
+App-Commit `b91f81c` läuft als geschützte Preview. Registrierung und Passwortwiederherstellung mit Rettungscode sind auf HTTPS bestanden. Anika kann nach Freigabe einen privaten Link für dieselbe Bereitstellung ausstellen. Der Geräte- und Teilnehmernachweis ist offen. [Übergabe](review/task011c/SITZUNGSUEBERGABE.md)
+
 ## Dauerhafter Benutzerzugang · 1. Dezember 2026
 
 Die PO hat für sämtliche zäme-Versionen Benutzername und Passwort gewählt. Beim lesenden Abgleich vor der Umstellung hatte das Hosted-Testprojekt null Konten. Die Mail-Abnahme aus 011C ist für den neuen Stand abgelöst. Geräteprüfungen, Teilnehmerzugang, Meldeweg und Aufbewahrungsentscheid bleiben eigene Freigaben.
