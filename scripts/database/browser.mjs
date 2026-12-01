@@ -616,20 +616,23 @@ try {
     await p.getByLabel('Passwort', { exact: true }).fill(password);
     await saveCode(p);
     const persisted = Promise.withResolvers();
+    const released = Promise.withResolvers();
     const gate = Promise.withResolvers();
     await p.route(
       '**/api/account',
       async (route) => {
         const response = await route.fetch();
-        persisted.resolve();
+        persisted.resolve(response.status());
         await gate.promise;
-        await route.fulfill({ response });
+        try {
+          await route.fulfill({ response });
+        } catch {
+          // Beim Sitzungswechsel bricht die App den alten Fetch ab.
+        } finally {
+          released.resolve();
+        }
       },
       { times: 1 },
-    );
-    const completed = p.waitForResponse(
-      (r) =>
-        r.url() === origin + '/api/account' && r.request().method() === 'POST',
     );
     const visited = [];
     p.on('framenavigated', (frame) => {
@@ -637,20 +640,21 @@ try {
     });
     try {
       await button(p, 'Konto erstellen').click();
-      await persisted.promise;
+      assert.equal(await persisted.promise, 200);
       const secondTab = await p.context().newPage();
       await login(secondTab, 'Dani');
       await heading(p, 'Dein Haushalt');
     } finally {
       gate.resolve();
     }
-    assert.equal((await completed).status(), 200);
+    await released.promise;
     await p.getByText('Anzeigenamen bearbeiten', { exact: true }).click();
     assert.equal(
       await p.getByLabel('Anzeigename', { exact: true }).inputValue(),
       'Dani',
     );
-    assert.ok(!visited.includes('/auth/confirm'));
+    assert.ok(!visited.includes('/profile/setup'));
+    assert.equal(await p.getByLabel('Neuer Rettungscode').count(), 0);
   });
 } catch (error) {
   // Playwright-Fehler können URLs und Eingabewerte enthalten. Nur sichere Diagnose ausgeben.
