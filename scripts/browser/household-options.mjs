@@ -249,6 +249,165 @@ test('Haushaltsname, eigene Vorratsauswahl und Produktsymbol über zwei Sitzunge
     'Kellerregal',
   ]);
 
+  const removePreset = async (label) => {
+    const button = page.getByRole('button', {
+      name: label + ' entfernen',
+      exact: true,
+    });
+    await button.click();
+    await button.waitFor({ state: 'detached' });
+  };
+  await removePreset('Gefrierfach');
+  assert.equal(
+    (await f.rows(member, 'households'))[0].default_locations.includes(
+      'Gefrierfach',
+    ),
+    false,
+  );
+  assert.equal(
+    (await f.rows(neighbour, 'households'))[0].default_locations.includes(
+      'Gefrierfach',
+    ),
+    true,
+  );
+  await toggle(page, 'Kategorien').click();
+  await removePreset('Sonstiges');
+  await peer.goto(origin + '/capture/manual');
+  const category = peer.getByLabel('Kategorie', { exact: true });
+  await category.waitFor();
+  assert.equal(await category.inputValue(), '');
+  assert.equal(
+    await category.locator('option').filter({ hasText: 'Sonstiges' }).count(),
+    0,
+  );
+  await peer
+    .getByLabel('Produktname', { exact: true })
+    .fill('Reis ohne Kategorie');
+  await peer.getByRole('button', { name: 'Zum Vorrat hinzufügen' }).click();
+  await peer
+    .getByRole('heading', { name: 'Lebensmittel hinzugefügt' })
+    .waitFor();
+  const unassigned = (await f.rows(owner, 'active_inventory')).find(
+    (i) => i.name === 'Reis ohne Kategorie',
+  );
+  assert.equal(unassigned.assigned_category, null);
+  const itemUrl = origin + '/inventory/' + unassigned.id;
+  for (const width of [320, 390, 768]) {
+    await peer.setViewportSize({ width, height: 844 });
+    await peer.goto(itemUrl + '/consume');
+    await peer
+      .getByRole('button', { name: 'Gesamten Bestand entfernen' })
+      .waitFor();
+    const consumption = await peer
+      .locator('.action-screen')
+      .evaluate((screen) => {
+        const primary = screen
+          .querySelector('form > button:last-child')
+          .getBoundingClientRect();
+        const full = screen
+          .querySelector(':scope > button.secondary')
+          .getBoundingClientRect();
+        return [
+          full.top - primary.bottom,
+          screen.getBoundingClientRect().bottom - full.bottom,
+        ];
+      });
+    assert.ok(
+      consumption.every((gap) => gap >= 12),
+      width + ' px · Abstände Verbrauch: ' + consumption.join(', '),
+    );
+    await peer.goto(itemUrl + '/edit');
+    await peer.getByRole('button', { name: 'Änderungen speichern' }).waitFor();
+    const gaps = await peer.locator('.action-screen').evaluate((screen) => {
+      const save = screen
+        .querySelector('form > button:last-child')
+        .getBoundingClientRect();
+      const cancel = screen
+        .querySelector(':scope > button.secondary')
+        .getBoundingClientRect();
+      const line = screen.querySelector('.deletion').getBoundingClientRect();
+      return [cancel.top - save.bottom, line.top - cancel.bottom];
+    });
+    assert.ok(
+      gaps.every((gap) => gap >= 12),
+      width + ' px · Abstände Bearbeiten: ' + gaps.join(', '),
+    );
+  }
+  await page.getByLabel('Neue Kategorie').fill('sonstiges');
+  await page.getByRole('button', { name: 'Kategorie hinzufügen' }).click();
+  await page
+    .getByRole('button', { name: 'Sonstiges entfernen', exact: true })
+    .waitFor();
+  const badgelist = page.getByRole('list', { name: 'Kategorien', exact: true });
+  const dimensions = await badgelist
+    .getByRole('button')
+    .evaluateAll((buttons) =>
+      buttons.map((button) => ({
+        target: button.getBoundingClientRect().height,
+        visible: button.querySelector('.catalog-pill').getBoundingClientRect()
+          .height,
+      })),
+    );
+  assert.ok(
+    dimensions.length > 1 &&
+      dimensions.every((x) => x.target >= 44 && x.visible <= 32),
+  );
+  await badgelist.screenshot({ path: dir + '/kategorie-marken.png' });
+  f.success(
+    await send(member, 'configure_household', {
+      ...b,
+      v: await version(),
+      kind: 'location',
+      label: 'Gefrierfach',
+    }),
+  );
+  const used = f.success(
+    await send(owner, 'create_item', {
+      ...a,
+      fields: { name: 'Eis', category: 'Sonstiges', location: 'Gefrierfach' },
+      ack: false,
+    }),
+  );
+  for (const [kind, label] of [
+    ['remove_category', 'Sonstiges'],
+    ['remove_location', 'Gefrierfach'],
+  ]) {
+    f.error(
+      await send(member, 'configure_household', {
+        ...b,
+        v: await version(),
+        kind,
+        label,
+      }),
+      'OPTION_IN_USE',
+    );
+  }
+  assert.ok(used.id);
+  // Ein Haushalt kann ohne sämtliche Kategorien weiterhin Vorrat erfassen.
+  for (const label of (await f.rows(neighbour, 'households'))[0]
+    .default_categories) {
+    const remoteHome = (await f.rows(neighbour, 'households'))[0];
+    f.success(
+      await send(neighbour, 'configure_household', {
+        ...outside,
+        v: remoteHome.version,
+        kind: 'remove_category',
+        label,
+      }),
+    );
+  }
+  f.success(
+    await send(neighbour, 'create_item', {
+      ...outside,
+      fields: { name: 'Tee' },
+      ack: false,
+    }),
+  );
+  assert.equal(
+    (await f.rows(neighbour, 'active_inventory'))[0].assigned_category,
+    null,
+  );
+
   await page.goto(origin + '/shopping');
   for (const [name, store] of [
     ['Milch', 'Migros'],

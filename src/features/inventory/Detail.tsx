@@ -281,7 +281,9 @@ export function Detail({
   const form = (child: React.ReactNode) => (
     <>
       {result.error && <ReadFailure again={result.again} />}
-      <div hidden={result.error}>{child}</div>
+      <div className="action-screen" hidden={result.error}>
+        {child}
+      </div>
     </>
   );
   if (action === 'shopping')
@@ -308,7 +310,7 @@ export function Detail({
       <div className="detail-identity">
         <ProductIcon name={item.name} symbol={item.symbol} />
         <div>
-          <p className="context-label">{item.category}</p>
+          {item.category && <p className="context-label">{item.category}</p>}
           <h1>{item.name}</h1>
         </div>
       </div>

@@ -1,5 +1,9 @@
 # Technische Entscheidungen
 
+## Entfernbare Vorgaben · 2. Dezember 2026
+
+Welche Vorgaben aktiv sind, wird im Haushalt gespeichert. Eine erneut eingetragene Vorgabe erhält ihre ursprüngliche Schreibweise. Wenn «Sonstiges» entfernt ist, startet die Erfassung ohne Kategorie. Eine leere Kategorie wird als NULL gespeichert. Die bisherige Lesespalte liefert älteren Clients weiterhin eine darstellbare Bezeichnung. Neue Clients lesen die tatsächliche Zuordnung über `assigned_category`. Entfernte Namen bleiben in historischen Chargen erhalten.
+
 ## Zweite Testrunde · 2. Dezember 2026
 
 Die Reihenfolge der Einkaufsliste gilt für den ganzen Haushalt. Beim Verschieben prüft der Server Version, Einkaufsstatus und Nachbarposition unter der Haushaltssperre. Supermarktsortierung ist eine persönliche Ansicht. Bestehende Artikel behalten die ursprüngliche Reihenfolge. Ältere Clients können weiterhin ohne Supermarktfeld schreiben. Die Löschsperre bei eigenen Lagerorten und Kategorien gilt für aktive Chargen, historische Einträge behalten ihre Bezeichnung.

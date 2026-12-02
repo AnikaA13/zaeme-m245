@@ -2,7 +2,7 @@
 
 ## Überarbeitung nach der zweiten Testrunde
 
-Gäste sehen «Anmelden» und «Registrieren». Die Haushaltswahl folgt nach der Anmeldung und dem persönlichen Anzeigenamen. Einladungslinks behalten ihr Ziel. Im Haushalt steht der Name ohne Navigationspfeil. Eigene Lagerorte und Kategorien lassen sich entfernen, sobald keine aktive Charge die Auswahl verwendet. Die Anleitung zur PWA-Installation steht in der Testdokumentation.
+Gäste sehen «Anmelden» und «Registrieren». Die Haushaltswahl folgt nach der Anmeldung und dem persönlichen Anzeigenamen. Einladungslinks behalten ihr Ziel. Im Haushalt steht der Name ohne Navigationspfeil. Alle Lagerorte und Kategorien lassen sich entfernen, auch die Vorgaben, sobald keine aktive Charge sie verwendet. Eine kompakte Marke enthält Bezeichnung und Entfernen-Symbol. Der gesamte 44 px hohe Bereich ist bedienbar. Nach Entfernen aller Kategorien bleibt die Erfassung ohne Kategorie möglich. Die Anleitung zur PWA-Installation steht in der Testdokumentation.
 
 Im Produktdetail stehen Gesamtmenge und Lagerort zusammen. Eine Reservierung erscheint nur bei belegtem Bestand. Die Aufteilung auf mehrere Personen ist aufklappbar. Die Einkaufsliste merkt sich pro Artikel einen optionalen Supermarkt. Leere Angaben erscheinen als «Unbekannt». In der eigenen Reihenfolge verschieben Mitglieder Artikel im Aktionsmenü innerhalb des gleichen Einkaufsstatus. Die Supermarktansicht sortiert innerhalb beider Abschnitte alphabetisch und zeigt unbekannte Läden zuletzt.
 

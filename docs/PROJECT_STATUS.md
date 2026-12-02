@@ -1,5 +1,9 @@
 # Projektstand
 
+## Haushaltsvorgaben und Aktionsabstände · 2. Dezember 2026
+
+Die ergänzende Migration führt die aktiven Vorgaben getrennt je Haushalt. Der lokale Browsertest prüfte das Entfernen einer Vorgabe, die Sperre für belegte Orte und Kategorien, das erneute Hinzufügen und die Erfassung nach Entfernen aller Kategorien. Die sichtbare Marke blieb unter 32 px hoch, ihre Trefferfläche mindestens 44 px. Bei 320, 390 und 768 px wurden die Abstände über und unter «Gesamten Bestand entfernen» sowie zwischen Speichern, Abbrechen und der Trennlinie zum Löschen im gerenderten Layout gemessen. Die 330 SQL-Prüfungen und 170 Komponententests sind bestanden.
+
 ## Zweite mobile Testrunde · 2. Dezember 2026
 
 Anmeldung und Registrierung sind direkt erreichbar. Im Haushalt lassen sich unbenutzte eigene Katalogwerte entfernen. Supermärkte, gemeinsame Reihenfolge und die geschützte Löschung belegter Lagerorte und Kategorien wurden im lokalen Browser mit zwei Konten geprüft. Produktdetails verwenden die kompakte Reservierungsanzeige. Beim Abruf eines bekannten Barcodes auf der bisherigen Preview lieferte die Anfrage ohne Zugangscookie eine Umleitung, mit demselben Gastzugang den Produktnamen. Der optimierte Decoder wurde mit einem Kameratestvideo geprüft. Für die Erkennungsdauer auf realen Verpackungen ist ein erneuter Gerätetest erforderlich.

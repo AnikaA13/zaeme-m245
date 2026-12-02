@@ -30,6 +30,21 @@ function upgradeAndCheckRows(tables) {
     );
   const expected = readRows();
   for (const household of expected.households) {
+    household.default_locations = [
+      'Kühlschrank',
+      'Gefrierfach',
+      'Vorratsschrank',
+      'Sonstiges',
+    ];
+    household.default_categories = [
+      'Früchte/Gemüse',
+      'Fleisch/Fisch',
+      'Brot/Backwaren',
+      'Trockenwaren',
+      'Getränke',
+      'Milchprodukte',
+      'Sonstiges',
+    ];
     household.custom_locations = [];
     household.custom_categories = [];
   }

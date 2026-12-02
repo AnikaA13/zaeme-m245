@@ -35,7 +35,7 @@ export function checked<T>(
   return result.data;
 }
 const columns =
-  'id,household_id,name,description,symbol,quantity,unit,category,location,expiry_date,date_type,barcode,version,reserved_quantity,own_quantity,free_quantity,consumable_quantity';
+  'id,household_id,name,description,symbol,quantity,unit,category:assigned_category,location,expiry_date,date_type,barcode,version,reserved_quantity,own_quantity,free_quantity,consumable_quantity';
 const inventory = (s: Scope) =>
   backend()
     .from('active_inventory')
@@ -53,7 +53,7 @@ function item(s: Scope, row: InventoryRows[number]) {
     row.household_id !== s.household ||
     !row.id ||
     !row.name ||
-    !compatible(row.category, row.unit) ||
+    !compatible(row.category ?? '', row.unit) ||
     !Number.isSafeInteger(row.version) ||
     reserved_quantity === null ||
     own_quantity === null ||
@@ -63,6 +63,7 @@ function item(s: Scope, row: InventoryRows[number]) {
     throw new Error('Unvollständiger Vorratseintrag.');
   return {
     ...row,
+    category: row.category ?? '',
     reserved_quantity,
     own_quantity,
     free_quantity,

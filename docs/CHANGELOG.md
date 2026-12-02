@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## Ergänzung zur zweiten Testrunde
+
+Auch vorgegebene Lagerorte und Kategorien lassen sich pro Haushalt entfernen und erneut hinzufügen. Belegte Werte sind weiterhin geschützt. Die sichtbaren Marken sind einheitlich kompakt und enthalten das Entfernen-Symbol. Beim Verbrauchen, Reservieren und Bearbeiten haben die Aktionen einen gemeinsamen vertikalen Abstand, auch vor Trennlinien.
+
 ## 2. Dezember 2026 · Zweite mobile Testrunde
 
 Direkte Registrierung und Anmeldung, übersichtliche Produktdetails, Abstand zwischen Speichern und Abbrechen. Im Haushalt entfallen Installationshinweis und Selbstverlinkung. Ungenutzte eigene Lagerorte und Kategorien lassen sich entfernen. Einkaufseinträge haben einen optionalen Supermarkt, eine Supermarktsortierung und eine über alle Mitglieder synchronisierte Reihenfolge. Die Produktsuche nutzt den vorhandenen Gastzugang zur zäme-Testseite. ZXing prüft bevorzugt den Zielstreifen in hoher Auflösung.

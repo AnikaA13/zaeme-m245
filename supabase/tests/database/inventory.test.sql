@@ -37,7 +37,8 @@ select ok((select quantity=1 and version=1 and status='active' and unit='Stück'
   and location is null and barcode is null and expiry_date is null and date_type is null from inventory_items where name='Reis'),'Vorgaben für eine neue Charge');
 select throws_ok('update inventory_items set version=0 where name=''Reis''','23514',null,'Versionsnummer positiv');
 select throws_ok('update inventory_items set household_id=null where name=''Reis''','23502',null,'Haushalt erforderlich');
-select throws_ok('update inventory_items set category=null where name=''Reis''','23502',null,'Kategorie erforderlich');
+select lives_ok('update inventory_items set category=null where id=''00000000-1111-4000-8000-000000000010''','Charge ohne Kategorie');
+select ok((select assigned_category is null and category='Sonstiges' from active_inventory where id='00000000-1111-4000-8000-000000000010'),'Leere Zuordnung und kompatible alte Lesesicht');
 select throws_ok('update inventory_items set expiry_date=current_date where name=''Reis''','23514',null,'Datum und Typ gehören zusammen');
 select throws_ok('update inventory_items set status=''consumed'' where name=''Reis''','23514',null,'Verbraucht mit Bestand abgelehnt');
 select throws_ok($q$insert into reservations(household_id,inventory_item_id,user_id,quantity)

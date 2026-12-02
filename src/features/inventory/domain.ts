@@ -36,19 +36,26 @@ export const productSymbols: Record<string, string> = {
   '🧂': 'Gewürz',
 };
 type CustomOptions = {
+  default_categories?: string[];
+  default_locations?: string[];
   custom_categories: string[];
   custom_locations: string[];
 };
 export function inventoryOptions(home?: CustomOptions | null) {
   return {
-    categories: [...categories, ...(home?.custom_categories ?? [])],
-    locations: [...locations, ...(home?.custom_locations ?? [])],
+    categories: [
+      ...(home?.default_categories ?? categories),
+      ...(home?.custom_categories ?? []),
+    ],
+    locations: [
+      ...(home?.default_locations ?? locations),
+      ...(home?.custom_locations ?? []),
+    ],
   };
 }
 export const dateTypes = ['MHD', 'Verbrauchsdatum', 'unbekannt'] as const;
 export function compatible(category: string, unit: string) {
   return (
-    category.length > 0 &&
     units.some((u) => u === unit) &&
     (unit === 'kg'
       ? category !== 'Getränke'
@@ -167,7 +174,10 @@ export type CaptureInput = {
         category?: (typeof categories)[number];
       };
 };
-export function captureDraft(seed?: CaptureInput): Draft {
+export function captureDraft(
+  seed?: CaptureInput,
+  options = inventoryOptions(),
+): Draft {
   const verified =
     seed?.lookup.outcome === 'verified' ? seed.lookup : undefined;
   return {
@@ -175,7 +185,11 @@ export function captureDraft(seed?: CaptureInput): Draft {
     barcode: seed?.barcode ?? '',
     name: verified?.name ?? '',
     description: verified?.description ?? '',
-    category: verified?.category ?? defaults.category,
+    category:
+      [verified?.category, defaults.category].find(
+        (value): value is string =>
+          !!value && options.categories.includes(value),
+      ) ?? '',
   };
 }
 export function validate(
@@ -198,7 +212,7 @@ export function validate(
   } catch (e) {
     errors.quantity = e instanceof Error ? e.message : 'Menge prüfen.';
   }
-  if (!options.categories.includes(d.category))
+  if (d.category && !options.categories.includes(d.category))
     errors.category = 'Wähle eine Kategorie aus deinem Haushalt.';
   if (d.symbol && !Object.hasOwn(productSymbols, d.symbol))
     errors.symbol = 'Wähle ein Produktsymbol aus der Liste.';
@@ -235,7 +249,7 @@ export function validate(
     name,
     quantity: amount,
     unit: d.unit,
-    category: d.category,
+    category: d.category || null,
     location: d.location || null,
     barcode: d.barcode || null,
     expiry_date: d.expiry_date || null,

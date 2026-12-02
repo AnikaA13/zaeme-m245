@@ -53,7 +53,7 @@ export function ShoppingPage({ editId }: { editId?: string }) {
             <button onClick={result.again}>Erneut laden</button>
           </>
         )}
-        <div hidden={result.error}>
+        <div className="action-screen" hidden={result.error}>
           <ShoppingForm key={editId} item={item} />
         </div>
       </>

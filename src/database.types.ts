@@ -114,6 +114,8 @@ export type Database = {
           created_by: string | null;
           custom_categories: string[];
           custom_locations: string[];
+          default_categories: string[];
+          default_locations: string[];
           id: string;
           name: string;
           owner_id: string;
@@ -127,6 +129,8 @@ export type Database = {
           created_by?: string | null;
           custom_categories?: string[];
           custom_locations?: string[];
+          default_categories?: string[];
+          default_locations?: string[];
           id?: string;
           name: string;
           owner_id: string;
@@ -139,6 +143,8 @@ export type Database = {
           created_by?: string | null;
           custom_categories?: string[];
           custom_locations?: string[];
+          default_categories?: string[];
+          default_locations?: string[];
           id?: string;
           name?: string;
           owner_id?: string;
@@ -166,7 +172,7 @@ export type Database = {
       inventory_items: {
         Row: {
           barcode: string | null;
-          category: string;
+          category: string | null;
           created_at: string;
           created_by: string | null;
           date_type: string | null;
@@ -186,7 +192,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           barcode?: string | null;
-          category?: string;
+          category?: string | null;
           created_at?: string;
           created_by?: string | null;
           date_type?: string | null;
@@ -205,7 +211,7 @@ export type Database = {
         };
         Update: {
           barcode?: string | null;
-          category?: string;
+          category?: string | null;
           created_at?: string;
           created_by?: string | null;
           date_type?: string | null;
@@ -382,8 +388,9 @@ export type Database = {
     Views: {
       active_inventory: {
         Row: {
+          assigned_category: string | null;
           barcode: string | null;
-          category: string;
+          category: string | null;
           consumable_quantity: number | null;
           created_at: string;
           created_by: string | null;
