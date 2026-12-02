@@ -1,11 +1,11 @@
 import { Link } from 'react-router';
 import { intent } from '../auth/intent';
-export function Choices({ guest = false }: { guest?: boolean }) {
+export function Choices() {
   return (
     <div className="choices">
       <Link
         className="primary"
-        to={guest ? '/auth/register' : '/household/create'}
+        to="/household/create"
         onClick={() => intent.set('create')}
       >
         Haushalt erstellen
@@ -13,11 +13,6 @@ export function Choices({ guest = false }: { guest?: boolean }) {
       <Link className="secondary" to="/join" onClick={() => intent.set('join')}>
         Haushalt beitreten
       </Link>
-      {guest && (
-        <Link to="/auth/login" onClick={() => intent.clear()}>
-          Anmelden
-        </Link>
-      )}
     </div>
   );
 }
@@ -29,7 +24,14 @@ export function Welcome() {
         Wisst, was ihr zu Hause habt, was bald abläuft und was ihr noch
         einkaufen müsst.
       </p>
-      <Choices guest />
+      <div className="choices">
+        <Link className="primary" to="/auth/login">
+          Anmelden
+        </Link>
+        <Link className="secondary" to="/auth/register">
+          Registrieren
+        </Link>
+      </div>
     </>
   );
 }

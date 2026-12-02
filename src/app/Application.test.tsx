@@ -15,6 +15,8 @@ const account: Account = {
     owner_id: 'owner',
     version: 1,
     warning_days: 3,
+    default_categories: [],
+    default_locations: [],
     custom_categories: [],
     custom_locations: [],
     household_members: [

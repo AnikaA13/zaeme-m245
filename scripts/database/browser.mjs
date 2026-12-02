@@ -190,7 +190,7 @@ try {
     mobileBrowser = await chromium.launch();
     b = await page(mobileBrowser);
     await b.goto(invitation);
-    await heading(b, 'Haushalt beitreten');
+    await heading(b, 'Anmelden');
     assert.equal(new URL(b.url()).hash, '');
     assert.equal(await b.getByText('WG A').count(), 0);
     await register(b, 'Bea');
@@ -202,12 +202,13 @@ try {
   await step('D Drittes Mitglied mit manuellem Code', async () => {
     c = await page();
     await c.goto(origin + '/join');
+    await register(c, 'Cora');
+    await link(c, 'Haushalt beitreten').click();
     await c
       .getByLabel('Einladungscode')
       .fill(
         new URLSearchParams(new URL(invitation).hash.slice(1)).get('invite'),
       );
-    await register(c, 'Cora');
     await join(c);
     await a.reload();
     await a.getByText('Cora', { exact: true }).waitFor();

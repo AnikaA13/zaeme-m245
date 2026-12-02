@@ -2,9 +2,9 @@
 
 ## Aktuelle Testversion
 
-Die Testgruppe verwendet den privat verteilten Freigabelink zur mobilen Fassung vom 2. Dezember 2026. Anika kann ihn unter «Share» beim geprüften Deployment erneut kopieren. Wer bereits einen zäme-Benutzernamen hat, kann ihn auf dem neuen Link wieder verwenden. [Deployment für Anika](https://vercel.com/zaeme1/zaeme-m245/CKMiWg7YkMg2mjbWLy32D5hEK2Zp)
+Die Projektleitung verteilt den vollständigen privaten Gastlink zur Testfassung. Bei einer neuen Veröffentlichung wird der Testalias nach der Prüfung auf die neue Fassung gesetzt. Testpersonen öffnen den Link, wählen «Registrieren» oder melden sich mit ihrem bestehenden zäme-Konto an und können danach einen Haushalt erstellen oder per Einladung beitreten.
 
-Veröffentlicht ist App-Commit `9c5490e`. Im Testbackend sind alle neun Migrationen eingespielt. Ein frisches Chromium-Profil ohne Cookies erreichte die App, die zäme-Anmeldung, die Registrierung mit Passwortbestätigung und das Manifest. Die physische Geräteprüfung ist weiterhin offen.
+Die zweite Testrunde verwendet den geschützten Alias `zaeme-haushaltstest-zaeme1.vercel.app`. Zum Teilen braucht es die vollständige von der Projektleitung privat verteilte Freigabeadresse. Künftige geprüfte Previews diesem Alias zuweisen und denselben Gastlink in einem frischen Browser kontrollieren. Der erste App-Stand dieser Testrunde war `142b64c` mit zehn Migrationen. Seit App-Stand `925c33b` zeigt derselbe Gastlink die entfernbaren Vorgaben und die korrigierten Aktionsabstände. Alle elf Migrationen sind auf dem Testbackend eingespielt. Der erneute Abruf in einem frischen Browser bestätigte die aktuellen App- und Stilressourcen. Ohne Vercel-Konto geprüft wurden Start, Registrierung, Wechsel zur Anmeldung, das Manifest und zwei echte Namensabfragen sowie der Fall eines unbekannten Barcodes. [Deploymentverwaltung für die Projektleitung](https://vercel.com/zaeme1/zaeme-m245/AQJJdTDpmyvAmSx4ZCSvGT4DrZQp)
 
 ## Geschütztes Manifest · 2. Dezember 2026
 
@@ -102,7 +102,7 @@ Der vollständige lokale Abnahmelauf gehört zum Kandidaten `1066454ef6859721145
 
 - **Android mit Chrome:** Testadresse öffnen. Im Browsermenü «App installieren» oder «Zum Startbildschirm hinzufügen» wählen und bestätigen. Die Bezeichnung hängt von der Version ab.
 - **iPhone mit Safari:** Im Teilen-Menü «Zu Home-Bildschirm hinzufügen» wählen. Falls angeboten, «Als Web-App öffnen» aktivieren und «Hinzufügen» wählen. [Apple-Anleitung](https://support.apple.com/de-ch/guide/iphone/iphea86e5236/ios)
-- Das Symbol «zäme» antippen. Beim ersten Start bei Bedarf anmelden. Die App braucht Internet für den aktuellen Vorrat und zum Speichern. Die Installationshilfe lässt sich auch im «Haushalt» öffnen.
+- Das Symbol «zäme» antippen. Beim ersten Start bei Bedarf anmelden. Die App braucht Internet für den aktuellen Vorrat und zum Speichern.
 
 ## Testabschluss und Bereinigung
 

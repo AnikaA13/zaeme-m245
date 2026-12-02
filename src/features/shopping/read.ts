@@ -8,7 +8,7 @@ export async function readShopping(scope: Scope) {
         let query = backend()
           .from('shopping_items')
           .select(
-            'id,household_id,name,quantity,unit,checked,version,created_by,created_at,updated_at',
+            'id,household_id,name,quantity,unit,checked,version,supermarket,position,created_by,created_at,updated_at',
           )
           .eq('household_id', scope.household)
           .eq('checked', checkedState);
@@ -26,9 +26,6 @@ export async function readShopping(scope: Scope) {
   );
   return groups
     .flat()
-    .sort(
-      (a, b) =>
-        a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id),
-    );
+    .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
 }
 export type ShoppingItem = Awaited<ReturnType<typeof readShopping>>[number];

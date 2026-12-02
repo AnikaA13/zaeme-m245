@@ -56,9 +56,10 @@ export function ProductForm({
   seed?: CaptureInput;
   review?: ReactNode;
 }) {
+  const options = inventoryOptions(snapshot().account?.home);
   const [base, setBase] = useState(item),
     [draft, setDraft] = useState<Draft>(() =>
-      item ? fromItem(item) : captureDraft(seed),
+      item ? fromItem(item) : captureDraft(seed, options),
     );
   const [attempted, setAttempted] = useState(false),
     [ack, setAck] = useState(false),
@@ -73,7 +74,6 @@ export function ProductForm({
     navigate = useNavigate(),
     capture = useCapture(),
     scope = inventoryScope();
-  const options = inventoryOptions(snapshot().account?.home);
   const { errors, fields, needsAck } = validate(
     draft,
     ack,
@@ -167,13 +167,15 @@ export function ProductForm({
             disabled={locked}
             onChange={(e) => change(k, e.target.value)}
           >
-            {(optional || k === 'date_type') && (
+            {(optional || k === 'date_type' || k === 'category') && (
               <option value="">
-                {k === 'symbol'
-                  ? 'Automatisch'
-                  : optional
-                    ? 'Nicht erfasst'
-                    : 'Bitte wählen'}
+                {k === 'category'
+                  ? 'Ohne Kategorie'
+                  : k === 'symbol'
+                    ? 'Automatisch'
+                    : optional
+                      ? 'Nicht erfasst'
+                      : 'Bitte wählen'}
               </option>
             )}
             {options.map((o) => (

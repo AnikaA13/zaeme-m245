@@ -34,7 +34,7 @@ it('sendet nur den Code und die Feldauswahl, übernimmt nur den Namen', async ()
   expect(fetcher).toHaveBeenCalledExactlyOnceWith(
     '/api/product?ean=0034000470693',
     {
-      credentials: 'omit',
+      credentials: 'same-origin',
       redirect: 'error',
       cache: 'no-store',
       referrerPolicy: 'no-referrer',
@@ -161,5 +161,13 @@ it('übernimmt die deutsche Sachbezeichnung als editierbare Beschreibung', async
   expect(await lookup(code, owner.signal)).toMatchObject({
     kind: 'found',
     prefill: { name: 'Kakao', description: 'Kakaopulver ohne Zucker' },
+  });
+});
+
+it('erkennt denselben UPC bei abweichender Nullauffüllung der Datenbank', async () => {
+  reply({ ...ok, code: code.slice(1) });
+  expect(await lookup(code, owner.signal)).toMatchObject({
+    kind: 'found',
+    prefill: { barcode: code, name: 'Kakao' },
   });
 });

@@ -47,6 +47,8 @@ const messages: Record<string, string> = {
   AUTH_REQUIRED: 'Deine Sitzung ist abgelaufen. Melde dich erneut an.',
   FORBIDDEN: 'Dir fehlt die Berechtigung. Der Zugang wird neu geprüft.',
   NOT_FOUND: 'Dieser Eintrag ist nicht mehr verfügbar.',
+  OPTION_IN_USE:
+    'Diese Auswahl wird noch im Vorrat verwendet. Ordne die betroffenen Lebensmittel zuerst neu zu.',
   INVALID: 'Bitte überprüfe deine Eingabe.',
   STALE:
     'Die Daten wurden geändert. Prüfe den aktuellen Stand und bestätige erneut.',

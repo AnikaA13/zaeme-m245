@@ -185,6 +185,7 @@ export async function coreInventory({ a, b, step, layout, origin }) {
     await reserve(b, '2');
     await reserve(a, '1');
     await reserve(a, '2');
+    await a.getByText('Reservierungen anzeigen').click();
     await a.getByText('Bea · 2 Stück').waitFor();
     await screenshot(a, 'detail');
     await a.getByText('Bea · 2 Stück').scrollIntoViewIfNeeded();

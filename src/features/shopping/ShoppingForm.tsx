@@ -18,6 +18,7 @@ export function ShoppingForm({
   const [name, setName] = useState(item?.name ?? initialName);
   const [amount, setAmount] = useState(item?.quantity?.toString() ?? '');
   const [unit, setUnit] = useState(item?.unit ?? '');
+  const [supermarket, setSupermarket] = useState(item?.supermarket ?? '');
   const [version, setVersion] = useState(item?.version);
   const [error, setError] = useState('');
   const write = useWrite(),
@@ -35,6 +36,10 @@ export function ShoppingForm({
         );
       const fields = {
         name: validName,
+        supermarket:
+          supermarket.trim().toLocaleLowerCase('de-CH') === 'unbekannt'
+            ? null
+            : supermarket.trim() || null,
         quantity: amount ? decimal(amount, unit) : null,
         unit: unit || null,
       };
@@ -98,6 +103,21 @@ export function ShoppingForm({
             ))}
           </select>
         </label>
+        <label>
+          Supermarkt (optional)
+          <input
+            list="shopping-stores"
+            maxLength={64}
+            value={supermarket}
+            placeholder="Unbekannt"
+            onChange={(e) => setSupermarket(e.target.value)}
+          />
+        </label>
+        <datalist id="shopping-stores">
+          {['Migros', 'Coop', 'Lidl', 'Aldi', 'Denner'].map((store) => (
+            <option key={store} value={store} />
+          ))}
+        </datalist>
         {stale && item && (
           <section role="alert">
             <p>

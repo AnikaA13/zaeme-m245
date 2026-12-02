@@ -19,7 +19,11 @@ type Inventory =
   | 'consume_item'
   | 'delete_item';
 export type ShoppingMutation =
-  'create_shopping' | 'edit_shopping' | 'check_shopping' | 'delete_shopping';
+  | 'create_shopping'
+  | 'edit_shopping'
+  | 'check_shopping'
+  | 'delete_shopping'
+  | 'move_shopping';
 type Mutation =
   | ShoppingMutation
   | 'configure_household'

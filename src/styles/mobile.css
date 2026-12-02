@@ -519,7 +519,7 @@ svg {
   gap: 16px;
   padding: 0 16px 4px 46px;
 }
-.review-screen .row-actions button {
+.review-screen .row-actions .text-button {
   color: var(--danger-ink);
 }
 .snackbar {
@@ -719,15 +719,92 @@ button.catalog-toggle[aria-expanded='true'] {
   display: flex;
   flex-wrap: wrap;
   list-style: none;
-  gap: var(--space-1);
+  gap: 0 8px;
   margin: 0;
   padding: 0;
 }
 .catalog-values li {
-  display: inline;
-  background: var(--soft);
+  display: flex;
+  padding: 0;
   border: 0;
-  border-radius: 8px;
-  padding: 4px 8px;
+  background: transparent;
+  min-width: 0;
+  max-width: 100%;
+}
+.catalog-values button.remove-option {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  width: auto;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--color-violet-dark);
+}
+.catalog-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: var(--soft);
   font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: start;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.catalog-cross {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-purple);
+}
+.catalog-values button:hover .catalog-pill,
+.catalog-values button:focus-visible .catalog-pill {
+  box-shadow: inset 0 0 0 1px var(--color-purple);
+}
+.current-household {
+  min-height: 44px;
+}
+.action-screen:not([hidden]) {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  padding-block-end: 16px;
+}
+.action-screen .amounts {
+  margin-block: 0;
+}
+.action-screen > a:first-child {
+  justify-self: start;
+}
+.detail-stock {
+  margin: 12px 0 8px;
+}
+.reservation-details {
+  margin-block: 8px;
+}
+
+.shop-sort {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.shop-sort select {
+  width: auto;
+  max-width: 100%;
+}
+.shopping-store {
+  color: var(--color-purple);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.row-actions {
+  flex-wrap: wrap;
 }

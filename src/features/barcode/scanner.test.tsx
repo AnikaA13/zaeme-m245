@@ -102,7 +102,7 @@ it('akzeptiert nur eine Kamera und beendet sie vor dem einmaligen Lookup', async
   for (const track of tracks) expect(track.stop).toHaveBeenCalledOnce();
   expect(acquire).toHaveBeenCalledExactlyOnceWith({
     audio: false,
-    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } },
+    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } },
   });
 });
 it.each([

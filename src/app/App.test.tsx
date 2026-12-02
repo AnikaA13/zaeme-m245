@@ -5,7 +5,7 @@ import { App } from './App';
 import * as session from '../features/auth/session';
 
 describe('zäme', () => {
-  it('führt Gäste von der Startseite zur Haushaltsauswahl', () => {
+  it('führt Gäste von der Startseite zu Anmeldung und Registrierung', () => {
     const guest = { ...session.snapshot(), phase: 'guest' as const };
     vi.spyOn(session, 'snapshot').mockReturnValue(guest);
     render(
@@ -18,9 +18,15 @@ describe('zäme', () => {
     expect(main).toContainElement(
       screen.getByRole('heading', { name: 'Gemeinsam alles im Blick.' }),
     );
-    expect(
-      screen.getByRole('link', { name: 'Haushalt erstellen' }),
-    ).toHaveAttribute('href', '/auth/register');
+    expect(screen.getByRole('link', { name: 'Registrieren' })).toHaveAttribute(
+      'href',
+      '/auth/register',
+    );
+    expect(screen.getByRole('link', { name: 'Anmelden' })).toHaveAttribute(
+      'href',
+      '/auth/login',
+    );
+    expect(screen.queryByRole('link', { name: /Haushalt/ })).toBeNull();
     vi.restoreAllMocks();
   });
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Glyph } from '../../components/ui/Glyph';
 import { snapshot } from '../auth/session';
 import { today } from '../inventory/domain';
@@ -12,6 +12,8 @@ import { readShopping, type ShoppingItem } from './read';
 import { ShoppingForm } from './ShoppingForm';
 
 export function ShoppingPage({ editId }: { editId?: string }) {
+  const [params, setParams] = useSearchParams();
+  const sort = params.get('sort') === 'store' ? 'store' : 'manual';
   const [menu, setMenu] = useState<string | null>(null);
   const result = useResource('shopping', readShopping);
   const [removing, setRemoving] = useState<ShoppingItem | null>(null);
@@ -51,7 +53,7 @@ export function ShoppingPage({ editId }: { editId?: string }) {
             <button onClick={result.again}>Erneut laden</button>
           </>
         )}
-        <div hidden={result.error}>
+        <div className="action-screen" hidden={result.error}>
           <ShoppingForm key={editId} item={item} />
         </div>
       </>
@@ -96,9 +98,36 @@ export function ShoppingPage({ editId }: { editId?: string }) {
           </div>
         </div>
       )}
+      {rows.length > 0 && (
+        <label className="shop-sort">
+          Sortierung
+          <select
+            value={sort}
+            onChange={(e) => {
+              setMenu(null);
+              setParams(e.target.value === 'store' ? { sort: 'store' } : {}, {
+                replace: true,
+              });
+            }}
+          >
+            <option value="manual">Eigene Reihenfolge</option>
+            <option value="store">Nach Supermarkt</option>
+          </select>
+        </label>
+      )}
       {write.message && <p role="alert">{write.message}</p>}
       {[false, true].map((done) => {
         const items = rows.filter((row) => row.checked === done);
+        if (sort === 'store')
+          items.sort(
+            (a, b) =>
+              Number(!a.supermarket) - Number(!b.supermarket) ||
+              (a.supermarket ?? '').localeCompare(
+                b.supermarket ?? '',
+                'de-CH',
+                { sensitivity: 'base' },
+              ),
+          );
         const title = done ? 'Eingekauft' : 'Noch einkaufen';
         return (
           <section key={title} aria-label={title}>
@@ -108,7 +137,7 @@ export function ShoppingPage({ editId }: { editId?: string }) {
             </div>
             {items.length ? (
               <ul className="shopping-list">
-                {items.map((item) => {
+                {items.map((item, index) => {
                   const args = { ...context, id: item.id, v: item.version };
                   const valid =
                     Number.isSafeInteger(item.version) && item.version > 0;
@@ -141,6 +170,9 @@ export function ShoppingPage({ editId }: { editId?: string }) {
                               {quantity(item.quantity, item.unit)}
                             </span>
                           )}
+                          <span className="shopping-store">
+                            {item.supermarket || 'Unbekannt'}
+                          </span>
                           <small>
                             {[
                               members?.find(
@@ -166,6 +198,34 @@ export function ShoppingPage({ editId }: { editId?: string }) {
                       </button>
                       {menu === item.id && (
                         <div className="row-actions">
+                          {sort === 'manual' &&
+                            [-1, 1].map((offset) => {
+                              const neighbour = items[index + offset];
+                              if (!neighbour) return null;
+                              const up = offset < 0;
+                              return (
+                                <button
+                                  key={offset}
+                                  className="secondary"
+                                  type="button"
+                                  disabled={
+                                    !valid ||
+                                    write.blocked('move_shopping', item.id)
+                                  }
+                                  onClick={() =>
+                                    void write.submit(
+                                      'move_shopping',
+                                      { ...args, neighbour: neighbour.id, up },
+                                      item.name,
+                                      'Reihenfolge gespeichert.',
+                                      () => setMenu(null),
+                                    )
+                                  }
+                                >
+                                  {up ? 'Nach oben' : 'Nach unten'}
+                                </button>
+                              );
+                            })}
                           <Link
                             className="secondary"
                             aria-label={item.name + ' bearbeiten'}

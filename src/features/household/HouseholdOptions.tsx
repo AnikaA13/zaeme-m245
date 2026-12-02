@@ -49,7 +49,11 @@ export function HouseholdOptions({
         .filter((kind) => kind !== 'name' || owner)
         .map((kind) => {
           const { title, field, save } = labels[kind];
-          const standard = kind === 'location' ? locations : categories;
+          const standard =
+            kind === 'location'
+              ? home.default_locations
+              : home.default_categories;
+          const presets = kind === 'location' ? locations : categories;
           const custom =
             kind === 'location'
               ? home.custom_locations
@@ -66,7 +70,14 @@ export function HouseholdOptions({
                 entry.toLocaleLowerCase('de-CH') ===
                 label.toLocaleLowerCase('de-CH'),
             );
-          const full = kind !== 'name' && custom.length >= 100;
+          const full =
+            kind !== 'name' &&
+            custom.length >= 100 &&
+            !presets.some(
+              (p) =>
+                p.toLocaleLowerCase('de-CH') ===
+                label.toLocaleLowerCase('de-CH'),
+            );
           const stale = kind === 'name' && original !== home.name;
           const expanded = open === kind;
           return (
@@ -130,7 +141,36 @@ export function HouseholdOptions({
                     {kind !== 'name' && (
                       <ul className="catalog-values" aria-label={title}>
                         {[...standard, ...custom].map((v) => (
-                          <li key={v}>{v}</li>
+                          <li key={v}>
+                            <button
+                              type="button"
+                              className="remove-option"
+                              disabled={action.busy}
+                              aria-label={v + ' entfernen'}
+                              onClick={() =>
+                                void action.run(async () => {
+                                  await mutate('configure_household', {
+                                    h: home.id,
+                                    g: home.g,
+                                    v: home.version,
+                                    kind: 'remove_' + kind,
+                                    label: v,
+                                  });
+                                  announce('«' + v + '» entfernt.', true);
+                                })
+                              }
+                            >
+                              <span className="catalog-pill">
+                                <span>{v}</span>
+                                <span
+                                  aria-hidden="true"
+                                  className="catalog-cross"
+                                >
+                                  ×
+                                </span>
+                              </span>
+                            </button>
+                          </li>
                         ))}
                       </ul>
                     )}

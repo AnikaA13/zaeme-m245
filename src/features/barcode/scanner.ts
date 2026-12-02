@@ -91,7 +91,7 @@ export function startScanner(
           audio: false,
           video: {
             facingMode: { ideal: 'environment' },
-            width: { ideal: 1280 },
+            width: { ideal: 1920 },
           },
         });
         requesting = false;
@@ -115,6 +115,18 @@ export function startScanner(
         if (tracks.every((track) => track.readyState === 'ended')) {
           finish({ kind: 'unavailable' });
           return;
+        }
+        const camera = tracks[0];
+        const caps = camera.getCapabilities?.() as
+          (MediaTrackCapabilities & { focusMode?: string[] }) | undefined;
+        if (caps?.focusMode?.includes('continuous')) {
+          void camera
+            .applyConstraints({
+              advanced: [
+                { focusMode: 'continuous' } as MediaTrackConstraintSet,
+              ],
+            })
+            .catch(() => {});
         }
         video.playsInline = true;
         video.muted = true;
@@ -156,7 +168,7 @@ export function startScanner(
           hinted = true;
           onState('unreadable');
         }
-        if (!done) timer = window.setTimeout(tick, 160);
+        if (!done) timer = window.setTimeout(tick, 100);
       }
       tick();
     }

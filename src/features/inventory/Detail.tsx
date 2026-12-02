@@ -1,3 +1,4 @@
+import { Reservation } from './StockRow';
 import { ProductIcon } from './ProductIcon';
 import { ProductSource } from '../capture/ProductSource';
 import { useCallback, useState } from 'react';
@@ -117,27 +118,17 @@ function AmountForm({
           <dt>Gesamtbestand</dt>
           <dd>{q(item.quantity)}</dd>
         </div>
-        <div>
-          <dt>Für dich verfügbar</dt>
-          <dd>{q(item.consumable_quantity)}</dd>
-        </div>
-        {reserve && (
-          <>
-            <div>
-              <dt>Für dich reserviert</dt>
-              <dd>{q(item.own_quantity)}</dd>
-            </div>
-            <div>
-              <dt>Für andere reserviert</dt>
-              <dd>
-                {q(
-                  fromMillis(
-                    millis(item.reserved_quantity) - millis(item.own_quantity),
-                  ),
-                )}
-              </dd>
-            </div>
-          </>
+        {item.consumable_quantity < item.quantity && (
+          <div>
+            <dt>Für dich verfügbar</dt>
+            <dd>{q(item.consumable_quantity)}</dd>
+          </div>
+        )}
+        {reserve && item.own_quantity > 0 && (
+          <div>
+            <dt>Für dich reserviert</dt>
+            <dd>{q(item.own_quantity)}</dd>
+          </div>
         )}
       </dl>
       {reserve ? (
@@ -290,7 +281,9 @@ export function Detail({
   const form = (child: React.ReactNode) => (
     <>
       {result.error && <ReadFailure again={result.again} />}
-      <div hidden={result.error}>{child}</div>
+      <div className="action-screen" hidden={result.error}>
+        {child}
+      </div>
     </>
   );
   if (action === 'shopping')
@@ -317,7 +310,7 @@ export function Detail({
       <div className="detail-identity">
         <ProductIcon name={item.name} symbol={item.symbol} />
         <div>
-          <p className="context-label">{item.category}</p>
+          {item.category && <p className="context-label">{item.category}</p>}
           <h1>{item.name}</h1>
         </div>
       </div>
@@ -326,7 +319,28 @@ export function Detail({
       )}
       <Status item={item} days={days} day={day} />
       {item.barcode && <ProductSource barcode={item.barcode} />}
-      {item.location && <p>Lagerort · {item.location}</p>}
+      <p className="detail-stock">
+        <strong>{q(item.quantity)}</strong>
+        {item.location && <> · {item.location}</>}
+      </p>
+      <Reservation item={item} owners={owners ?? undefined} />
+      {item.reserved_quantity > 0 &&
+        (owners === null ? (
+          <ReadFailure again={result.again} />
+        ) : (
+          owners.length > 1 && (
+            <details className="reservation-details">
+              <summary>Reservierungen anzeigen</summary>
+              <ul>
+                {owners.map((o) => (
+                  <li key={o.user}>
+                    {o.name} · {q(o.quantity)}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        ))}
       {remove && (
         <p className="safety">
           Das Verbrauchsdatum ist überschritten. Dieses Lebensmittel nicht mehr
@@ -343,22 +357,6 @@ export function Detail({
       <Link className="primary" to={base + '/consume'}>
         {remove ? 'Aus Bestand entfernen' : 'Verbrauchen'}
       </Link>
-      <dl className="amounts">
-        {(
-          [
-            ['Gesamtbestand', item.quantity],
-            ['Reserviert', item.reserved_quantity],
-            ['Davon für dich reserviert', item.own_quantity],
-            ['Frei verfügbar', item.free_quantity],
-            ['Für dich verfügbar', item.consumable_quantity],
-          ] as const
-        ).map(([k, v]) => (
-          <div key={k}>
-            <dt>{k}</dt>
-            <dd>{q(v)}</dd>
-          </div>
-        ))}
-      </dl>
       <div className="choices">
         <Link className="secondary" to={base + '/reserve'}>
           {item.own_quantity ? 'Reservierung bearbeiten' : 'Reservieren'}
@@ -370,25 +368,6 @@ export function Detail({
           Bearbeiten
         </Link>
       </div>
-      {item.reserved_quantity > 0 && (
-        <section>
-          <h2>Reservierungen</h2>
-          {owners ? (
-            <ul>
-              {owners.map((o) => (
-                <li key={o.user}>
-                  {o.name} · {q(o.quantity)}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ReadFailure again={result.again} />
-          )}
-        </section>
-      )}
-      <button className="text-button" onClick={result.again}>
-        Eintrag aktualisieren
-      </button>
     </>
   );
 }

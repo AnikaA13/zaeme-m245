@@ -29,7 +29,7 @@ export async function loadAccount(
   const response = await db
     .from('households')
     .select(
-      'id,name,owner_id,version,warning_days,custom_categories,custom_locations,household_members!household_members_household_id_fkey(user_id,generation,profiles!household_members_user_id_fkey(display_name))',
+      'id,name,owner_id,version,warning_days,default_categories,default_locations,custom_categories,custom_locations,household_members!household_members_household_id_fkey(user_id,generation,profiles!household_members_user_id_fkey(display_name))',
     )
     .eq('id', h)
     .setHeader('Authorization', 'Bearer ' + jwt)

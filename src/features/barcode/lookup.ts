@@ -30,7 +30,7 @@ function classify(barcode: Ean13, status: number, data: unknown): LookupResult {
     return invalid;
   // OFF kann äquivalente, mit Nullen aufgefüllte GTIN in Normalform liefern.
   if (
-    !/^(?:[0-9]{8}|[0-9]{13})$/.test(data.code) ||
+    !/^(?:[0-9]{8}|[0-9]{12,13})$/.test(data.code) ||
     data.code.padStart(13, '0') !== barcode
   )
     return invalid;
@@ -103,7 +103,7 @@ export async function lookupProduct(
   try {
     const response = await fetch('/api/product?ean=' + barcode, {
       signal: controller.signal,
-      credentials: 'omit',
+      credentials: 'same-origin',
       cache: 'no-store',
       redirect: 'error',
       referrerPolicy: 'no-referrer',

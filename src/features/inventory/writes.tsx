@@ -45,6 +45,7 @@ const createKey = JSON.stringify(['create_item', '']);
 function describe(name: Name, args: Payloads[Name]) {
   if (name === 'set_warning_days' && 'days' in args)
     return 'Warnfrist · ' + args.days + ' Tage';
+  if (name === 'move_shopping') return 'Reihenfolge ändern';
   if (name === 'delete_shopping') return 'Einkaufseintrag entfernen';
   if ('checked' in args)
     return args.checked ? 'Als eingekauft markieren' : 'Wieder öffnen';

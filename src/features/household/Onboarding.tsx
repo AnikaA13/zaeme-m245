@@ -91,7 +91,7 @@ export function CreatePage() {
     </>
   );
 }
-export function JoinPage({ guest = false }: { guest?: boolean }) {
+export function JoinPage() {
   const navigate = useNavigate();
   const [token, setToken] = useState(intent.get()?.token ?? ''),
     [preview, setPreview] = useState('');
@@ -99,16 +99,11 @@ export function JoinPage({ guest = false }: { guest?: boolean }) {
   return (
     <>
       <h1>Haushalt beitreten</h1>
-      <p>
-        {guest
-          ? 'Melde dich an, um eine Einladung zu prüfen.'
-          : 'Öffne deinen Einladungslink oder füge den Einladungscode ein.'}
-      </p>
+      <p>Öffne deinen Einladungslink oder füge den Einladungscode ein.</p>
       <Form
         submit={() =>
           void action.run(async () => {
             if (!validToken(token)) throw new FlowError('INVITE_INVALID');
-            if (guest) return;
             const scope = activeScope();
             if (intent.get()?.token !== token)
               throw new FormError(
@@ -154,34 +149,12 @@ export function JoinPage({ guest = false }: { guest?: boolean }) {
           </p>
         )}
         {action.feedback}
-        {!guest && (
-          <button disabled={action.busy}>
-            {preview ? 'Beitritt bestätigen' : 'Einladung prüfen'}
-          </button>
-        )}
+
+        <button disabled={action.busy}>
+          {preview ? 'Beitritt bestätigen' : 'Einladung prüfen'}
+        </button>
       </Form>
-      {guest && (
-        <>
-          <Link
-            className="primary"
-            to="/auth/register"
-            onClick={() => {
-              if (!intent.get()) intent.set('join');
-            }}
-          >
-            Konto erstellen
-          </Link>
-          <Link
-            to="/auth/login"
-            onClick={() => {
-              if (!intent.get()) intent.set('join');
-            }}
-          >
-            Anmelden
-          </Link>
-        </>
-      )}
-      <Link to={guest ? '/welcome' : '/'} onClick={() => intent.clear()}>
+      <Link to="/" onClick={() => intent.clear()}>
         Abbrechen
       </Link>
     </>

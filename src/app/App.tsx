@@ -30,7 +30,7 @@ const paths = [
   '/shopping/edit/:id',
 ];
 export function App() {
-  const { key, state } = useLocation();
+  const { key, state, pathname } = useLocation();
   const session = useSyncExternalStore(subscribe, snapshot);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -51,13 +51,20 @@ export function App() {
             src="/Gruppe23_ProjektlogoGross.svg"
             alt="zäme"
           />
-          {session.phase === 'ready' && session.account?.home && (
-            <Link className="household-name" to="/household">
-              <Glyph name="home" size={16} />
-              <span>{session.account.home.name}</span>
-              <Glyph name="next" size={12} />
-            </Link>
-          )}
+          {session.phase === 'ready' &&
+            session.account?.home &&
+            (pathname === '/household' ? (
+              <span className="household-name current-household">
+                <Glyph name="home" size={16} />
+                <span>{session.account.home.name}</span>
+              </span>
+            ) : (
+              <Link className="household-name" to="/household">
+                <Glyph name="home" size={16} />
+                <span>{session.account.home.name}</span>
+                <Glyph name="next" size={12} />
+              </Link>
+            ))}
         </header>
         <Routes>
           {paths.map((path) => (
