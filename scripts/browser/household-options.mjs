@@ -62,6 +62,9 @@ test('Haushaltsname, eigene Vorratsauswahl und Produktsymbol über zwei Sitzunge
       .isDisabled(),
     true,
   );
+  // Erst weiterschreiben, wenn diese Sitzung den neuen Haushaltsstand anzeigt.
+  await toggle(page, 'Lagerorte').click();
+  await page.getByRole('listitem').filter({ hasText: 'Kellerregal' }).waitFor();
   await toggle(page, 'Kategorien').click();
   await page.getByLabel('Neue Kategorie').fill('Eingemachtes');
   await page.getByRole('button', { name: 'Kategorie hinzufügen' }).click();
