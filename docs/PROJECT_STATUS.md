@@ -1,5 +1,9 @@
 # Projektstand
 
+## Testlink zur mobilen Fassung · 2. Dezember 2026
+
+Die geschützte Preview von App-Commit `9c5490e` ist veröffentlicht. Der private Freigabelink führt Testpersonen ohne Vercel-Konto zur zäme-Registrierung. [Aktuelle Testversion und Prüfumfang](USER_TEST_RELEASE.md#aktuelle-testversion)
+
 ## Repository und Abnahmeunterlagen · 2. Dezember 2026
 
 Der [Redesignbericht](REDESIGN.md) dokumentiert Umsetzung und Grenzen. Die [Geräte- und Haushaltsabnahme](abnahme/ABNAHME.md) bleibt im Projekt. Historische Messdaten und frühere Übergaben sind über ihre Git-Version verlinkt. Browserprüfungen schreiben ihre Bilder und Messdaten unter `test-results/`. Die GitHub-Datenbankprüfung führt auch `npm run test:browser:mobile` aus.

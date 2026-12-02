@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 2. Dezember 2026 · Mobile Fassung für Testhaushalte
+
+Beide Migrationen für Produktdetails und Haushaltslisten sind auf dem Testbackend eingespielt. Die Anleitung verweist auf die [aktuelle Testversion](USER_TEST_RELEASE.md#aktuelle-testversion). Den vollständigen Link verteilt Anika privat.
+
 ## 2. Dezember 2026 · Projektbereinigung
 
 Abnahmekriterien und Gerätetestblätter liegen unter `docs/abnahme/`. Kopierpakete, generierte Screenshots und abgelöste Übergaben sind aus dem aktuellen Projektstand entfernt. Die Original-Logovarianten sind unter `public/` versioniert.
