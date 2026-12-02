@@ -106,7 +106,7 @@ export function Application() {
         case '/welcome':
           return <Welcome />;
         case '/join':
-          return <JoinPage guest key={state.inviteRevision} />;
+          return target('/auth/login');
         case '/auth/login':
           return <AuthForm key="login" mode="login" />;
         case '/auth/register':

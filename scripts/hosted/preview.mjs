@@ -21,7 +21,7 @@ assert.ok(
 
 const routes = [
   ['/', 'Gemeinsam alles im Blick.'],
-  ['/join', 'Haushalt beitreten'],
+  ['/join', 'Anmelden'],
   ['/auth/callback', 'Link nicht mehr gültig'],
   ['/auth/reset-password', 'Link nicht mehr gültig'],
   ['/household', 'Anmelden'],

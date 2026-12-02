@@ -130,7 +130,31 @@ export function HouseholdOptions({
                     {kind !== 'name' && (
                       <ul className="catalog-values" aria-label={title}>
                         {[...standard, ...custom].map((v) => (
-                          <li key={v}>{v}</li>
+                          <li key={v}>
+                            {v}
+                            {custom.includes(v) && (
+                              <button
+                                type="button"
+                                className="remove-option"
+                                disabled={action.busy}
+                                aria-label={v + ' entfernen'}
+                                onClick={() =>
+                                  void action.run(async () => {
+                                    await mutate('configure_household', {
+                                      h: home.id,
+                                      g: home.g,
+                                      v: home.version,
+                                      kind: 'remove_' + kind,
+                                      label: v,
+                                    });
+                                    announce('«' + v + '» entfernt.', true);
+                                  })
+                                }
+                              >
+                                ×
+                              </button>
+                            )}
+                          </li>
                         ))}
                       </ul>
                     )}

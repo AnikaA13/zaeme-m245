@@ -223,4 +223,57 @@ test('Haushaltsname, eigene Vorratsauswahl und Produktsymbol über zwei Sitzunge
   await page.getByRole('button', { name: 'Änderungen speichern' }).click();
   await page.getByRole('heading', { name: 'Apfelmus' }).waitFor();
   assert.equal((await f.rows(owner, 'active_inventory'))[0].symbol, null);
+
+  for (const [kind, label] of [
+    ['remove_location', fields.location],
+    ['remove_category', fields.category],
+  ]) {
+    f.error(
+      await send(member, 'configure_household', {
+        ...b,
+        v: await version(),
+        kind,
+        label,
+      }),
+      'OPTION_IN_USE',
+    );
+  }
+  await page.goto(origin + '/household');
+  assert.equal(await page.locator('header a').count(), 0);
+  await toggle(page, 'Lagerorte').click();
+  await page.getByRole('button', { name: 'Speisekammer entfernen' }).click();
+  await page
+    .getByRole('button', { name: 'Speisekammer entfernen' })
+    .waitFor({ state: 'detached' });
+  assert.deepEqual((await f.rows(member, 'households'))[0].custom_locations, [
+    'Kellerregal',
+  ]);
+
+  await page.goto(origin + '/shopping');
+  for (const [name, store] of [
+    ['Milch', 'Migros'],
+    ['Salz', ''],
+    ['Brot', 'Coop'],
+  ]) {
+    await page.getByRole('link', { name: 'Eintrag hinzufügen' }).click();
+    await page.getByLabel('Name', { exact: true }).fill(name);
+    await page.getByLabel('Supermarkt (optional)').fill(store);
+    await page.getByRole('button', { name: 'Speichern', exact: true }).click();
+    await page.getByRole('checkbox', { name, exact: true }).waitFor();
+  }
+  await peer.goto(origin + '/shopping');
+  await page.getByRole('button', { name: 'Aktionen für Salz' }).click();
+  await page.getByRole('button', { name: 'Nach oben' }).click();
+  const names = (p) => p.locator('.shopping-info strong').allTextContents();
+  await peer.waitForFunction(
+    () =>
+      globalThis.document.querySelector('.shopping-info strong')
+        ?.textContent === 'Salz',
+  );
+  assert.deepEqual(await names(peer), ['Salz', 'Milch', 'Brot']);
+  await page.getByLabel('Sortierung').selectOption('store');
+  assert.deepEqual(await names(page), ['Brot', 'Milch', 'Salz']);
+  await page.reload();
+  await page.getByRole('checkbox', { name: 'Milch' }).waitFor();
+  assert.deepEqual(await names(page), ['Brot', 'Milch', 'Salz']);
 });

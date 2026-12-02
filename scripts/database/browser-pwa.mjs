@@ -144,10 +144,11 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
   await page.goto(origin + '/shopping');
   await page.getByText('Keine offenen Einkaufseinträge.').waitFor();
   await page.goto(origin + '/household');
-  const guide = page.getByText('zäme installieren', { exact: true });
-  await guide.focus();
-  await page.keyboard.press('Enter');
-  await page.getByText(/iPhone mit Safari/).waitFor();
+  assert.equal(
+    await page.getByText('zäme installieren', { exact: true }).count(),
+    0,
+  );
+  await page.getByRole('button', { name: /^Lagerorte/ }).focus();
   await page.keyboard.press('Tab');
   assert.equal(
     await page.evaluate(() => {

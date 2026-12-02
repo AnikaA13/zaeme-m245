@@ -11,22 +11,27 @@ export function createDecoder() {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) throw new Error('Kein Bildkontext verfügbar.');
   const reader = new EAN13Reader();
+  let frame = 0;
+  let luminance = new Uint8ClampedArray(0);
   return (video: HTMLVideoElement) => {
     if (video.readyState < 2 || !video.videoWidth || !video.videoHeight)
       return null;
-    const scale = Math.min(
-      1,
-      1280 / Math.max(video.videoWidth, video.videoHeight),
-    );
+    // Meist genügt der Zielstreifen. Regelmässig auch versetzte Barcodes suchen.
+    const full = ++frame % 5 === 0;
+    const sourceHeight = full
+      ? video.videoHeight
+      : Math.max(1, Math.round(video.videoHeight * 0.32));
+    const top = Math.floor((video.videoHeight - sourceHeight) / 2);
+    const scale = Math.min(1, (full ? 1280 : 1920) / video.videoWidth);
     const w = Math.max(1, Math.round(video.videoWidth * scale));
-    const h = Math.max(1, Math.round(video.videoHeight * scale));
+    const h = Math.max(1, Math.round(sourceHeight * scale));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
     }
-    ctx.drawImage(video, 0, 0, w, h);
+    ctx.drawImage(video, 0, top, video.videoWidth, sourceHeight, 0, 0, w, h);
     const rgba = ctx.getImageData(0, 0, w, h).data;
-    const luminance = new Uint8ClampedArray(w * h);
+    if (luminance.length !== w * h) luminance = new Uint8ClampedArray(w * h);
     for (let i = 0; i < luminance.length; i++) {
       const p = i * 4;
       luminance[i] = (rgba[p] + 2 * rgba[p + 1] + rgba[p + 2]) >>> 2;

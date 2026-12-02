@@ -5,7 +5,13 @@ import { expiry, quantity, showDate } from './domain';
 import type { Item, Owner } from './read';
 import { ProductIcon } from './ProductIcon';
 
-function Reservation({ item, owners }: { item: Item; owners?: Owner[] }) {
+export function Reservation({
+  item,
+  owners,
+}: {
+  item: Item;
+  owners?: Owner[];
+}) {
   if (!item.reserved_quantity) return null;
   const full = !item.free_quantity;
   const who =

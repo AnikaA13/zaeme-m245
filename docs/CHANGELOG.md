@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 2. Dezember 2026 · Zweite mobile Testrunde
+
+Direkte Registrierung und Anmeldung, übersichtliche Produktdetails, Abstand zwischen Speichern und Abbrechen. Im Haushalt entfallen Installationshinweis und Selbstverlinkung. Ungenutzte eigene Lagerorte und Kategorien lassen sich entfernen. Einkaufseinträge haben einen optionalen Supermarkt, eine Supermarktsortierung und eine über alle Mitglieder synchronisierte Reihenfolge. Die Produktsuche nutzt den vorhandenen Gastzugang zur zäme-Testseite. ZXing prüft bevorzugt den Zielstreifen in hoher Auflösung.
+
 ## 2. Dezember 2026 · Mobile Fassung für Testhaushalte
 
 Beide Migrationen für Produktdetails und Haushaltslisten sind auf dem Testbackend eingespielt. Die Anleitung verweist auf die [aktuelle Testversion](USER_TEST_RELEASE.md#aktuelle-testversion). Den vollständigen Link verteilt Anika privat.

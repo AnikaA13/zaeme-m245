@@ -3,7 +3,7 @@ create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 select no_plan();
 select columns_are('public','household_signals',array['id','revision']);
-select columns_are('public','shopping_items',array['id','household_id','name','quantity','unit','checked','version','created_at','updated_at','created_by']);
+select columns_are('public','shopping_items',array['id','household_id','name','quantity','unit','checked','version','created_at','updated_at','created_by','supermarket','position']);
 select is(array(select schemaname||'.'||tablename from pg_publication_tables where pubname='supabase_realtime'),
   array['public.household_signals'],'Ausschliesslich die Signalzeile publiziert');
 select ok(pubupdate and not pubinsert and not pubdelete and not pubtruncate and not puballtables,'Nur UPDATE publiziert')

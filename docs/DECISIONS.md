@@ -1,5 +1,9 @@
 # Technische Entscheidungen
 
+## Zweite Testrunde · 2. Dezember 2026
+
+Die Reihenfolge der Einkaufsliste gilt für den ganzen Haushalt. Beim Verschieben prüft der Server Version, Einkaufsstatus und Nachbarposition unter der Haushaltssperre. Supermarktsortierung ist eine persönliche Ansicht. Bestehende Artikel behalten die ursprüngliche Reihenfolge. Ältere Clients können weiterhin ohne Supermarktfeld schreiben. Die Löschsperre bei eigenen Lagerorten und Kategorien gilt für aktive Chargen, historische Einträge behalten ihre Bezeichnung.
+
 ## 2. Dezember 2026 · Eigene Lagerorte, Kategorien und Produktsymbole
 
 Der PO möchte die Listen als Haushalt pflegen. Alle Mitglieder können Bezeichnungen hinzufügen. Das Umbenennen des Haushalts folgt der vorhandenen Eigentümerrolle. Bestehende Chargen speichern ihre Bezeichnungen weiter als Text. Zwei zusätzliche Listen in der geschützten Haushaltszeile genügen für diesen Umfang. Ein Trigger validiert beide Zuordnungen und der versionierte RPC meldet Änderungen über das vorhandene Haushaltssignal.

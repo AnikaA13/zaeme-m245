@@ -325,7 +325,9 @@ export type Database = {
           household_id: string;
           id: string;
           name: string;
+          position: number;
           quantity: number | null;
+          supermarket: string | null;
           unit: string | null;
           updated_at: string;
           version: number;
@@ -338,7 +340,9 @@ export type Database = {
           household_id: string;
           id?: string;
           name: string;
+          position?: number;
           quantity?: number | null;
+          supermarket?: string | null;
           unit?: string | null;
           updated_at?: string;
           version?: number;
@@ -350,7 +354,9 @@ export type Database = {
           household_id?: string;
           id?: string;
           name?: string;
+          position?: number;
           quantity?: number | null;
+          supermarket?: string | null;
           unit?: string | null;
           updated_at?: string;
           version?: number;
@@ -610,6 +616,24 @@ export type Database = {
       };
       list_invites: {
         Args: { h: string };
+        Returns: Database['public']['CompositeTypes']['rpc_result'];
+        SetofOptions: {
+          from: '*';
+          to: 'rpc_result';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      move_shopping: {
+        Args: {
+          g: string;
+          h: string;
+          id: string;
+          neighbour: string;
+          op: string;
+          up: boolean;
+          v: number;
+        };
         Returns: Database['public']['CompositeTypes']['rpc_result'];
         SetofOptions: {
           from: '*';

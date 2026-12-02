@@ -325,7 +325,7 @@ export function ProductForm({
         </button>
       </form>
       <button
-        className="secondary"
+        className="secondary product-cancel"
         onClick={() =>
           item ? void navigate('/inventory/' + item.id) : capture.cancel()
         }

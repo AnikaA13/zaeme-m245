@@ -1,5 +1,9 @@
 # Projektstand
 
+## Zweite mobile Testrunde · 2. Dezember 2026
+
+Anmeldung und Registrierung sind direkt erreichbar. Im Haushalt lassen sich unbenutzte eigene Katalogwerte entfernen. Supermärkte, gemeinsame Reihenfolge und die geschützte Löschung belegter Lagerorte und Kategorien wurden im lokalen Browser mit zwei Konten geprüft. Produktdetails verwenden die kompakte Reservierungsanzeige. Beim Abruf eines bekannten Barcodes auf der bisherigen Preview lieferte die Anfrage ohne Zugangscookie eine Umleitung, mit demselben Gastzugang den Produktnamen. Der optimierte Decoder wurde mit einem Kameratestvideo geprüft. Für die Erkennungsdauer auf realen Verpackungen ist ein erneuter Gerätetest erforderlich.
+
 ## Testlink zur mobilen Fassung · 2. Dezember 2026
 
 Die geschützte Preview von App-Commit `9c5490e` ist veröffentlicht. Der private Freigabelink führt Testpersonen ohne Vercel-Konto zur zäme-Registrierung. [Aktuelle Testversion und Prüfumfang](USER_TEST_RELEASE.md#aktuelle-testversion)
