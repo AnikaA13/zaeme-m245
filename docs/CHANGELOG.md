@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## Geschütztes PWA-Manifest · 2. Dezember 2026
+
+Der Browser sendet beim Laden des gleichnamigen Manifests auf dem zäme-Ursprung das bestehende Preview-Cookie mit. Eine Chromium-Prüfung mit Cookie-Pflicht deckt die Regression ab. Für den Testlink zur korrigierten Version verweist die README auf das geprüfte Deployment.
+
 ## Testanleitung und Hosted-Nachweis · 1. Dezember 2026
 
 Die README führt drei Testpersonen von der Kontoerstellung in denselben Haushalt. Anikas Vercel-Schritte sind separat aufklappbar. Die lokale Entwicklungsanleitung ist unter [Lokale Entwicklung](LOKALE_ENTWICKLUNG.md) erhalten. Die [Sitzungsübergabe](review/task011c/SITZUNGSUEBERGABE.md) dokumentiert die geprüfte App-Version, die Bereinigung und die offenen Freigaben.

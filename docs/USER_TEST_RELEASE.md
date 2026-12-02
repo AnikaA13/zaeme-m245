@@ -1,5 +1,11 @@
 # zäme 0.1.0 · Freigabe für den Haushaltstest
 
+## Geschütztes Manifest · 2. Dezember 2026
+
+Beim Test der Version `b91f81c` leitete Vercel den Manifestabruf zur Anmeldung um. Die Korrektur verwendet das bereits vorhandene Zugangscookie. Das im Konsolenbericht genannte Dialogskript stammt von der Vercel-Feedbackleiste. Die Freigabe für das Ersatz-Deployment gilt für die geschützte Preview. [Deployment und Ergebnisse des Hosted-Tests](https://github.com/AnikaA13/zaeme-m245/pull/11)
+
+Für die Geräteprüfung den vollständigen neuen Testlink in Chrome oder Safari öffnen und den Installationsablauf am Gerät prüfen. Bei der ersten Anmeldung auf dem neuen Ursprung denselben zäme-Benutzernamen und dasselbe Passwort verwenden. Der frühere Freigabestand und die offenen physischen Abnahmen sind unten dokumentiert.
+
 ## Stand am 1. Dezember 2026
 
 **CODE MERGED, RELEASE BLOCKED.** Die geschützte Preview mit App-Commit `b91f81c` ist bereit für die interne Geräteprüfung. Zwei synthetische Personen konnten eigene Konten ohne Postfach erstellen. Wiederherstellung und Bereinigung wurden auf dieser Preview geprüft. Der interne Link ist widerrufen. Ein freigegebener Gruppenlink, die physischen Geräteprüfungen und die offenen Projektentscheide stehen noch aus.
