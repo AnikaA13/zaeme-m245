@@ -53,7 +53,7 @@ it.each(comparable)('Gemeinsame Felddaten · $label', ({ fields, valid }) => {
     },
     false,
     null,
-    '2026-01-01',
+    '2024-01-01',
   );
   expect(Object.keys(result.errors).length === 0).toBe(valid);
 });
@@ -133,4 +133,20 @@ it('liest 1101 Zeilen mit exklusivem ID-Cursor', async () => {
       rows.filter((i) => i.id > cursor).slice(0, 100),
     ),
   ).toEqual(rows);
+});
+
+it('erlaubt heute und bewahrt das unveränderte Datum eines früheren Eintrags', () => {
+  const draft = {
+    ...defaults,
+    name: 'Tee',
+    expiry_date: '2026-11-30',
+    date_type: 'unbekannt',
+  };
+  expect(
+    validate(draft, false, null, '2026-12-01').errors.expiry_date,
+  ).toBeTruthy();
+  expect(
+    validate(draft, false, draft.expiry_date, '2026-12-01').errors,
+  ).toEqual({});
+  expect(validate(draft, false, null, '2026-11-30').errors).toEqual({});
 });

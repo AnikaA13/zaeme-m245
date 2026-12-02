@@ -171,12 +171,7 @@ export async function householdInventory({
         elapsed >= 0 && elapsed <= 3000,
         'Entzug nach ' + elapsed + ' ms',
       );
-      const dir =
-        process.env.ZAEME_RELEASE_REVIEW === '1'
-          ? 'docs/review/task011b/task009b'
-          : process.env.ZAEME_009B_REVIEW === '1'
-            ? 'docs/review/task009b'
-            : 'test-results/task009b';
+      const dir = 'test-results/task009b';
       await mkdir(dir, { recursive: true });
       await writeFile(
         dir + '/entzug.json',

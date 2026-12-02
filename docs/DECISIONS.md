@@ -1,14 +1,26 @@
 # Technische Entscheidungen
 
+## 2. Dezember 2026 · Eigene Lagerorte, Kategorien und Produktsymbole
+
+Der PO möchte die Listen als Haushalt pflegen. Alle Mitglieder können Bezeichnungen hinzufügen. Das Umbenennen des Haushalts folgt der vorhandenen Eigentümerrolle. Bestehende Chargen speichern ihre Bezeichnungen weiter als Text. Zwei zusätzliche Listen in der geschützten Haushaltszeile genügen für diesen Umfang. Ein Trigger validiert beide Zuordnungen und der versionierte RPC meldet Änderungen über das vorhandene Haushaltssignal.
+
+Für die Produktdarstellung verwenden wir die gewünschte Emoji-Variante. Sechzehn beschriftete Symbole stehen auch ohne Barcode zur Verfügung. Eine explizite Auswahl gehört zur Charge und fliesst in die visuelle Gruppierung ein. Die Datenbank akzeptiert weiterhin ältere Erfassungs- und Bearbeitungsaufträge.
+
+## 2. Dezember 2026 · Gemeinsame Produkte und zusätzliche Angaben
+
+Der PO wünscht den Lagerort als erste Gliederungsebene. Die Ansicht ordnet nach Haltbarkeit innerhalb des Lagerorts und erlaubt einen globalen Blick nach Datum. Technisch bleiben Vorratschargen einzeln adressierbar. Die Gruppenbildung vergleicht Barcode, getrimmten Namen ohne Beachtung der Grossschreibung, Einheit, Kategorie, Lagerort und Beschreibung. Vor der Seiteneinteilung werden kompatible Zeilen gruppiert. Unterschiedliche Daten und Reservierungen bleiben pro Charge sichtbar und bearbeitbar.
+
+Die Beschreibung gehört zur Charge und hat maximal 500 Zeichen. Ein deutscher OFF-Vorschlag kann im Entwurf überschrieben werden. Ältere Clients können weiter bearbeiten, ohne die neue Spalte zu leeren. Der bestehende RPC-Weg schützt Haushaltsgrenze, Version und Wiederholung. Neue Einkaufszeilen übernehmen serverseitig die Benutzer-ID. Alte Zeilen erhalten keinen nachträglich geschätzten Autor. Einträge mit mehreren Beitragenden benötigen vor einem schreibenden Zusammenführen eine eigene Zuordnung.
+
 ## Benutzername und Rettungscode · PO-Entscheid vom 1. Dezember 2026
 
 Die dauerhafte Änderung gilt für die gesamte Anwendung. Jede Person registriert sich mit eigenem Benutzernamen und Passwort. Ein neuer zufälliger 160-Bit-Code ersetzt nach erfolgreicher Wiederherstellung den bisherigen Code. Ohne Passwort und ohne gespeicherten Code kann die Person das Konto nicht selbst wiederherstellen. Die früher diskutierte SMTP-Einrichtung entfällt.
 
 ## Task 011C · Stand der Teilnehmerfreigabe
 
-Die PO verantwortet Code und Produkt und hat die Wahl des nächsten Zugangsschritts delegiert. Codex verwendete für die HTTP-Nachprüfung einen auf die bestehende Preview begrenzten Kurzzeitlink und widerrief ihn direkt danach. Die öffentliche Schulprojektdomain, der Mailversand und der Beginn der Einladungen sind weiterhin eigene Freigaben. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+Die PO verantwortet Code und Produkt und hat die Wahl des nächsten Zugangsschritts delegiert. Codex verwendete für die HTTP-Nachprüfung einen auf die bestehende Preview begrenzten Kurzzeitlink und widerrief ihn direkt danach. Die öffentliche Schulprojektdomain, der Mailversand und der Beginn der Einladungen sind weiterhin eigene Freigaben. [Abnahmematrix und Prüfprotokolle](abnahme/ABNAHME.md)
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011b/RELEASE_ABNAHME.md)
 
 Nach ERR_MODULE_NOT_FOUND im Vercel-Laufzeitprotokoll verwendet der relative Function-Import die ESM-Ausgabeendung .js. Die fachliche EAN-Validierung bleibt gemeinsam mit dem Browsercode. [Abnahmestand](USER_TEST_RELEASE.md)
 

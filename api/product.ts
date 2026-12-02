@@ -22,7 +22,7 @@ export default async function product(
     const upstream = await fetch(
       'https://world.openfoodfacts.org/api/v3/product/' +
         code +
-        '.json?fields=product_name_de,product_name',
+        '.json?fields=product_name_de,product_name,generic_name_de,generic_name',
       {
         headers: {
           'User-Agent': 'zaeme/0.1.0 (https://github.com/AnikaA13/zaeme-m245)',
@@ -48,6 +48,8 @@ export default async function product(
       result: { id: data.result?.id },
       status: data.status,
       product: data.product && {
+        generic_name_de: data.product.generic_name_de,
+        generic_name: data.product.generic_name,
         product_name: data.product.product_name,
         product_name_de: data.product.product_name_de,
       },

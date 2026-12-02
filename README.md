@@ -38,4 +38,4 @@ Wer den vollständigen Link erhält, kann die geschützte Preview öffnen und ei
 
 </details>
 
-[Freigabestand und Geräteprüfungen](docs/USER_TEST_RELEASE.md) · [Technische Übergabe](docs/review/task011c/SITZUNGSUEBERGABE.md) · [Lokale Entwicklung und Tests](docs/LOKALE_ENTWICKLUNG.md)
+[Freigabestand und Geräteprüfungen](docs/USER_TEST_RELEASE.md) · [Technische Übergabe](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011c/SITZUNGSUEBERGABE.md) · [Lokale Entwicklung und Tests](docs/LOKALE_ENTWICKLUNG.md)

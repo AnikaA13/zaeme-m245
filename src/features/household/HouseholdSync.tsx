@@ -132,6 +132,9 @@ export function HouseholdSync() {
       }
     }
     const focus = () => schedule(true);
+    const visible = () => {
+      if (document.visibilityState === 'visible') schedule(true);
+    };
     const online = () => {
       clearTimeout(reconnect);
       void connect();
@@ -162,6 +165,7 @@ export function HouseholdSync() {
       synchronizedScopes.delete(identity);
     };
     identity.addEventListener('abort', close, { once: true });
+    document.addEventListener('visibilitychange', visible);
     window.addEventListener('focus', focus);
     window.addEventListener('zaeme-token', token);
     window.addEventListener('zaeme-reconnected', online);
@@ -169,6 +173,7 @@ export function HouseholdSync() {
     void connect();
     return () => {
       identity.removeEventListener('abort', close);
+      document.removeEventListener('visibilitychange', visible);
       window.removeEventListener('focus', focus);
       window.removeEventListener('zaeme-token', token);
       window.removeEventListener('zaeme-reconnected', online);

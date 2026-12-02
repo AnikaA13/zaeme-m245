@@ -1,5 +1,11 @@
 # Datenmodell für den gemeinsamen Haushalt
 
+## Ergänzung der Reviewfassung vom 2. Dezember 2026
+
+Migration `20261202000100_product_details.sql` erweitert `inventory_items` und die lesende Sicht `active_inventory` um die optionale Spalte `description` (maximal 500 Zeichen). Leere Texte werden beim Schreiben als NULL gespeichert. Die Sicht verwendet weiterhin `security_invoker` und die bestehenden Haushaltsregeln.
+
+`shopping_items.created_by` verweist optional auf das Profil. Neue Einträge erhalten die aktuelle Benutzer-ID aus der authentifizierten Sitzung. Alte Zeilen bleiben ohne Zuordnung. Beim Löschen eines Profils wird die Referenz geleert. Änderungen des Einkaufsstatus und des Namens ändern die ursprüngliche Zuordnung nicht.
+
 ## Migrationen 009A
 
 `20261127000500_shopping_signals.sql` erstellt Einkauf und Signalzeilen mit den unten angegebenen Spalten und dem Index `(household_id,checked,id)`. Bestehende Haushalte erhalten Revision 1. Ein INSERT-Trigger reserviert die ID jedes künftigen Haushalts dauerhaft. `20261127000600_shopping_rpc.sql` ergänzt die vier Schreibpfade. [Lese- und Schreibvertrag](TASK_009B_VERTRAG.md)
@@ -43,7 +49,7 @@ UI und RPC erhalten identische Grenzwert-Fixtures aus F10. Namen (auch Anzeige u
 | Getränke                                                    | Stück, Packung, Liter     |
 | Milchprodukte, Sonstiges                                    | Stück, Packung, kg, Liter |
 
-CHECK erzwingt die Paare, Lagerort NULL oder Kühlschrank/Gefrierfach/Vorratsschrank/Sonstiges. Barcode NULL oder 13 ASCII-Ziffern mit gültiger EAN-13-Prüfziffer, führende Nullen erhalten. expiry_date und date_type gemeinsam NULL oder gültiges Kalenderdatum und MHD/Verbrauchsdatum/unbekannt. Gegen das heutige Kalenderdatum in Europe/Zurich beim Schreiben eines neuen/geänderten Datums prüfen. Bis einschliesslich +5 Kalenderjahre ohne Rückfrage, danach ausdrückliche Bestätigung zum konkreten Datum, über +20 ablehnen. Bei Schalttag auf Monatsende begrenzen. Keine zeitabhängige CHECK-Bedingung. Vergangene Daten erlaubt. Barcode liefert weder Datum noch Datumsart.
+Die Einheitenprüfung schützt die Standardkategorien. Eigene Kategorien erlauben alle vier Einheiten. Ein Trigger prüft Kategorie und Lagerort gegen die Vorgaben und die beiden Listen des betreffenden Haushalts. Der Lagerort darf leer bleiben. Barcode NULL oder 13 ASCII-Ziffern mit gültiger EAN-13-Prüfziffer, führende Nullen erhalten. expiry_date und date_type gemeinsam NULL oder gültiges Kalenderdatum und MHD/Verbrauchsdatum/unbekannt. Gegen das heutige Kalenderdatum in Europe/Zurich beim Schreiben eines neuen/geänderten Datums prüfen. Bis einschliesslich +5 Kalenderjahre ohne Rückfrage, danach ausdrückliche Bestätigung zum konkreten Datum, über +20 ablehnen. Bei Schalttag auf Monatsende begrenzen. Keine zeitabhängige CHECK-Bedingung. Bei der Erfassung gilt der heutige Zürcher Kalendertag als Untergrenze. Ein unverändertes altes Datum darf beim Bearbeiten bestehen bleiben. Barcode liefert weder Datum noch Datumsart.
 
 ## Beziehungen
 

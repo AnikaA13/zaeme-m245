@@ -4,7 +4,7 @@
 
 POST /api/account akzeptiert die Aktionen register und recover. Die geschützte Vercel-Preview beherbergt diese Funktion neben api/product. Bei der Anmeldung nutzt die App direkt Supabase Auth mit einer reservierten, nicht zustellbaren Kennung. Anmeldung und Wiederherstellung benötigen kein SMTP. Für lokale Vite-Aufrufe lädt nur die Server-Middleware den vertraulichen Schlüssel.
 
-Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011b/RELEASE_ABNAHME.md)
 
 Vercel kompiliert die TypeScript-Function zu einem ES-Modul. Ihr relativer EAN-Import adressiert die JavaScript-Ausgabedatei. Der Node-Test führt das emittierte Modul ohne Vite aus. [Abnahmestand](USER_TEST_RELEASE.md)
 

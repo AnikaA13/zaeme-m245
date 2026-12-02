@@ -1,3 +1,4 @@
+import { Glyph } from '../../components/ui/Glyph';
 import { useCapture } from '../../components/navigation/Navigation';
 
 export function CaptureActions() {
@@ -8,6 +9,7 @@ export function CaptureActions() {
         id="scan-add"
         onClick={() => capture.open('scan-add', '/capture/scan')}
       >
+        <Glyph name="scan" />
         Lebensmittel scannen
       </button>
       <button
@@ -15,6 +17,7 @@ export function CaptureActions() {
         id="manual-add"
         onClick={() => capture.open('manual-add', '/capture/manual')}
       >
+        <Glyph name="pencil" />
         Manuell hinzufügen
       </button>
     </div>

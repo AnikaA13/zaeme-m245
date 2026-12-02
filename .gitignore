@@ -4,6 +4,8 @@ coverage/
 .vite/
 .vercel/
 .npm-cache/
+/.worktrees/
+/zaeme-task*-review.zip
 test-results/
 playwright-report/
 playwright/.auth/

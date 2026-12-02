@@ -1,12 +1,26 @@
 # Projektstand
 
+## Repository und Abnahmeunterlagen · 2. Dezember 2026
+
+Der [Redesignbericht](REDESIGN.md) dokumentiert Umsetzung und Grenzen. Die [Geräte- und Haushaltsabnahme](abnahme/ABNAHME.md) bleibt im Projekt. Historische Messdaten und frühere Übergaben sind über ihre Git-Version verlinkt. Browserprüfungen schreiben ihre Bilder und Messdaten unter `test-results/`. Die GitHub-Datenbankprüfung führt auch `npm run test:browser:mobile` aus.
+
+## Haushalt einrichten · 2. Dezember 2026
+
+Nach dem visuellen Review misst der Browsertest den Abstand vom geöffneten Titel zur ersten Badge-Zeile für Lagerorte und Kategorien. Auf sieben Breiten von 320 bis 768 px beträgt er mindestens 16 px.
+
+Der lokale Reviewzweig unterstützt das Umbenennen durch die Eigentümerrolle, gemeinsame Lagerorte und Kategorien sowie ein frei wählbares Produktsymbol aus 16 Vorlagen. Die Migration ergänzt bestehende Daten, beide Produktformulare und die Vorratsfilter greifen auf die Haushaltsauswahl zu. Zwei angemeldete Browser-Sitzungen und ein Konto aus einem fremden Haushalt decken den gemeinsamen Ablauf und die Haushaltsgrenze ab. Lint, Typecheck, Build, 169 Vitest-Tests, 327 SQL-Prüfungen und der Vergleich der generierten Datenbanktypen waren erfolgreich. Vite meldet weiterhin einen Hauptchunk über 500 kB. Die Geräteabnahme und die weitere Gestaltung bleiben offen. [Redesign und Teststand](REDESIGN.md)
+
+## Mobile Reviewfassung · 2. Dezember 2026
+
+Arbeitszweig `design/mobile-review` ab `acc212a`. Start, Vorrat und Einkauf sind als bedienbare Screens umgesetzt. Der PO hat die Gliederung nach Lagerort mit Datumssortierung innerhalb der Gruppe gewählt. Eine additive Migration ergänzt Produktbeschreibungen und die Urheberschaft neuer Einkaufszeilen. Die Prüfung erfolgte im eigenen lokalen Supabase-Stack. Freigabe der weiteren Gestaltung, Geräteabnahme und Deployment stehen aus. [Redesign und Teststand](REDESIGN.md)
+
 ## Manifest auf der geschützten Preview · 2. Dezember 2026
 
 Chromium holte das Manifest ohne das für die Preview benötigte Zugangscookie. Der lokale Browsertest reproduzierte den Fehler und las das Manifest nach der HTML-Korrektur erfolgreich. Das im Konsolenbericht genannte Dialogskript ist Teil der Vercel-Feedbackleiste. Für die neue geschützte Preview ist diese Leiste ausgeschaltet vorgesehen. Der tatsächliche Hosted-Stand und der Link für Anika stehen im [Release-PR](https://github.com/AnikaA13/zaeme-m245/pull/11).
 
 ## Geschützte Testversion · 1. Dezember 2026
 
-App-Commit `b91f81c` läuft als geschützte Preview. Registrierung und Passwortwiederherstellung mit Rettungscode sind auf HTTPS bestanden. Anika kann nach Freigabe einen privaten Link für dieselbe Bereitstellung ausstellen. Der Geräte- und Teilnehmernachweis ist offen. [Übergabe](review/task011c/SITZUNGSUEBERGABE.md)
+App-Commit `b91f81c` läuft als geschützte Preview. Registrierung und Passwortwiederherstellung mit Rettungscode sind auf HTTPS bestanden. Anika kann nach Freigabe einen privaten Link für dieselbe Bereitstellung ausstellen. Der Geräte- und Teilnehmernachweis ist offen. [Übergabe](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011c/SITZUNGSUEBERGABE.md)
 
 ## Dauerhafter Benutzerzugang · 1. Dezember 2026
 
@@ -14,9 +28,9 @@ Die PO hat für sämtliche zäme-Versionen Benutzername und Passwort gewählt. B
 
 ## Historischer Abnahmestand 011C vom 28. November
 
-**CODE MERGED, RELEASE BLOCKED.** Die letzte Prüfung bestätigt die interne Auslieferung. Für die Freigabe fehlen Teilnehmerzugang, realer Mailversand, Android-/iPhone-Abnahme und die betrieblichen Entscheide vor den Einladungen. Die PO hat ein Android-Handy. Das iPhone kann für die Prüfung ausgeliehen werden. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+**CODE MERGED, RELEASE BLOCKED.** Die letzte Prüfung bestätigt die interne Auslieferung. Für die Freigabe fehlen Teilnehmerzugang, realer Mailversand, Android-/iPhone-Abnahme und die betrieblichen Entscheide vor den Einladungen. Die PO hat ein Android-Handy. Das iPhone kann für die Prüfung ausgeliehen werden. [Abnahmematrix und Prüfprotokolle](abnahme/ABNAHME.md)
 
-Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011b/RELEASE_ABNAHME.md)
 
 PR #5 und der main-Build sind grün. Die geschützte Preview startet, alle sechs Hosted-Migrationen und die technische Datenisolation sind verifiziert. Der erste HTTPS-Produktabruf scheiterte beim Laden des Moduls. [Abnahmestand](USER_TEST_RELEASE.md)
 
@@ -30,7 +44,7 @@ Die lokalen Datenbank-Upgrades ab Version 00200 und 00400 erhielten die bestehen
 
 ## Task 009B · Gemeinsamer Einkauf und Warnfrist
 
-Der separate lokale Integrationsbranch verbindet die abgenommene Vorratsoberfläche aus Task 008 mit dem Einkaufs- und Signalbackend aus 009A. Die Einkaufsliste, der Namensvorschlag aus dem Vorrat und die Warnfrist für den Haushalt sind implementiert. Die lokalen Prüfergebnisse, Messpunkte und Grenzen stehen in der [Übergabe für Task 011B](../REVIEW_HANDOFF.md). Die Releaseintegration bleibt bei Task 011B.
+Der separate lokale Integrationsbranch verbindet die abgenommene Vorratsoberfläche aus Task 008 mit dem Einkaufs- und Signalbackend aus 009A. Die Einkaufsliste, der Namensvorschlag aus dem Vorrat und die Warnfrist für den Haushalt sind implementiert. Die lokalen Prüfergebnisse, Messpunkte und Grenzen stehen in der [Übergabe für Task 011B](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/REVIEW_HANDOFF.md). Die Releaseintegration bleibt bei Task 011B.
 
 ## Task 009A · Lokales Backend für Einkauf und Synchronisation
 
@@ -38,7 +52,7 @@ Der separate Backend-Branch ergänzt Einkauf, transaktionale Haushaltssignale un
 
 ## Task 010B · Scanner im geschützten Erfassungsablauf
 
-Auf dem lokalen Branch `feature/m6-scanner-integration` führt ein echter Kameratreffer zur Produktprüfung und nach Bestätigung über den vorhandenen RPC in den Vorrat. Der Chromium-Test verwendet synthetisches Video, kontrollierte Anbieterantworten und einen eigenen Supabase-Stack. Die gesonderte Live-Abfrage ist im Review protokolliert. Ein freigegebener HTTPS-Ursprung, beide physischen Geräte und die Erhebung mit Haushalten stehen aus. Die Zusammenführung gehört zu 011B. [Prüfbericht](../REVIEW_HANDOFF.md) · [Messblatt](TASK_010A_GERAETETEST.md)
+Auf dem lokalen Branch `feature/m6-scanner-integration` führt ein echter Kameratreffer zur Produktprüfung und nach Bestätigung über den vorhandenen RPC in den Vorrat. Der Chromium-Test verwendet synthetisches Video, kontrollierte Anbieterantworten und einen eigenen Supabase-Stack. Die gesonderte Live-Abfrage ist im Review protokolliert. Ein freigegebener HTTPS-Ursprung, beide physischen Geräte und die Erhebung mit Haushalten stehen aus. Die Zusammenführung gehört zu 011B. [Prüfbericht](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/REVIEW_HANDOFF.md) · [Messblatt](TASK_010A_GERAETETEST.md)
 
 ## Task 010A · isolierter F06-Kern
 

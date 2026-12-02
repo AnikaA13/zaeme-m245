@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router';
 import { snapshot, subscribe } from '../features/auth/session';
+import { Glyph } from '../components/ui/Glyph';
 import { Application } from './Application';
 const paths = [
   '/',
@@ -51,7 +52,11 @@ export function App() {
             alt="zäme"
           />
           {session.phase === 'ready' && session.account?.home && (
-            <span className="household-name">{session.account.home.name}</span>
+            <Link className="household-name" to="/household">
+              <Glyph name="home" size={16} />
+              <span>{session.account.home.name}</span>
+              <Glyph name="next" size={12} />
+            </Link>
           )}
         </header>
         <Routes>

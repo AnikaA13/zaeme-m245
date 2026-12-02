@@ -92,3 +92,7 @@ Reset und Upgradeprüfung ersetzen die Daten des ausgewählten Wegwerfstacks. Vo
 Ohne Auswahl gilt die gemeinsame Konfiguration `zaeme-task005-local` mit den Ports 54321, 54322 und 54324. Für eine parallele Arbeitskopie kann eine Tasknummer wie `ZAEME_TEST_STACK=task007` angegeben werden (55321, 55322, 55324). Die abgeleiteten Dateien liegen unter `.local-stack/`. Ein neuer Terminalprozess ohne Variable oder `Remove-Item Env:ZAEME_TEST_STACK` in PowerShell wechselt zur gemeinsamen Entwicklungskonfiguration zurück.
 
 Der Datenbankworkflow führt die erweiterten SQL-, HTTP-, Typ- und Browserprüfungen sequenziell aus. GitHub startet ihn beim Pull Request oder manuell. [Task-008-Vertrag](TASK_008_VERTRAG.md) · [Testbericht](TEST_REPORT.md)
+
+## Mobile Oberflächen prüfen
+
+Auf dem laufenden lokalen Supabase-Teststack prüft `npm run test:browser:mobile` die wichtigsten Abläufe in gemeinsamen Haushalten, die Lagerorte, Filter und Bildschirmbreiten. Screenshots und Messdaten stehen nach dem Lauf unter `test-results/`.

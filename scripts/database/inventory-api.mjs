@@ -135,15 +135,21 @@ export function addInventoryCases({
     'TT03/13/14 · Gemeinsame Chargen und konsistente persönliche Mengen',
     async () => {
       const { a, b, c, d, ac, bc } = actors();
+      const date = (days) =>
+        sql(
+          "select ((now() at time zone 'Europe/Zurich')::date + " +
+            days +
+            ')::text',
+        );
       const milk = fields({
         name: 'Milch',
         quantity: '3',
-        expiry_date: '2024-02-29',
+        expiry_date: date(0),
         date_type: 'MHD',
       });
       const { id } = success(await create(a, ac, milk));
       const next = success(
-        await create(a, ac, { ...milk, expiry_date: '2024-03-01' }),
+        await create(a, ac, { ...milk, expiry_date: date(1) }),
       );
       assert.notEqual(next.id, id);
       const original = await item(b, id);
@@ -155,7 +161,7 @@ export function addInventoryCases({
           original.expiry_date,
           original.version,
         ],
-        ['Milch', 3, '2024-02-29', 1],
+        ['Milch', 3, date(0), 1],
       );
       assert.equal(await balance(d, id), undefined);
       assert.equal(await item(d, id), undefined);
@@ -167,7 +173,7 @@ export function addInventoryCases({
           ...milk,
           quantity: '5',
           name: 'Vollmilch',
-          expiry_date: '2024-03-02',
+          expiry_date: date(2),
         },
         v: 1,
         ack: false,
@@ -178,7 +184,7 @@ export function addInventoryCases({
       const updated = await item(c, id);
       assert.deepEqual(
         [updated.name, updated.quantity, updated.expiry_date, updated.version],
-        ['Vollmilch', 5, '2024-03-02', 2],
+        ['Vollmilch', 5, date(2), 2],
       );
       args = { op: op(), ...ac, id, desired: '2', v: 2 };
       const r = success(await rpc(a, 'set_reservation', args));
@@ -447,8 +453,17 @@ export function addInventoryCases({
       );
       for (const sample of fixtures.items) {
         const r = await create(a, ac, { name: 'Testcharge', ...sample.fields });
-        assert.equal(r.ok, sample.valid, sample.label + ' / ' + r.code);
-        if (!sample.valid) error(r, 'INVALID');
+        const allowed =
+          sample.valid &&
+          !(
+            sample.fields.expiry_date &&
+            sample.fields.expiry_date <
+              new Intl.DateTimeFormat('sv-SE', {
+                timeZone: 'Europe/Zurich',
+              }).format(new Date())
+          );
+        assert.equal(r.ok, allowed, sample.label + ' / ' + r.code);
+        if (!allowed) error(r, 'INVALID');
         if (sample.fields.barcode === '0123456789012') {
           const saved = await item(a, r.id);
           assert.equal(saved.barcode, sample.fields.barcode);

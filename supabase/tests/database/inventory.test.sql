@@ -2,7 +2,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 select no_plan();
-select columns_are('public','inventory_items',array['id','household_id','name','quantity','unit','category','location','expiry_date','date_type','barcode','status','created_by','version','created_at','updated_at']);
+select columns_are('public','inventory_items',array['id','household_id','name','quantity','unit','category','location','expiry_date','date_type','barcode','status','created_by','version','created_at','updated_at','description','symbol']);
 select columns_are('public','reservations',array['id','household_id','inventory_item_id','user_id','quantity','created_at','updated_at']);
 select col_is_pk('public','inventory_items','id','Primärschlüssel der Charge');
 select col_is_pk('public','reservations','id','Primärschlüssel der Reservierung');

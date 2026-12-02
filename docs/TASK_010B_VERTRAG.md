@@ -4,7 +4,7 @@
 
 ## Anschluss in 010B
 
-Die geschützte Auswahl liegt unter `/capture`, die Scanansicht unter `/capture/scan` und die manuelle Erfassung unter `/capture/manual`. `ScanPage` übernimmt nach dem einmaligen Abschluss die EAN und übergibt den geprüften Vorschlag als `seed: CaptureInput` an `ProductForm`. Ein manueller Wechsel während der Abfrage bricht sie ab und übernimmt nur die EAN. Bei verborgenem Dokument endet die Kamera. Läuft bereits die Abfrage, bleibt die EAN zur Ergänzung erhalten. Die Rückkehr zur ursprünglichen Ansicht stellt Suchpfad und Auslöser innerhalb der Mitgliedschaft wieder her. [Lokale Abnahme und Freigabegrenzen](../REVIEW_HANDOFF.md)
+Die geschützte Auswahl liegt unter `/capture`, die Scanansicht unter `/capture/scan` und die manuelle Erfassung unter `/capture/manual`. `ScanPage` übernimmt nach dem einmaligen Abschluss die EAN und übergibt den geprüften Vorschlag als `seed: CaptureInput` an `ProductForm`. Ein manueller Wechsel während der Abfrage bricht sie ab und übernimmt nur die EAN. Bei verborgenem Dokument endet die Kamera. Läuft bereits die Abfrage, bleibt die EAN zur Ergänzung erhalten. Die Rückkehr zur ursprünglichen Ansicht stellt Suchpfad und Auslöser innerhalb der Mitgliedschaft wieder her. [Lokale Abnahme und Freigabegrenzen](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/REVIEW_HANDOFF.md)
 
 ## Schnittstellen
 

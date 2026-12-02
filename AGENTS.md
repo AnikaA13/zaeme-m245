@@ -6,7 +6,7 @@ zäme is a school project for the GBS-Höhle der Löwen in Switzerland.
 
 The product helps households with three or more members manage shared groceries, inventory, expiry dates, reservations and shopping lists with minimal additional effort.
 
-Die geprüfte lokale UX- und Markenreferenz liegt unter `~/Downloads/Hoehle-der-Loewen-final (1)/Hoehle-der-Loewen/Prototyp/zaeme_mobile.html`. Der Checkout enthält weder den Prototyp noch eine separate Original-Logodatei.
+Die geprüfte lokale UX- und Markenreferenz liegt unter `~/Downloads/Hoehle-der-Loewen-final (1)/Hoehle-der-Loewen/Prototyp/zaeme_mobile.html`. Der Prototyp liegt ausserhalb des Checkouts. Die Original-Logos liegen unter `public/Gruppe23_Projektlogo*.svg`.
 
 ## Technology
 

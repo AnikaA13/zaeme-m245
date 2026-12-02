@@ -38,7 +38,7 @@ it('fragt nur den Namen mit eigener Anbieterkennung ab und begrenzt die Antwort'
   expect(upstream).toHaveBeenCalledExactlyOnceWith(
     'https://world.openfoodfacts.org/api/v3/product/' +
       code +
-      '.json?fields=product_name_de,product_name',
+      '.json?fields=product_name_de,product_name,generic_name_de,generic_name',
     {
       headers: {
         Accept: 'application/json',

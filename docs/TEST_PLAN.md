@@ -4,7 +4,7 @@
 
 Registrierung aus einer Einladung, Anmeldung in einer frischen Sitzung, doppelter Benutzername mit geänderter Grossschreibung, falsches Passwort, fremder Rettungscode, parallele Einlösung, zweiter Gebrauch, neues Passwort und Haushaltsisolation prüfen. Mailpit dient lokal nur als Kontrolle, dass keine Nachricht an die technische Kennung gesendet wurde.
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011b/RELEASE_ABNAHME.md)
 
 Nach jedem manuellen Vercel-Deployment einen bekannten EAN über die geschützte HTTPS-Adresse abrufen und die JSON-Antwort prüfen. Zusätzlich den kompilierten Node-Einstieg ohne Vite aufrufen. [Abnahmestand](USER_TEST_RELEASE.md)
 

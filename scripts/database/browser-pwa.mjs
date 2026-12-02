@@ -71,7 +71,7 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
     build: { outDir },
     preview: {
       host: '127.0.0.1',
-      port: browserPort,
+      port: browserPort + 1,
       strictPort: true,
       open: false,
     },
@@ -80,7 +80,7 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const origin = 'http://127.0.0.1:' + browserPort;
+  const origin = 'http://127.0.0.1:' + (browserPort + 1);
   const scripts = [];
   page.on('request', (r) => {
     if (r.resourceType() === 'script') scripts.push(new URL(r.url()).pathname);
@@ -132,9 +132,7 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
   await page.getByLabel('Benutzername').fill(user.email.split('@')[0]);
   await page.getByLabel('Passwort', { exact: true }).fill(user.password);
   await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
-  await page
-    .getByRole('heading', { name: 'Haltbarkeitsdaten prüfen' })
-    .waitFor();
+  await page.getByRole('heading', { name: /^Hoi / }).waitFor();
   await page.goto(origin + '/capture/manual');
   await page.getByLabel('Produktname', { exact: true }).fill('PWA-Prüfcharge');
   await page.getByRole('button', { name: 'Zum Vorrat hinzufügen' }).click();
@@ -220,6 +218,7 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
   await page.getByRole('link', { name: 'Erneut öffnen' }).click();
   await page.getByRole('link', { name: 'Vorrat', exact: true }).click();
   await page.getByText('PWA-Prüfcharge', { exact: true }).waitFor();
+  await page.goto(origin + '/household');
   await page.getByRole('button', { name: 'Abmelden' }).click();
   await page.getByText('Du bist auf diesem Gerät abgemeldet.').waitFor();
   await page.goto(origin + '/inventory');

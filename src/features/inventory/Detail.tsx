@@ -1,3 +1,4 @@
+import { ProductIcon } from './ProductIcon';
 import { ProductSource } from '../capture/ProductSource';
 import { useCallback, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -313,10 +314,16 @@ export function Detail({
   return (
     <>
       <Link to="/inventory">Zurück zum Vorrat</Link>
-      <div>
-        <p className="context-label">{item.category}</p>
-        <h1>{item.name}</h1>
+      <div className="detail-identity">
+        <ProductIcon name={item.name} symbol={item.symbol} />
+        <div>
+          <p className="context-label">{item.category}</p>
+          <h1>{item.name}</h1>
+        </div>
       </div>
+      {item.description && (
+        <p className="product-description">{item.description}</p>
+      )}
       <Status item={item} days={days} day={day} />
       {item.barcode && <ProductSource barcode={item.barcode} />}
       {item.location && <p>Lagerort · {item.location}</p>}

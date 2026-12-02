@@ -80,7 +80,7 @@ P0 = Release-Pflicht; P1 = erst nach stabilen P0-Funktionen; P2 = nicht bis zum 
 
 F07/F17 werden als gemeinsames Bestandsmodul implementiert, nicht als zyklische Entwicklungsabhängigkeit. F04 umfasst auch Einkauf, Reservierungen und Einstellungen, sobald die jeweiligen Tabellen vorhanden sind.
 
-P2: Rezepte, Bon-OCR, automatische MHD-Erkennung, eigene Icons/Kategorien, Nährwerte, Statistiken, mehrere Haushalte pro Konto, vollständiges Offline, Händlerkonten, native Apps, Hardware, Abos, wiederkehrende Reservierungen, automatische Freigabe und komplexe Berechtigungsrollen.
+P2: Rezepte, Bon-OCR, automatische MHD-Erkennung, Nährwerte, Statistiken, mehrere Haushalte pro Konto, vollständiges Offline, Händlerkonten, native Apps, Hardware, Abos, wiederkehrende Reservierungen, automatische Freigabe und komplexe Berechtigungsrollen.
 
 ## 4. Funktionale Anforderungen und Abnahme
 
@@ -111,7 +111,7 @@ Alle Kriterien sind Soll-Kriterien, keine Aussage über bereits erfolgte Umsetzu
 ### F03 – Gemeinsamer Vorrat (P0)
 
 **Story:** Als Mitglied möchte ich sehen, was vorhanden und verfügbar ist, um unnötige Einkäufe zu vermeiden.
-Felder: Name (Pflicht), Menge (Standard 1), Einheit (Stück), Kategorie (Sonstiges), Lagerort optional (Kühlschrank/Gefrierfach/Vorratsschrank/Sonstiges), Datum optional, Datumsart bei Datum (MHD/Verbrauchsdatum/unbekannt), Barcode optional.
+Felder: Name (Pflicht), Menge (Standard 1), Einheit (Stück), Kategorie (Sonstiges), Lagerort optional (Kühlschrank/Gefrierfach/Vorratsschrank/Sonstiges oder haushaltseigener Lagerort), Datum optional, Datumsart bei Datum (MHD/Verbrauchsdatum/unbekannt), Barcode optional.
 
 - AK03.1 Aktive Einträge zeigen Name, Gesamtmenge, reservierte/freie Menge falls relevant, Einheit und Datumsstatus.
 - AK03.2 Namenssuche findet Einträge unabhängig von Gross-/Kleinschreibung.
@@ -186,11 +186,12 @@ Felder: Name (Pflicht), Menge (Standard 1), Einheit (Stück), Kategorie (Sonstig
 **Story:** Als Mitglied möchte ich falsche Eingaben erkennen, bevor sie den Bestand verfälschen.
 
 - AK10.1 Name getrimmt 1–100 Zeichen; Menge >0 und <= 9999; Stück/Packung ganzzahlig, kg/Liter bis 3 Nachkommastellen; falsche Eingaben ablehnen statt runden.
-- AK10.2 Kategorien und Einheiten: Früchte/Gemüse, Fleisch/Fisch, Brot/Backwaren, Trockenwaren: Stück/Packung/kg; Milchprodukte und Sonstiges zusätzlich Liter; Getränke: Stück/Packung/Liter. Kategorieänderung prüft Einheit.
+- AK10.2 Kategorien und Einheiten: Früchte/Gemüse, Fleisch/Fisch, Brot/Backwaren, Trockenwaren: Stück/Packung/kg; Milchprodukte und Sonstiges zusätzlich Liter; Getränke: Stück/Packung/Liter. Eigene Kategorien unterstützen Stück, Packung, kg und Liter. Kategorieänderung prüft Einheit.
 - AK10.3 Datum gültig oder leer; vergangene Daten zulässig. Plausibilitätswarnung bei mehr als 5 Jahren in der Zukunft (bewusst bestätigbar); technische Obergrenze 20 Jahre ab Erfassung/Änderung, nicht als täglich neu ausgewertetes DB-CHECK. Datumstyp bei vorhandenem Datum erforderlich.
 - AK10.4 Barcode optional, für Scan EAN-13 inklusive Prüfziffer; manueller Barcode nur unterstütztes Format. Kein Datum aus Standard-EAN ableiten.
 - AK10.5 Verbrauch und Reservierung positiv, zur Einheit passend, innerhalb serverseitig berechneter Grenzen.
 - AK10.6 Ungültige direkte API-Schreibversuche werden ebenso abgelehnt; UI- und Serverregeln konsistent.
+- Ergänzung vom 2. Dezember 2026 zu F05/F14: Mitglieder können eigene Kategorien und Lagerorte im Haushalt ergänzen und bei der Erfassung sowie beim Filtern auswählen. Pro Charge ist ein Produktsymbol wählbar. Eigentümer:innen dürfen den Haushalt umbenennen.
 - AK10.7 Warnfrist ganzzahlig 0–30, Haushaltsname/Anzeigename nicht leer (max. 100 Zeichen).
 
 ### F11 – Navigation (P0)

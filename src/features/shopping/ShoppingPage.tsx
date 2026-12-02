@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { Glyph } from '../../components/ui/Glyph';
+import { snapshot } from '../auth/session';
+import { today } from '../inventory/domain';
 import { Confirm } from '../../components/ui/Confirm';
 import { quantity } from '../inventory/domain';
 import { inventoryScope } from '../inventory/read';
@@ -9,6 +12,7 @@ import { readShopping, type ShoppingItem } from './read';
 import { ShoppingForm } from './ShoppingForm';
 
 export function ShoppingPage({ editId }: { editId?: string }) {
+  const [menu, setMenu] = useState<string | null>(null);
   const result = useResource('shopping', readShopping);
   const [removing, setRemoving] = useState<ShoppingItem | null>(null);
   const write = useWrite(),
@@ -58,19 +62,50 @@ export function ShoppingPage({ editId }: { editId?: string }) {
       </>
     );
   }
+  const doneCount = rows.filter((row) => row.checked).length;
+  const members = snapshot().account?.home?.household_members;
   return (
-    <>
-      <h1>Einkauf</h1>
-      <Link className="primary" to="/shopping/add">
-        Eintrag hinzufügen
-      </Link>
+    <div className="review-screen shopping-screen">
+      <div className="shopping-heading">
+        <div className="page-intro">
+          <h1>Einkaufsliste</h1>
+          <p>
+            {rows.length} {rows.length === 1 ? 'Eintrag' : 'Einträge'} im
+            Haushalt
+          </p>
+        </div>
+        <Link className="primary" to="/shopping/add">
+          <Glyph name="plus" size={18} />
+          Eintrag hinzufügen
+        </Link>
+      </div>
+      {rows.length > 0 && (
+        <div className="shop-progress">
+          <span className="bag-mark">
+            <Glyph name="bag" size={25} />
+          </span>
+          <div>
+            <strong>
+              {doneCount} von {rows.length} eingekauft
+            </strong>
+            <progress
+              max={rows.length}
+              value={doneCount}
+              aria-label="Fortschritt beim Einkauf"
+            />
+          </div>
+        </div>
+      )}
       {write.message && <p role="alert">{write.message}</p>}
       {[false, true].map((done) => {
         const items = rows.filter((row) => row.checked === done);
-        const title = done ? 'Eingekauft' : 'Offen';
+        const title = done ? 'Eingekauft' : 'Noch einkaufen';
         return (
           <section key={title} aria-label={title}>
-            <h2>{title}</h2>
+            <div className="section-title">
+              <h2>{title}</h2>
+              <span className="count">{items.length}</span>
+            </div>
             {items.length ? (
               <ul className="shopping-list">
                 {items.map((item) => {
@@ -78,7 +113,7 @@ export function ShoppingPage({ editId }: { editId?: string }) {
                   const valid =
                     Number.isSafeInteger(item.version) && item.version > 0;
                   return (
-                    <li key={item.id}>
+                    <li key={item.id} className={done ? 'purchased' : ''}>
                       <label className="shopping-check">
                         <input
                           type="checkbox"
@@ -99,32 +134,62 @@ export function ShoppingPage({ editId }: { editId?: string }) {
                             )
                           }
                         />
-                        <span>
+                        <span className="shopping-info">
                           <strong>{item.name}</strong>
                           {item.quantity !== null && item.unit && (
-                            <small>{quantity(item.quantity, item.unit)}</small>
+                            <span className="shopping-amount">
+                              {quantity(item.quantity, item.unit)}
+                            </span>
                           )}
+                          <small>
+                            {[
+                              members?.find(
+                                (m) => m.user_id === item.created_by,
+                              )?.profiles?.display_name,
+                              shoppingTime(item.created_at),
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </small>
                         </span>
                       </label>
-                      <div className="choices">
-                        <Link
-                          className="secondary"
-                          aria-label={item.name + ' bearbeiten'}
-                          to={'/shopping/edit/' + item.id}
-                        >
-                          Bearbeiten
-                        </Link>
-                        <button
-                          className="text-button"
-                          aria-label={item.name + ' entfernen'}
-                          disabled={
-                            !valid || write.blocked('delete_shopping', item.id)
-                          }
-                          onClick={() => setRemoving(item)}
-                        >
-                          Entfernen
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        aria-expanded={menu === item.id}
+                        aria-label={'Aktionen für ' + item.name}
+                        className="icon-action"
+                        onClick={() =>
+                          setMenu(menu === item.id ? null : item.id)
+                        }
+                      >
+                        <Glyph name="more" />
+                      </button>
+                      {menu === item.id && (
+                        <div className="row-actions">
+                          <Link
+                            className="secondary"
+                            aria-label={item.name + ' bearbeiten'}
+                            onClick={() => setMenu(null)}
+                            to={'/shopping/edit/' + item.id}
+                          >
+                            Bearbeiten
+                          </Link>
+                          <button
+                            className="text-button"
+                            aria-label={item.name + ' entfernen'}
+                            disabled={
+                              !valid ||
+                              write.blocked('delete_shopping', item.id)
+                            }
+                            onClick={() => {
+                              setMenu(null);
+                              setRemoving(item);
+                            }}
+                          >
+                            Entfernen
+                          </button>
+                        </div>
+                      )}
                     </li>
                   );
                 })}
@@ -166,6 +231,26 @@ export function ShoppingPage({ editId }: { editId?: string }) {
             Der Eintrag hat sich geändert. Prüfe die Liste vor dem Entfernen.
           </p>
         ))}
-    </>
+    </div>
+  );
+}
+function shoppingTime(value: string) {
+  const date = new Date(value);
+  if (!value || !Number.isFinite(date.getTime())) return '';
+  const time = date.toLocaleTimeString('de-CH', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Zurich',
+  });
+  if (today(date) === today()) return 'Heute, ' + time;
+  return (
+    date.toLocaleDateString('de-CH', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'Europe/Zurich',
+    }) +
+    ', ' +
+    time
   );
 }

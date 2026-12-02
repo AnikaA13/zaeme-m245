@@ -1,10 +1,21 @@
 :root {
   --color-violet-dark: #1c1840;
   --color-purple: #4b3fa8;
-  --color-mint: #7ad3a8;
+  --color-mint: #cbecd6;
   --color-cream: #fbf9f1;
   --color-coral: #ff7a7a;
 
+  --soft: #ede9fa;
+  --surface: #fff;
+  --line: #dfdcd5;
+  --muted: #625d76;
+  --neutral-bg: #eeedf0;
+  --warning-ink: #855112;
+  --warning-bg: #fff0ca;
+  --danger-ink: #a12b38;
+  --danger-bg: #ffe4e7;
+  --success-ink: #227451;
+  --success-bg: #dff4e7;
   --color-page: var(--color-cream);
   --color-text: var(--color-violet-dark);
   --color-action: var(--color-purple);

@@ -53,6 +53,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
   const recovering = mode === 'forgot';
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
   const [oldCode, setOldCode] = useState('');
   const [nextCode, setNextCode] = useState('');
   const [copied, setCopied] = useState(false);
@@ -70,6 +71,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
         'Verwende 3 bis 32 Zeichen aus a–z, 0–9, Bindestrich oder Unterstrich. Beginne mit einem Buchstaben oder einer Ziffer.',
       );
     if (mode !== 'login') {
+      if (password !== confirmation)
+        throw new FormError('Die Passwörter stimmen nicht überein.');
       if (
         !passwordValid(password) ||
         new TextEncoder().encode(password).length > 72
@@ -154,7 +157,18 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
           onChange={setPassword}
         />
         {mode !== 'login' && (
-          <p>Verwende mindestens acht Zeichen für dein Passwort.</p>
+          <>
+            <Password
+              fresh
+              label="Passwort bestätigen"
+              value={confirmation}
+              onChange={setConfirmation}
+            />
+            {confirmation && confirmation !== password && (
+              <small role="alert">Die Passwörter stimmen nicht überein.</small>
+            )}
+            <p>Verwende mindestens acht Zeichen für dein Passwort.</p>
+          </>
         )}
         {nextCode && (
           <section aria-label="Rettungscode sichern">
@@ -182,7 +196,13 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
           </section>
         )}
         {action.feedback}
-        <button disabled={action.busy || (!!nextCode && !copied)}>
+        <button
+          disabled={
+            action.busy ||
+            (!!nextCode && !copied) ||
+            (mode !== 'login' && confirmation !== password)
+          }
+        >
           {mode === 'login'
             ? 'Anmelden'
             : !nextCode

@@ -1,8 +1,9 @@
 import { lazy, Suspense, useSyncExternalStore } from 'react';
-import { Link, Navigate, useLocation } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { AuthForm } from '../features/auth/AuthPages';
 import { intent } from '../features/auth/intent';
 import {
+  announce,
   dismissCallback,
   logout,
   refresh,
@@ -44,6 +45,7 @@ function subscribeConnection(fn: () => void) {
   };
 }
 export function Application() {
+  const navigate = useNavigate();
   const online = useSyncExternalStore(
     subscribeConnection,
     () => navigator.onLine,
@@ -219,11 +221,28 @@ export function Application() {
           eine Verbindung.
         </p>
       )}
-      {state.notice && <p role="status">{state.notice}</p>}
+      {state.notice && (
+        <div className="snackbar">
+          <span role="status">{state.notice}</span>
+          <button
+            className="icon-action"
+            onClick={() => announce('')}
+            aria-label="Meldung schliessen"
+          >
+            ×
+          </button>
+        </div>
+      )}
       {page()}
       {user && account?.home && <Navigation />}
-      {user && (
-        <button className="text-button" onClick={() => void logout()}>
+      {user && (!account?.home || path === '/household') && (
+        <button
+          className="text-button"
+          onClick={async () => {
+            await logout();
+            if (!snapshot().user) void navigate('/welcome', { replace: true });
+          }}
+        >
           Abmelden
         </button>
       )}

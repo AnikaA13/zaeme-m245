@@ -20,10 +20,7 @@ export async function scanCapture({ page, step, layout, origin, signOut }) {
     );
   const screenshot = async (file) => {
     if (process.env.ZAEME_SCAN_SCREENSHOTS !== '1') return;
-    const dir =
-      process.env.ZAEME_RELEASE_REVIEW === '1'
-        ? 'docs/review/task011b/task010b'
-        : 'docs/review/task010b';
+    const dir = 'test-results/task010b';
     await mkdir(dir, { recursive: true });
     const original = page.viewportSize();
     const form = ['produktpruefung', 'unbekannt'].includes(file);
@@ -115,9 +112,7 @@ export async function scanCapture({ page, step, layout, origin, signOut }) {
   });
   await cameraPermission('granted');
   await page.reload();
-  await page
-    .getByRole('heading', { name: 'Haltbarkeitsdaten prüfen' })
-    .waitFor();
+  await page.getByRole('heading', { name: /^Hoi / }).waitFor();
   await step(
     '010B A · Herkunft, Freigabe und verspäteter Kamerastart',
     async () => {

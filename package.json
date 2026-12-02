@@ -8,6 +8,7 @@
     "npm": "11.x"
   },
   "scripts": {
+    "test:browser:mobile": "node --test --test-concurrency=1 scripts/browser/household-options.mjs scripts/browser/mobile.mjs",
     "test:browser:shopping": "node --test scripts/database/browser-shopping-standalone.mjs",
     "test:browser": "node scripts/database/browser.mjs",
     "db:start": "node scripts/database/command.mjs start",

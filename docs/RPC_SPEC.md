@@ -1,5 +1,17 @@
 # RPC-Verträge und Transaktionsgrenzen
 
+## Haushaltsauswahl vom 2. Dezember 2026
+
+`configure_household(op,h,g,kind,label,v)` sperrt den Haushalt und prüft Mitgliedschaft, Generation und Version. Für `kind=name` ist Eigentümerschaft erforderlich. `location` und `category` hängen eine Bezeichnung für alle Mitglieder an. Pro Liste sind 100 zusätzliche Bezeichnungen mit je 1–48 Zeichen vorgesehen. Der Server vereinheitlicht Leerraum und vergleicht innerhalb der Liste ohne Beachtung der Grossschreibung. Erfolgreiche Änderungen erhöhen Haushaltsversion und Realtime-Revision. Wiederholungen mit derselben Operations-ID liefern dieselbe Quittung.
+
+`create_item` und `edit_item` unterstützen zusätzlich `symbol`. Ein ausgelassener Schlüssel bewahrt bei einer Bearbeitung die Wahl, ein explizites NULL stellt wieder die automatische Illustration ein.
+
+## Ergänzung der Reviewfassung vom 2. Dezember 2026
+
+`create_item` und `edit_item` akzeptieren in `fields` zusätzlich `description` als Text bis 500 Zeichen oder NULL. Bei Bearbeitungen mit älteren Clients bleibt eine vorhandene Beschreibung erhalten, wenn der Schlüssel fehlt. Ein expliziter Leerwert löscht die Beschreibung. Die öffentliche Funktionssignatur und die Bindung an Haushalt, Mitgliedschaft und Version bleiben erhalten.
+
+Ein neu gesetztes Haltbarkeitsdatum vor dem aktuellen Zürcher Kalendertag ergibt `INVALID`. Ein unverändert übernommenes, inzwischen überschrittenes Datum ist bei der Bearbeitung zulässig. Erneutes Senden eines bereits quittierten Auftrags liefert weiterhin dessen ursprüngliche Quittung. Für Einkaufseinträge bestimmt die Datenbank die Urheberschaft aus der Sitzung.
+
 ## Implementierte Einkaufsschnittstelle 009A
 
 Anlage und Bearbeitung akzeptieren `name`, `quantity` und `unit`. Beim Abhaken erzwingt der SQL-Parameter `checked jsonb` ein echtes JSON-Boolean vor jeder Umwandlung. Identische Zielwerte bei aktueller Version quittieren den bestehenden Stand. Die vier vollständigen Signaturen und die Typabbildung stehen im [Vertrag für 009B](TASK_009B_VERTRAG.md).

@@ -14,12 +14,7 @@ export async function shoppingSync({
   step,
   report = 'messungen',
 }) {
-  const dir =
-    process.env.ZAEME_RELEASE_REVIEW === '1'
-      ? 'docs/review/task011b/task009b'
-      : process.env.ZAEME_009B_REVIEW === '1'
-        ? 'docs/review/task009b'
-        : 'test-results/task009b';
+  const dir = 'test-results/task009b';
   await mkdir(dir, { recursive: true });
   const samples = [];
   const signals = new Map();
@@ -175,7 +170,10 @@ export async function shoppingSync({
         [
           () =>
             row(b, renamed)
-              .getByText(/3 Stück reserviert · 4 Stück frei/)
+              .locator('.reservation-line')
+              .filter({
+                hasText: /3 Stück.*reserviert.*4 Stück frei verfügbar/,
+              })
               .waitFor(),
         ],
       );
@@ -191,7 +189,8 @@ export async function shoppingSync({
         [
           () =>
             row(b, renamed)
-              .getByText(/3 Stück reserviert/)
+              .locator('.reservation-line')
+              .filter({ hasText: /3 Stück.*reserviert/ })
               .waitFor({ state: 'hidden' }),
         ],
       );
@@ -228,7 +227,7 @@ export async function shoppingSync({
       if (days === 7 || days === 3)
         visible.push(() =>
           row(b, renamed)
-            .locator(days === 7 ? '.expiry.soon' : '.expiry.later')
+            .locator(days === 7 ? '.due.soon' : '.due.later')
             .waitFor(),
         );
       await measured(
@@ -366,6 +365,7 @@ export async function shoppingSync({
         'Haushalts-UPDATE im WebSocket empfangen',
       );
     assert.ok(!signals.get(d).includes(h), 'Fremdhaushalt bleibt isoliert');
+    await button(b, 'Aktionen für ' + wish).click();
     await link(b, wish + ' bearbeiten').click();
     await b.getByLabel('Name', { exact: true }).fill('Eigener Entwurf');
     await b.evaluate(async () => {
@@ -378,6 +378,7 @@ export async function shoppingSync({
       await b.getByLabel('Name', { exact: true }).inputValue(),
       'Eigener Entwurf',
     );
+    await button(a, 'Aktionen für ' + wish).click();
     await link(a, wish + ' bearbeiten').click();
     await a.getByLabel('Name', { exact: true }).fill('Aprikosen neu');
     await measured(
@@ -397,8 +398,10 @@ export async function shoppingSync({
     await box(b, 'Aprikosen neu', false).waitFor();
     await b.context().setOffline(true);
     await b.getByText(/Offline ·/).waitFor();
+    await button(a, 'Aktionen für Aprikosen neu').click();
     await button(a, 'Aprikosen neu entfernen').click();
     await button(a, 'Abbrechen').click();
+    await button(a, 'Aktionen für Aprikosen neu').click();
     await button(a, 'Aprikosen neu entfernen').click();
     await measured(
       'Einkauf entfernen',
@@ -553,7 +556,10 @@ export async function shoppingSync({
         [
           () =>
             row(b, renamed)
-              .getByText(/3 Stück reserviert · 4 Stück frei/)
+              .locator('.reservation-line')
+              .filter({
+                hasText: /3 Stück.*reserviert.*4 Stück frei verfügbar/,
+              })
               .waitFor(),
         ],
       );
@@ -602,7 +608,7 @@ export async function shoppingSync({
         "','Einkaufsprobe '||n,n>102 from generate_series(1,205) n",
     );
     for (const [title, total] of [
-      ['Offen', 103],
+      ['Noch einkaufen', 103],
       ['Eingekauft', 103],
     ]) {
       const boxes = a
@@ -635,6 +641,7 @@ export async function shoppingSync({
       h +
       "' and status='consumed'",
   );
+  await button(a, 'Aktionen für Lauch').click();
   await button(a, 'Lauch entfernen').click();
   await button(a, 'Eintrag entfernen').click();
   await box(a, 'Lauch', false).waitFor({ state: 'detached' });
