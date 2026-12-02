@@ -1,5 +1,11 @@
 # zäme 0.1.0 · Freigabe für den Haushaltstest
 
+## Aktuelle Testversion
+
+Die Testgruppe verwendet den privat verteilten Freigabelink zur mobilen Fassung vom 2. Dezember 2026. Anika kann ihn unter «Share» beim geprüften Deployment erneut kopieren. Wer bereits einen zäme-Benutzernamen hat, kann ihn auf dem neuen Link wieder verwenden. [Deployment für Anika](https://vercel.com/zaeme1/zaeme-m245/CKMiWg7YkMg2mjbWLy32D5hEK2Zp)
+
+Veröffentlicht ist App-Commit `9c5490e`. Im Testbackend sind alle neun Migrationen eingespielt. Ein frisches Chromium-Profil ohne Cookies erreichte die App, die zäme-Anmeldung, die Registrierung mit Passwortbestätigung und das Manifest. Die physische Geräteprüfung ist weiterhin offen.
+
 ## Geschütztes Manifest · 2. Dezember 2026
 
 Beim Test der Version `b91f81c` leitete Vercel den Manifestabruf zur Anmeldung um. Die Korrektur verwendet das bereits vorhandene Zugangscookie. Das im Konsolenbericht genannte Dialogskript stammt von der Vercel-Feedbackleiste. Die Freigabe für das Ersatz-Deployment gilt für die geschützte Preview. [Deployment und Ergebnisse des Hosted-Tests](https://github.com/AnikaA13/zaeme-m245/pull/11)
