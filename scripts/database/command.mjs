@@ -15,6 +15,36 @@ import {
 
 const command = process.argv[2];
 const typeFile = 'src/database.types.ts';
+
+function upgradeAndCheckRows(tables) {
+  const readRows = () =>
+    Object.fromEntries(
+      tables.map((table) => [
+        table,
+        JSON.parse(
+          sql(
+            `select coalesce(jsonb_agg(t order by to_jsonb(t)), '[]') from public.${table} t`,
+          ),
+        ),
+      ]),
+    );
+  const expected = readRows();
+  for (const household of expected.households) {
+    household.custom_locations = [];
+    household.custom_categories = [];
+  }
+  for (const item of expected.inventory_items ?? []) {
+    item.description = null;
+    item.symbol = null;
+  }
+  cli('migration', 'up', '--local');
+  assert.deepEqual(
+    readRows(),
+    expected,
+    'Bestandsdaten und neue Standardwerte nach dem Upgrade',
+  );
+}
+
 if (command === 'start') {
   localEngine();
   if (
@@ -100,15 +130,12 @@ if (command === 'start') {
         insert into public.household_invites(household_id,created_by,token_hash)
           select id,owner_id,sha256('Upgradeprüfung'::bytea) from public.households where id='00000000-0007-4000-8000-000000000002';
         commit;`);
-      const snapshot = () =>
-        sql(`select jsonb_build_array(
-        (select jsonb_agg(p) from public.profiles p),
-        (select jsonb_agg(h) from public.households h),
-        (select jsonb_agg(m) from public.household_members m),
-        (select jsonb_agg(i) from public.household_invites i))`);
-      const before = snapshot();
-      cli('migration', 'up', '--local');
-      assert.equal(snapshot(), before, 'Bestehende Haushaltsdaten unverändert');
+      upgradeAndCheckRows([
+        'profiles',
+        'households',
+        'household_members',
+        'household_invites',
+      ]);
       localStatus();
       checkBindings();
       sql(`begin;
@@ -152,17 +179,13 @@ if (command === 'start') {
         insert into public.inventory_items(id,household_id,name) values ('${h}','${h}','Brot');
         insert into public.reservations(household_id,inventory_item_id,user_id,quantity) values ('${h}','${h}','${owner}',1);
         commit;`);
-      const snapshot = () =>
-        [
-          'profiles',
-          'households',
-          'household_members',
-          'inventory_items',
-          'reservations',
-        ].map((table) => sql(`select jsonb_agg(t) from public.${table} t`));
-      const before = snapshot();
-      cli('migration', 'up', '--local');
-      assert.deepEqual(snapshot(), before);
+      upgradeAndCheckRows([
+        'profiles',
+        'households',
+        'household_members',
+        'inventory_items',
+        'reservations',
+      ]);
       assert.equal(
         sql(`select revision from public.household_signals where id='${h}'`),
         '1',

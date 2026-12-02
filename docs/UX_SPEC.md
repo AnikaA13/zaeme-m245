@@ -1,5 +1,20 @@
 # zäme — UX/UI implementation specification
 
+## Reviewfassung vom 2. Dezember 2026
+
+Die folgenden Änderungen übernehmen die jüngsten Rückmeldungen der Testgruppe und den anschliessenden PO-Entscheid zur Sortierung. Sie haben Vorrang vor älteren Abschnitten. Die visuelle Freigabe für den Rest der App steht aus.
+
+- **Start (UX-02, UX-04, UX-12).** Die Übersicht nennt die Zahl der fälligen Einträge im Warnfenster und zeigt höchstens drei konkrete Chargen. Überfällige stehen zuerst. Fehlende Daten führen in den passenden Filter. Scan und manuelle Erfassung sind direkt erreichbar.
+- **Vorrat (UX-02, UX-08, UX-13, UX-14, UX-16).** Standardansicht nach Lagerort. Innerhalb jedes Abschnitts gilt Datum aufsteigend, dann Name. Einträge ohne Datum folgen zuletzt. Unter «Filter» stehen die globale Datumsansicht, Status, Kategorie und Lagerort zur Wahl. Gleiche Produkte am gleichen Ort dürfen ein gemeinsames aufklappbares Etikett mit Gesamtmenge tragen. Jede Charge behält Datum, Beschreibung und Reservierung. Violett mit Lesezeichen kennzeichnet Reservierungen, eigene und fremde bleiben unterscheidbar.
+- **Einkauf (F09).** Zwei Abschnitte mit kompakten Zeilen, beschrifteten Aktionen und sichtbaren Mengen. Die ganze Beschriftung bedient das kleine Kontrollkästchen. Namen stammen aus der tatsächlichen Urheberschaft. Für ältere Zeilen bleibt der Name leer.
+- **Erfassung (UX-07, UX-10, UX-11, UX-15).** Neue Datumswerte ab heute in Europe/Zurich, vorhandenes abgelaufenes Datum beim Bearbeiten beibehalten oder leeren. Datumsart bleibt im Datenmodell erhalten. Ein neu gesetztes Datum hat zunächst die Art «unbekannt». Die optionale Beschreibung ist korrigierbarer Freitext. Die Sachbezeichnung aus Open Food Facts kann den ersten Entwurf liefern.
+- **Haushalt einrichten.** Unter «Haushalt» ändert die Eigentümerin oder der Eigentümer den Namen. Alle Mitglieder können die Listen «Lagerorte» und «Kategorien» aufklappen, die bestehenden Werte ansehen und eigene Bezeichnungen ergänzen. Neue Werte erscheinen in beiden Produktformularen und im Vorratsfilter des Haushalts. Der gleiche Name mit anderer Grossschreibung gilt als belegt.
+- **Produktsymbol.** Bei der Erfassung und beim Bearbeiten stehen «Automatisch» und 16 benannte Lebensmittelsymbole zur Wahl. Die Wahl gilt für die einzelne Charge und erscheint auf Start, im Vorrat und beim Öffnen des Produkts. Die automatische Darstellung nutzt bei eindeutigem Namen eine bestehende Illustration, sonst ein neutrales Symbol.
+- **Interaktion.** Die fünf Ziele behalten «Hinzufügen» in der Mitte. Der Haushaltsname öffnet die Einstellungen. Bestätigte Vorrats- und Einkaufsmutationen melden sich temporär, Fehler und ungeklärte Schreibvorgänge bleiben erreichbar. Registrierung und Wahl eines neuen Passworts verlangen eine Bestätigung.
+- **Nächste Ausbaustufe nach visueller Freigabe.** Gestaltung von Konto, Haushalt, Scanner, Erfassungsformularen und Detailaktionen. Verbrauch mit Rückgängig, Einkaufszusammenführung mit mehreren Beitragenden sowie atomare Übernahme gekaufter Einträge benötigen eigene Geschäftsregeln und technische Nachweise.
+
+[Redesignbericht](REDESIGN.md)
+
 **Product:** zäme – Vorrat und Einkauf für den ganzen Haushalt
 
 **Project:** GBS – Höhle der Löwen, Group 23, M245
@@ -26,7 +41,7 @@ The chosen product is **zäme Mobile**, not ScanStation, FridgeHub or FoodLight.
 
 - **P0** umfasst alle im MVP als P0 gekennzeichneten Funktionen, darunter echte Authentifizierung, Haushalt, persistenter Vorrat, Scan, Einkauf, Reservierungen, Warnfrist, Synchronisierung und Installation.
 - **P1** umfasst frühere Produkte, intelligente Feldvorschläge, zusätzliche Filter, geführte Einkaufsübernahme und Push nach stabiler P0-Abnahme.
-- Rezepte, Bon-/Datums-OCR, eigene Kategorien/Icons, Nährwerte, mehrere Haushalte und vollständige Offline-Synchronisierung sind ausgeschlossen.
+- Rezepte, Bon-/Datums-OCR, Nährwerte, mehrere Haushalte und vollständige Offline-Synchronisierung sind ausgeschlossen.
 
 Alle sichtbaren Produktaktionen verwenden echte Daten und bestätigte Schreibvorgänge.
 
@@ -207,7 +222,7 @@ Alle Produktansichten verwenden echte Daten. German labels below are the UI copy
 ### S04 — Inventory
 
 - Title «Vorrat»; add action; labelled search by product name; list of shared inventory entries.
-- Suche und Fristfilter für den Link von Start anbieten. Zusätzliche Filter und Sortieroptionen folgen als P1 gemäss F14.
+- Suche und Fristfilter für den Link von Start anbieten. Die Reviewfassung bietet zusätzlich Kategorie, Lagerort und die globale Sortierung nach Datum gemäss F14.
 - Default ordering: overdue, nearest date, later dates, unknown last; stable secondary ordering by name/ID. Alternative alphabetical sort.
 - Each row: product name, quantity/unit, storage if known, labelled expiry status, reservation owner and quantity if present; accessible detail link.
 - Same product with different expiry dates must remain distinguishable (separate lots or explicit grouped subrows). Do not merge incompatible dates/units/reservations.
@@ -498,7 +513,7 @@ These paths other than `docs/UX_SPEC.md` are proposals, not existing verified re
 | Produktdaten                                                           | Open Food Facts und EAN-13                       | Bibliothek, Abdeckung, Nutzungsbedingungen und Geräte prüfen. |
 | Offline                                                                | Online-only                                      | Veralteten Stand kennzeichnen und bei Reconnect neu laden.    |
 | Vorschläge                                                             | P1                                               | Nach P0 prüfen.                                               |
-| Push                                                                   | P1                                               | Rezepte, OCR und eigene Kategorien liegen ausserhalb des MVP. |
+| Push                                                                   | P1                                               | Rezepte und OCR liegen ausserhalb des MVP.                    |
 | Food waste reduction and ongoing participation                         | OPEN                                             | Assess through actual household use.                          |
 
 ### Codex Prompt Engineer / Codex instructions

@@ -35,7 +35,7 @@ export function checked<T>(
   return result.data;
 }
 const columns =
-  'id,household_id,name,quantity,unit,category,location,expiry_date,date_type,barcode,version,reserved_quantity,own_quantity,free_quantity,consumable_quantity';
+  'id,household_id,name,description,symbol,quantity,unit,category,location,expiry_date,date_type,barcode,version,reserved_quantity,own_quantity,free_quantity,consumable_quantity';
 const inventory = (s: Scope) =>
   backend()
     .from('active_inventory')

@@ -25,6 +25,8 @@ const item: reads.Item = {
   barcode: null,
   expiry_date: null,
   date_type: null,
+  description: null,
+  symbol: null,
   location: null,
   version: 1,
   reserved_quantity: 0,
@@ -62,6 +64,11 @@ afterEach(() => {
 });
 const button = (name: string) => screen.getByRole('button', { name });
 it('bindet DATE_ACK an das geprüfte Datum und behält die Eingabe', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-01-01T12:00:00Z'));
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
   const mutation = vi
     .spyOn(rpc, 'mutate')
     .mockRejectedValueOnce(new FlowError('DATE_ACK'))
@@ -76,9 +83,7 @@ it('bindet DATE_ACK an das geprüfte Datum und behält die Eingabe', async () =>
   });
   const date = screen.getByLabelText('Haltbarkeitsdatum (optional)');
   fireEvent.change(date, { target: { value: '2026-04-15' } });
-  fireEvent.change(screen.getByLabelText('Datumsart'), {
-    target: { value: 'MHD' },
-  });
+  expect(screen.queryByLabelText('Datumsart')).toBeNull();
   fireEvent.click(button('Zum Vorrat hinzufügen'));
   const ack = await screen.findByRole('checkbox', { name: /15.04.2026/ });
   expect(ack).not.toBeChecked();
@@ -123,6 +128,8 @@ it('verlangt bei einer veralteten Bearbeitung zuerst den neuen Stand', async () 
         barcode: null,
         expiry_date: null,
         date_type: null,
+        description: null,
+        symbol: null,
         location: 'Vorratsschrank',
       },
     }),

@@ -112,6 +112,8 @@ export type Database = {
         Row: {
           created_at: string;
           created_by: string | null;
+          custom_categories: string[];
+          custom_locations: string[];
           id: string;
           name: string;
           owner_id: string;
@@ -123,6 +125,8 @@ export type Database = {
         Insert: {
           created_at?: string;
           created_by?: string | null;
+          custom_categories?: string[];
+          custom_locations?: string[];
           id?: string;
           name: string;
           owner_id: string;
@@ -133,6 +137,8 @@ export type Database = {
         Update: {
           created_at?: string;
           created_by?: string | null;
+          custom_categories?: string[];
+          custom_locations?: string[];
           id?: string;
           name?: string;
           owner_id?: string;
@@ -164,6 +170,7 @@ export type Database = {
           created_at: string;
           created_by: string | null;
           date_type: string | null;
+          description: string | null;
           expiry_date: string | null;
           household_id: string;
           id: string;
@@ -171,6 +178,7 @@ export type Database = {
           name: string;
           quantity: number;
           status: string;
+          symbol: string | null;
           unit: string;
           updated_at: string;
           version: number;
@@ -182,6 +190,7 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           date_type?: string | null;
+          description?: string | null;
           expiry_date?: string | null;
           household_id: string;
           id?: string;
@@ -189,6 +198,7 @@ export type Database = {
           name: string;
           quantity?: number;
           status?: string;
+          symbol?: string | null;
           unit?: string;
           updated_at?: string;
           version?: number;
@@ -199,6 +209,7 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           date_type?: string | null;
+          description?: string | null;
           expiry_date?: string | null;
           household_id?: string;
           id?: string;
@@ -206,6 +217,7 @@ export type Database = {
           name?: string;
           quantity?: number;
           status?: string;
+          symbol?: string | null;
           unit?: string;
           updated_at?: string;
           version?: number;
@@ -309,6 +321,7 @@ export type Database = {
         Row: {
           checked: boolean;
           created_at: string;
+          created_by: string | null;
           household_id: string;
           id: string;
           name: string;
@@ -321,6 +334,7 @@ export type Database = {
         Insert: {
           checked?: boolean;
           created_at?: string;
+          created_by?: string | null;
           household_id: string;
           id?: string;
           name: string;
@@ -332,6 +346,7 @@ export type Database = {
         Update: {
           checked?: boolean;
           created_at?: string;
+          created_by?: string | null;
           household_id?: string;
           id?: string;
           name?: string;
@@ -341,6 +356,13 @@ export type Database = {
           version?: number;
         };
         Relationships: [
+          {
+            foreignKeyName: 'shopping_items_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'shopping_items_household_id_fkey';
             columns: ['household_id'];
@@ -360,6 +382,7 @@ export type Database = {
           created_at: string;
           created_by: string | null;
           date_type: string | null;
+          description: string | null;
           expiry_date: string | null;
           free_quantity: number | null;
           household_id: string;
@@ -370,6 +393,7 @@ export type Database = {
           quantity: number;
           reserved_quantity: number | null;
           status: string;
+          symbol: string | null;
           unit: string;
           updated_at: string;
           version: number;
@@ -401,6 +425,23 @@ export type Database = {
           g: string;
           h: string;
           id: string;
+          op: string;
+          v: number;
+        };
+        Returns: Database['public']['CompositeTypes']['rpc_result'];
+        SetofOptions: {
+          from: '*';
+          to: 'rpc_result';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      configure_household: {
+        Args: {
+          g: string;
+          h: string;
+          kind: string;
+          label: string;
           op: string;
           v: number;
         };

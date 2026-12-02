@@ -177,8 +177,14 @@ function accept(next: Session | null) {
 export function dismissCallback() {
   update({ callbackError: false });
 }
-export function announce(notice: string) {
+let noticeTimer: ReturnType<typeof setTimeout> | undefined;
+export function announce(notice: string, temporary = false) {
+  clearTimeout(noticeTimer);
   update({ notice });
+  if (temporary)
+    noticeTimer = setTimeout(() => {
+      if (snapshot().notice === notice) update({ notice: '' });
+    }, 4500);
 }
 export async function logout() {
   if (loggingOut) return;

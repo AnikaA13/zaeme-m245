@@ -26,10 +26,7 @@ export async function coreInventory({ a, b, step, layout, origin }) {
     );
   const screenshot = async (p, name) => {
     if (process.env.ZAEME_SCREENSHOTS !== '1') return;
-    const dir =
-      process.env.ZAEME_RELEASE_REVIEW === '1'
-        ? 'docs/review/task011b/task008'
-        : 'docs/review/task008';
+    const dir = 'test-results/task008';
     await mkdir(dir, { recursive: true });
     await p.screenshot({ path: dir + '/' + name + '.png' });
   };
@@ -45,13 +42,13 @@ export async function coreInventory({ a, b, step, layout, origin }) {
       ),
     );
   const detail = (p, suffix = '') => go(p, '/inventory/' + id + suffix);
-  async function capture(p, name, amount, date, type = 'MHD') {
+  async function capture(p, name, amount, date) {
     await go(p, '/capture/manual');
     await label(p, 'Produktname').fill(name);
     await label(p, 'Menge').fill(amount);
     if (date) {
       await label(p, 'Haltbarkeitsdatum (optional)').fill(date);
-      await label(p, 'Datumsart').selectOption(type);
+      assert.equal(await p.getByLabel('Datumsart').count(), 0);
     }
     await save(p);
     await heading(p, 'Lebensmittel hinzugefügt');
@@ -72,7 +69,7 @@ export async function coreInventory({ a, b, step, layout, origin }) {
     await heading(a, 'Lebensmittel hinzufügen');
     assert.equal(await a.locator('nav [aria-current]').count(), 0);
     await button(a, 'Abbrechen').click();
-    await heading(a, 'Einkauf');
+    await heading(a, 'Einkaufsliste');
     await a.waitForFunction(() => document.activeElement.id === 'nav-add');
     await link(a, 'Haushalt').click();
     await heading(a, 'WG A');
@@ -111,7 +108,12 @@ export async function coreInventory({ a, b, step, layout, origin }) {
   await step(
     '008 C · Separate Chargen und globale Ablaufreihenfolge',
     async () => {
-      await capture(a, 'Joghurt', '2', localDate(-1), 'Verbrauchsdatum');
+      await capture(a, 'Joghurt', '2', localDate(0));
+      sql(
+        "update public.inventory_items set expiry_date=current_date-1,date_type='Verbrauchsdatum' where " +
+          where +
+          " and name='Joghurt'",
+      );
       await capture(a, 'Joghurt', '3', localDate(0));
       await capture(a, 'Birnen', '2', localDate(3));
       await capture(a, 'Reis', '1', localDate(15));
@@ -124,15 +126,18 @@ export async function coreInventory({ a, b, step, layout, origin }) {
       await screenshot(a, 'start');
       await link(a, 'Alle Ablaufhinweise anzeigen').click();
       await heading(a, 'Vorrat');
+      await button(a, 'Filter').click();
+      assert.equal(await label(a, 'Status').inputValue(), 'urgent');
+      await a.locator('.batch summary').click();
       assert.equal(
-        await button(a, 'Ablaufhinweise').getAttribute('aria-pressed'),
-        'true',
+        await a.locator('.stock-list .product-row:visible').count(),
+        3,
       );
-      await a.locator('.stock-list li').nth(2).waitFor();
-      assert.equal(await a.locator('.stock-list li').count(), 3);
-      await button(a, 'Alle').click();
+      await label(a, 'Status').selectOption('all');
       await label(a, 'Produktname suchen').fill('JOG');
-      assert.equal(await a.locator('.stock-list li').count(), 2);
+      assert.equal(await a.locator('.batch .product-row').count(), 2);
+      if (!(await a.locator('.stock-list a').first().isVisible()))
+        await a.locator('.batch summary').click();
       await a.locator('.stock-list a').first().click();
       await link(a, 'Aus Bestand entfernen').waitFor();
       await link(a, 'Zurück zum Vorrat').click();
@@ -348,7 +353,7 @@ export async function coreInventory({ a, b, step, layout, origin }) {
           );
         const mark = performance.now();
         await go(a, '/inventory');
-        await a.locator('.stock-list a').first().waitFor();
+        await a.locator('.stock-list > li').first().waitFor();
         const elapsed = Math.round(performance.now() - mark);
         const active = sql(
           'select count(*) from public.inventory_items where ' +

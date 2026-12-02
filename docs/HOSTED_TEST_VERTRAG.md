@@ -2,7 +2,7 @@
 
 ## Ausgelieferter Kontostand · 1. Dezember 2026
 
-Die siebte Migration ist angewendet. Für den Gruppenzugang gilt ausschliesslich die geschützte, auf App-Commit `b91f81c` festgelegte Preview mit einem von Anika privat geteilten Deployment-Link. Der interne Prüflink ist widerrufen. Die produktive Standarddomain ist kein Einstieg für diese Gruppe. [Deployment und Prüfnachweis](review/task011c/SITZUNGSUEBERGABE.md) · [Freigabeanleitung](../README.md)
+Die siebte Migration ist angewendet. Für den Gruppenzugang gilt ausschliesslich die geschützte, auf App-Commit `b91f81c` festgelegte Preview mit einem von Anika privat geteilten Deployment-Link. Der interne Prüflink ist widerrufen. Die produktive Standarddomain ist kein Einstieg für diese Gruppe. [Deployment und Prüfnachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011c/SITZUNGSUEBERGABE.md) · [Freigabeanleitung](../README.md)
 
 ## Aktueller Kontovertrag · 1. Dezember 2026
 
@@ -10,9 +10,9 @@ Für die geschützte Preview mit Benutzernamen gilt der neue F01-Vertrag. Vor de
 
 ## Historischer Abnahmestand 011C vom 28. November
 
-Der aktuelle Anbieterabgleich bestätigt alle sechs Migrationen, RLS, RPC-Zugriff, die exakten internen Rückwege und die geschützte Preview. Die beiden öffentlichen App-Werte sind nur für Preview hinterlegt. Die vorhandene öffentliche Projektdomain zeigt auf eine ältere Auslieferung. Eine Teilnehmeradresse und der reale Mailversand sind offen. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+Der aktuelle Anbieterabgleich bestätigt alle sechs Migrationen, RLS, RPC-Zugriff, die exakten internen Rückwege und die geschützte Preview. Die beiden öffentlichen App-Werte sind nur für Preview hinterlegt. Die vorhandene öffentliche Projektdomain zeigt auf eine ältere Auslieferung. Eine Teilnehmeradresse und der reale Mailversand sind offen. [Abnahmematrix und Prüfprotokolle](abnahme/ABNAHME.md)
 
-Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011b/RELEASE_ABNAHME.md)
 
 Der Merge von PR #5 ist manuell als geschützte Preview ausgerollt. Alle sechs Migrationen sind eingespielt. Für das Prüfergebnis der ersten HTTPS-Produktabfrage und der isolierten Konten gilt die aktuelle Hosted-Abnahme. [Abnahmestand](USER_TEST_RELEASE.md)
 

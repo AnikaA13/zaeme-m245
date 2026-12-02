@@ -2,7 +2,7 @@
 
 ## F01 · Hosted-Nachweis vom 1. Dezember 2026
 
-AK01.1 und AK01.2 sind für die neue Kontovariante auf der geschützten HTTPS-Preview `b91f81c` technisch geprüft. Selbstregistrierung, Profil und einmalige Passwortwiederherstellung waren erfolgreich. Die übrigen P0-Geräteprüfungen und G01–G08 bleiben gemäss ihren bisherigen Nachweisen offen oder teilweise verifiziert. [Nachweis](review/task011c/SITZUNGSUEBERGABE.md)
+AK01.1 und AK01.2 sind für die neue Kontovariante auf der geschützten HTTPS-Preview `b91f81c` technisch geprüft. Selbstregistrierung, Profil und einmalige Passwortwiederherstellung waren erfolgreich. Die übrigen P0-Geräteprüfungen und G01–G08 bleiben gemäss ihren bisherigen Nachweisen offen oder teilweise verifiziert. [Nachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011c/SITZUNGSUEBERGABE.md)
 
 ## F01 · Änderung per 1. Dezember 2026
 
@@ -10,9 +10,9 @@ Die aktuellen Kriterien AK01.1 und AK01.2 verwenden Benutzername, Passwort und E
 
 ## Historischer Abnahmestand 011C vom 28. November
 
-F01: Reale gehostete Anmeldung historisch geprüft, Zustellung von Bestätigung und Recovery ausstehend. F04: Desktop-Mehrpersonenlauf belegt, Synchronisation zwischen physischen Geräten offen. F06 und F15: HTTPS-Funktion, PWA-Ressourcen und Kameraregeln erneut geprüft, beide physischen Scanserien und Installationen offen. Der Bewertungsstand G01–G08 bleibt offen. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+F01: Reale gehostete Anmeldung historisch geprüft, Zustellung von Bestätigung und Recovery ausstehend. F04: Desktop-Mehrpersonenlauf belegt, Synchronisation zwischen physischen Geräten offen. F06 und F15: HTTPS-Funktion, PWA-Ressourcen und Kameraregeln erneut geprüft, beide physischen Scanserien und Installationen offen. Der Bewertungsstand G01–G08 bleibt offen. [Abnahmematrix und Prüfprotokolle](abnahme/ABNAHME.md)
 
-Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Beim früheren Abschluss 011B war 123d02b ausgeliefert. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011b/RELEASE_ABNAHME.md)
 
 F02–F05, F07–F10, F17 und F19 haben technische Nachweise gegen das echte Hosted-Backend. F06 ist auf der ersten Vercel-Preview wegen HTTP 500 blockiert. F01 wartet auf realen Mailversand, F11 und F15 auf die Geräteabnahme. [Abnahmestand](USER_TEST_RELEASE.md)
 
@@ -41,16 +41,16 @@ NF01, NF08, NF09 und NF13 stützen sich auf die SQL-, API-, Typ- und CI-Prüfung
 
 ## Task 009B · Einkauf, Warnfrist und gemeinsamer Stand
 
-| ID   | Implementierung und Nachweis                                                                                                                                                                                                                                                                                       |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| F04  | Ein authentifizierter UPDATE-Kanal pro aktiver Mitgliedschaft. Getrennte Chromium-Kontexte prüfen sichtbare Änderungen an Vorrat, Reservierungen, Einkauf, Profil und Frist. Die Messwerte unterscheiden die Netzrückkehr von der Laufzeit ab RPC-Quittung.                                                        |
-| F09  | S11 liest beide Zustände mit exklusivem ID-Cursor und gruppiert nach Offen und Eingekauft. Die vier RPCs unterstützen Erfassung, Bearbeitung, Markierung und Entfernung. Der Produktweg belegt nur den Namen vor. Browser-, API- und Datenbanktests prüfen den Einkaufsablauf und den unabhängigen Vorratsbestand. |
-| F19  | Die Haushaltsseite zeigt die gespeicherte Warnfrist und für die Eigentümerschaft das Formular. Browser und API prüfen 0, 3, 7 und 30 Tage, die Berechtigung und die abhängige Ablaufanzeige.                                                                                                                       |
-| F11  | Start, Vorrat, Hinzufügen, Einkauf und Haushalt bleiben in dieser Reihenfolge erreichbar. Die manuelle Erfassung und der Rückweg aus dem Einkauf sind im Browser geprüft.                                                                                                                                          |
-| NF01 | RLS, explizite Haushaltsfilter, gespeicherter Sitzungskontext und Mitgliedschaftsgeneration begrenzen private Lese- und Schreibvorgänge. API, WebSocket und Browser prüfen Fremdhaushalt, Entzug und Wiederbeitritt.                                                                                               |
-| NF08 | Erwartete Version bei Bearbeitung, Entfernung und Markierung, absoluter Zielzustand beim Abhaken und unveränderlicher Auftrag bei fehlender Antwort. Offene Entwürfe und bestätigte Vollverbrauchsmengen werden gegen den neuen Stand geprüft.                                                                     |
-| NF11 | Offline bleiben geladene Daten im RAM gekennzeichnet. Bei Netzrückkehr werden Authentifizierung, Mitgliedschaft, Kanal und Fachansichten erneut geprüft. Wiederholungen offener Aufträge verlangen eine Benutzeraktion.                                                                                            |
-| NF13 | [Prüfbericht](TEST_REPORT.md), [Übergabe](../REVIEW_HANDOFF.md) und Rohmessungen dokumentieren den lokalen Prüfstand. Hosted-Betrieb, zwei physische Geräte, Kamera, PWA-Installation und Nutzertestziele benötigen eigene Abnahmen.                                                                               |
+| ID   | Implementierung und Nachweis                                                                                                                                                                                                                                                                                           |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F04  | Ein authentifizierter UPDATE-Kanal pro aktiver Mitgliedschaft. Getrennte Chromium-Kontexte prüfen sichtbare Änderungen an Vorrat, Reservierungen, Einkauf, Profil und Frist. Die Messwerte unterscheiden die Netzrückkehr von der Laufzeit ab RPC-Quittung.                                                            |
+| F09  | S11 liest beide Zustände mit exklusivem ID-Cursor und gruppiert nach Offen und Eingekauft. Die vier RPCs unterstützen Erfassung, Bearbeitung, Markierung und Entfernung. Der Produktweg belegt nur den Namen vor. Browser-, API- und Datenbanktests prüfen den Einkaufsablauf und den unabhängigen Vorratsbestand.     |
+| F19  | Die Haushaltsseite zeigt die gespeicherte Warnfrist und für die Eigentümerschaft das Formular. Browser und API prüfen 0, 3, 7 und 30 Tage, die Berechtigung und die abhängige Ablaufanzeige.                                                                                                                           |
+| F11  | Start, Vorrat, Hinzufügen, Einkauf und Haushalt bleiben in dieser Reihenfolge erreichbar. Die manuelle Erfassung und der Rückweg aus dem Einkauf sind im Browser geprüft.                                                                                                                                              |
+| NF01 | RLS, explizite Haushaltsfilter, gespeicherter Sitzungskontext und Mitgliedschaftsgeneration begrenzen private Lese- und Schreibvorgänge. API, WebSocket und Browser prüfen Fremdhaushalt, Entzug und Wiederbeitritt.                                                                                                   |
+| NF08 | Erwartete Version bei Bearbeitung, Entfernung und Markierung, absoluter Zielzustand beim Abhaken und unveränderlicher Auftrag bei fehlender Antwort. Offene Entwürfe und bestätigte Vollverbrauchsmengen werden gegen den neuen Stand geprüft.                                                                         |
+| NF11 | Offline bleiben geladene Daten im RAM gekennzeichnet. Bei Netzrückkehr werden Authentifizierung, Mitgliedschaft, Kanal und Fachansichten erneut geprüft. Wiederholungen offener Aufträge verlangen eine Benutzeraktion.                                                                                                |
+| NF13 | [Prüfbericht](TEST_REPORT.md), [Übergabe](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/REVIEW_HANDOFF.md) und Rohmessungen dokumentieren den lokalen Prüfstand. Hosted-Betrieb, zwei physische Geräte, Kamera, PWA-Installation und Nutzertestziele benötigen eigene Abnahmen. |
 
 ## Task 010B · Stand auf dem lokalen Integrationsbranch
 
@@ -66,7 +66,7 @@ NF01, NF08, NF09 und NF13 stützen sich auf die SQL-, API-, Typ- und CI-Prüfung
 | NF08 | Späte Kamera- und Anbieterantworten, wiederholte Frames, Doppelklick, verlorene echte Quittung und identische Operations-ID bei Wiederholung geprüft.                                                  | Gerätewechsel zwischen Vorder- und Hintergrund physisch prüfen.                |
 | NF13 | Modul-, optische und authentifizierte Browserprüfungen mit PostgreSQL-Gegenprüfung, sechs Bildschirmfotos und getrenntes physisches Messblatt.                                                         | Nutzertests **NOT RUN**.                                                       |
 
-[Ergebnisse und Befehle](../REVIEW_HANDOFF.md) · [Physisches Testblatt](TASK_010A_GERAETETEST.md)
+[Ergebnisse und Befehle](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/REVIEW_HANDOFF.md) · [Physisches Testblatt](TASK_010A_GERAETETEST.md)
 
 ## Task 008 · Umfang und Nachweise
 

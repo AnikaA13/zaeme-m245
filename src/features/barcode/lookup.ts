@@ -2,7 +2,11 @@ import { isEan13, type Ean13 } from './ean';
 
 export type LookupFailure =
   'network' | 'timeout' | 'rate-limit' | 'invalid-response';
-export type CapturePrefill = { barcode: Ean13; name?: string };
+export type CapturePrefill = {
+  barcode: Ean13;
+  name?: string;
+  description?: string;
+};
 export type LookupResult =
   | { kind: 'found'; prefill: CapturePrefill & { name: string } }
   | {
@@ -43,13 +47,31 @@ function classify(barcode: Ean13, status: number, data: unknown): LookupResult {
     !record(data.product)
   )
     return invalid;
-  for (const key of ['product_name_de', 'product_name']) {
+  const description = [data.product.generic_name_de, data.product.generic_name]
+    .find(
+      (v): v is string =>
+        typeof v === 'string' && !!v.trim() && [...v.trim()].length <= 500,
+    )
+    ?.trim();
+  for (const key of [
+    'product_name_de',
+    'product_name',
+    'generic_name_de',
+    'generic_name',
+  ]) {
     const value = data.product[key];
     if (value == null) continue;
     if (typeof value !== 'string') return invalid;
     const name = value.trim();
     if (name && [...name].length <= 100)
-      return { kind: 'found', prefill: { barcode, name } };
+      return {
+        kind: 'found',
+        prefill: {
+          barcode,
+          name,
+          ...(description && description !== name ? { description } : {}),
+        },
+      };
   }
   return { kind: 'incomplete', prefill };
 }

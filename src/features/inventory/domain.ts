@@ -17,15 +17,44 @@ export const locations = [
   'Vorratsschrank',
   'Sonstiges',
 ] as const;
+export const productSymbols: Record<string, string> = {
+  '🍎': 'Obst',
+  '🥦': 'Gemüse',
+  '🥕': 'Karotte',
+  '🍞': 'Brot',
+  '🥛': 'Milch',
+  '🧀': 'Käse',
+  '🥚': 'Ei',
+  '🍝': 'Teigwaren',
+  '🍚': 'Reis',
+  '🥫': 'Konserve',
+  '🐟': 'Fisch',
+  '🥩': 'Fleisch',
+  '🥜': 'Nüsse',
+  '🍫': 'Schokolade',
+  '🧃': 'Saft',
+  '🧂': 'Gewürz',
+};
+type CustomOptions = {
+  custom_categories: string[];
+  custom_locations: string[];
+};
+export function inventoryOptions(home?: CustomOptions | null) {
+  return {
+    categories: [...categories, ...(home?.custom_categories ?? [])],
+    locations: [...locations, ...(home?.custom_locations ?? [])],
+  };
+}
 export const dateTypes = ['MHD', 'Verbrauchsdatum', 'unbekannt'] as const;
 export function compatible(category: string, unit: string) {
   return (
-    categories.some((c) => c === category) &&
+    category.length > 0 &&
     units.some((u) => u === unit) &&
     (unit === 'kg'
       ? category !== 'Getränke'
       : unit !== 'Liter' ||
-        ['Getränke', 'Milchprodukte', 'Sonstiges'].includes(category))
+        ['Getränke', 'Milchprodukte', 'Sonstiges'].includes(category) ||
+        !categories.some((c) => c === category))
   );
 }
 export function decimal(raw: string, unit: string, zero = false) {
@@ -116,6 +145,8 @@ export const dateLabel = (type: string | null) =>
   type === 'unbekannt' ? 'Datumsart unbekannt' : type;
 export const defaults = {
   name: '',
+  description: '',
+  symbol: '',
   quantity: '1',
   unit: 'Stück',
   category: 'Sonstiges',
@@ -132,6 +163,7 @@ export type CaptureInput = {
     | {
         outcome: 'verified';
         name?: string;
+        description?: string;
         category?: (typeof categories)[number];
       };
 };
@@ -142,6 +174,7 @@ export function captureDraft(seed?: CaptureInput): Draft {
     ...defaults,
     barcode: seed?.barcode ?? '',
     name: verified?.name ?? '',
+    description: verified?.description ?? '',
     category: verified?.category ?? defaults.category,
   };
 }
@@ -150,6 +183,7 @@ export function validate(
   ack: boolean,
   stored: string | null,
   day = today(),
+  options = inventoryOptions(),
 ) {
   const errors: Partial<Record<keyof Draft, string>> = {};
   let name = '',
@@ -164,10 +198,14 @@ export function validate(
   } catch (e) {
     errors.quantity = e instanceof Error ? e.message : 'Menge prüfen.';
   }
+  if (!options.categories.includes(d.category))
+    errors.category = 'Wähle eine Kategorie aus deinem Haushalt.';
+  if (d.symbol && !Object.hasOwn(productSymbols, d.symbol))
+    errors.symbol = 'Wähle ein Produktsymbol aus der Liste.';
   if (!compatible(d.category, d.unit))
     errors.unit =
       'Wähle eine passende Einheit für diese Kategorie und prüfe die Menge.';
-  if (d.location && !locations.some((v) => v === d.location))
+  if (d.location && !options.locations.includes(d.location))
     errors.location = 'Wähle einen Lagerort aus der Liste.';
   if (d.barcode && !isEan13(d.barcode))
     errors.barcode = 'Gib 13 Ziffern mit gültiger EAN-Prüfziffer ein.';
@@ -186,7 +224,14 @@ export function validate(
     d.expiry_date > yearsAfter(day, 5);
   if (needsAck && !ack)
     errors.expiry_date = 'Prüfe und bestätige das weit entfernte Datum.';
+  if ([...d.description].length > 500)
+    errors.description =
+      'Die Beschreibung darf höchstens 500 Zeichen enthalten.';
+  if (d.expiry_date && d.expiry_date < day && stored !== d.expiry_date)
+    errors.expiry_date = 'Wähle heute oder ein späteres Datum.';
   const fields = {
+    symbol: d.symbol || null,
+    description: d.description.trim() || null,
     name,
     quantity: amount,
     unit: d.unit,

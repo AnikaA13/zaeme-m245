@@ -148,3 +148,18 @@ it('startet keine Anfrage nach Abbruch oder mit ungültiger EAN', async () => {
   });
   expect(fetcher).not.toHaveBeenCalled();
 });
+
+it('übernimmt die deutsche Sachbezeichnung als editierbare Beschreibung', async () => {
+  reply({
+    ...ok,
+    product: {
+      ...ok.product,
+      generic_name_de: 'Kakaopulver ohne Zucker',
+      generic_name: 'Unsweetened cocoa',
+    },
+  });
+  expect(await lookup(code, owner.signal)).toMatchObject({
+    kind: 'found',
+    prefill: { name: 'Kakao', description: 'Kakaopulver ohne Zucker' },
+  });
+});

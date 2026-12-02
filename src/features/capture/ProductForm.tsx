@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useCapture } from '../../components/navigation/Navigation';
-import { announce } from '../auth/session';
+import { announce, snapshot } from '../auth/session';
 import { Confirm } from '../../components/ui/Confirm';
 import {
   captureDraft,
-  categories,
+  inventoryOptions,
+  productSymbols,
   compatible,
-  dateTypes,
-  locations,
+  today,
   millis,
   quantity,
   showDate,
@@ -24,6 +24,8 @@ import { invalidateInventory } from '../inventory/resource';
 function fromItem(i: Item): Draft {
   return {
     name: i.name,
+    symbol: i.symbol ?? '',
+    description: i.description ?? '',
     quantity: String(i.quantity),
     unit: i.unit,
     category: i.category,
@@ -35,6 +37,8 @@ function fromItem(i: Item): Draft {
 }
 const labels: Draft = {
   name: 'Produktname',
+  description: 'Beschreibung',
+  symbol: 'Produktsymbol',
   quantity: 'Menge',
   unit: 'Einheit',
   category: 'Kategorie',
@@ -69,10 +73,13 @@ export function ProductForm({
     navigate = useNavigate(),
     capture = useCapture(),
     scope = inventoryScope();
+  const options = inventoryOptions(snapshot().account?.home);
   const { errors, fields, needsAck } = validate(
     draft,
     ack,
     base?.expiry_date ?? null,
+    today(),
+    options,
   );
   if (
     base &&
@@ -88,7 +95,9 @@ export function ProductForm({
     setDraft((d) => ({
       ...d,
       [k]: value,
-      ...(k === 'expiry_date' && !value ? { date_type: '' } : {}),
+      ...(k === 'expiry_date'
+        ? { date_type: value ? d.date_type || 'unbekannt' : '' }
+        : {}),
     }));
     if (k === 'expiry_date') {
       setAck(false);
@@ -160,7 +169,11 @@ export function ProductForm({
           >
             {(optional || k === 'date_type') && (
               <option value="">
-                {optional ? 'Nicht erfasst' : 'Bitte wählen'}
+                {k === 'symbol'
+                  ? 'Automatisch'
+                  : optional
+                    ? 'Nicht erfasst'
+                    : 'Bitte wählen'}
               </option>
             )}
             {options.map((o) => (
@@ -169,18 +182,28 @@ export function ProductForm({
                 value={o}
                 disabled={k === 'unit' && !compatible(draft.category, o)}
               >
-                {o === 'unbekannt'
-                  ? 'Unbekannt'
-                  : o === 'MHD'
-                    ? 'Mindesthaltbarkeitsdatum (MHD)'
-                    : o}
+                {k === 'symbol'
+                  ? o + ' ' + productSymbols[o]
+                  : o === 'unbekannt'
+                    ? 'Unbekannt'
+                    : o === 'MHD'
+                      ? 'Mindesthaltbarkeitsdatum (MHD)'
+                      : o}
               </option>
             ))}
           </select>
+        ) : k === 'description' ? (
+          <textarea
+            {...props}
+            rows={2}
+            maxLength={500}
+            onChange={(e) => change(k, e.target.value)}
+          />
         ) : (
           <input
             {...props}
             type={k === 'expiry_date' ? 'date' : 'text'}
+            min={k === 'expiry_date' ? today() : undefined}
             autoComplete="off"
             inputMode={
               k === 'quantity'
@@ -271,16 +294,17 @@ export function ProductForm({
           {field('quantity')}
           {field('unit', units)}
         </div>
-        {field('category', categories)}
+        {field('category', options.categories)}
         {!!base?.reserved_quantity && (
           <p>
             {quantity(base.reserved_quantity, base.unit)} reserviert. Kategorie
             und Einheit sind gebunden.
           </p>
         )}
-        {field('location', locations, true)}
+        {field('location', options.locations, true)}
         {field('expiry_date', undefined, true)}
-        {draft.expiry_date && field('date_type', dateTypes)}
+        {field('symbol', Object.keys(productSymbols), true)}
+        {field('description', undefined, true)}
         {(needsAck || !!serverDate) && (
           <label className="check">
             <input

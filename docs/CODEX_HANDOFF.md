@@ -2,7 +2,7 @@
 
 ## Task 009B · Einkauf und Synchronisation
 
-Task 011B übernimmt den lokalen Branch `feature/m5-shopping-realtime-integration`. Er enthält die Historie von Task 008 und 009A. Der Primärstack und die getrennten Parallelaufgaben haben eigene Arbeitsverzeichnisse. Für Quellen, Prüfungen und verbleibende Abnahmen gilt [die lokale Übergabe](../REVIEW_HANDOFF.md).
+Task 011B übernimmt den lokalen Branch `feature/m5-shopping-realtime-integration`. Er enthält die Historie von Task 008 und 009A. Der Primärstack und die getrennten Parallelaufgaben haben eigene Arbeitsverzeichnisse. Für Quellen, Prüfungen und verbleibende Abnahmen gilt [die lokale Übergabe](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/REVIEW_HANDOFF.md).
 
 ## Anschluss an Task 009A
 

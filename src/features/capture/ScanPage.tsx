@@ -46,7 +46,11 @@ function productReview(
       return {
         seed: {
           barcode,
-          lookup: { outcome: 'verified', name: result.prefill.name },
+          lookup: {
+            outcome: 'verified',
+            name: result.prefill.name,
+            description: result.prefill.description,
+          },
         },
         message: 'Produkt erkannt. Prüfe den vorgeschlagenen Namen.',
       };

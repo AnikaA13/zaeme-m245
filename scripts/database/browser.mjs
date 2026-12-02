@@ -74,6 +74,7 @@ async function register(p, n) {
   await fillUsername(p, 'Konto erstellen', handle(n));
   if (n === 'Anna') await layout(p);
   await p.getByLabel('Passwort', { exact: true }).fill(password);
+  await p.getByLabel('Passwort bestätigen', { exact: true }).fill(password);
   codes.set(n, await saveCode(p));
   await button(p, 'Konto erstellen').click();
   await heading(p, 'Wie heisst du?');
@@ -86,9 +87,14 @@ async function login(p, n, pw = password) {
   await p.goto(origin + '/auth/login');
   await fillUsername(p, 'Anmelden', handle(n));
   await p.getByLabel('Passwort', { exact: true }).fill(pw);
+  assert.equal(
+    await p.getByLabel('Passwort bestätigen', { exact: true }).count(),
+    0,
+  );
   await button(p, 'Anmelden').click();
 }
 async function signOut(p) {
+  if (await link(p, 'Haushalt').count()) await link(p, 'Haushalt').click();
   await button(p, 'Abmelden').click();
   await link(p, 'Anmelden').waitFor();
 }
@@ -99,7 +105,7 @@ async function join(p) {
   await p.waitForFunction(
     () =>
       document.body.textContent.includes('Zum Haushalt') ||
-      document.body.textContent.includes('Haushalt öffnen'),
+      document.querySelector('.household-name') !== null,
   );
   await p.goto(origin + '/household');
   await heading(p, 'WG A');
@@ -147,7 +153,7 @@ try {
     await link(a, 'Haushalt erstellen').click();
     await a.getByLabel('Haushaltsname').fill('WG A');
     await button(a, 'Haushalt erstellen').click();
-    await link(a, 'Haushalt öffnen').click();
+    await link(a, 'Haushalt').click();
     await heading(a, 'WG A');
     await a.reload();
     await heading(a, 'WG A');
@@ -227,7 +233,7 @@ try {
     await link(d, 'Haushalt erstellen').click();
     await d.getByLabel('Haushaltsname').fill('WG D');
     await button(d, 'Haushalt erstellen').click();
-    await link(d, 'Haushalt öffnen').click();
+    await link(d, 'Haushalt').click();
     await heading(d, 'WG D');
     assert.equal(await d.getByText('Anna A', { exact: true }).count(), 0);
     const foreign = await d.evaluate(async () => {
@@ -241,7 +247,7 @@ try {
   await coreInventory({ a, b, step, layout, origin });
   const scanTab = await page();
   await login(scanTab, 'Anna');
-  await heading(scanTab, 'Haltbarkeitsdaten prüfen');
+  await heading(scanTab, /^Hoi /);
   await scanCapture({ page: scanTab, step, layout, origin, signOut });
   await scanTab.context().close();
   const verifyDissolution = await householdInventory({
@@ -271,7 +277,7 @@ try {
       await heading(d, 'WG D');
       const tab = await page();
       await login(tab, 'Anna');
-      await heading(tab, 'Haltbarkeitsdaten prüfen');
+      await heading(tab, /^Hoi /);
       const captured = Promise.withResolvers(),
         release = Promise.withResolvers(),
         finished = Promise.withResolvers();
@@ -420,6 +426,7 @@ try {
     await layout(b);
     const changed = randomBytes(20).toString('hex');
     await b.getByLabel('Neues Passwort', { exact: true }).fill(changed);
+    await b.getByLabel('Passwort bestätigen', { exact: true }).fill(changed);
     const previousCode = codes.get('Bea');
     codes.set('Bea', await saveCode(b));
     await button(b, 'Passwort speichern').click();
@@ -614,6 +621,7 @@ try {
     const username = handle('Kontowechsel');
     await fillUsername(p, 'Konto erstellen', username);
     await p.getByLabel('Passwort', { exact: true }).fill(password);
+    await p.getByLabel('Passwort bestätigen', { exact: true }).fill(password);
     await saveCode(p);
     const persisted = Promise.withResolvers();
     const released = Promise.withResolvers();

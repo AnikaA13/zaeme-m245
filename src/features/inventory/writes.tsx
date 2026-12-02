@@ -154,7 +154,7 @@ export function useWrite() {
       if (!isCurrent(s)) return;
       drop(job);
       invalidateInventory();
-      announce(success);
+      announce(success, true);
       if (mounted.current) onDone();
     }
     let running = false;

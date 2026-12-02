@@ -7,10 +7,20 @@ import {
 } from 'react';
 import { Link, useLocation } from 'react-router';
 import { CaptureActions } from '../capture/CaptureActions';
-import { useCapture } from '../../components/navigation/Navigation';
-import { activeScope } from '../auth/session';
+import { Glyph } from '../../components/ui/Glyph';
+import { StockRow } from './StockRow';
+import { ProductIcon } from './ProductIcon';
+import { activeScope, snapshot } from '../auth/session';
 import { FlowError } from '../../lib/operations/protocol';
-import { dateLabel, expiry, quantity, showDate } from './domain';
+import {
+  dateLabel,
+  expiry,
+  fromMillis,
+  inventoryOptions,
+  millis,
+  quantity,
+  showDate,
+} from './domain';
 import {
   matches,
   readInventory,
@@ -58,15 +68,45 @@ export function ReadFailure({ again }: { again: () => void }) {
     </div>
   );
 }
+function groupItems(items: Item[], group: boolean) {
+  const groups = new Map<string, Item[]>();
+  for (const i of items) {
+    const key = group
+      ? JSON.stringify([
+          i.barcode,
+          i.name.trim().toLocaleLowerCase('de-CH'),
+          i.category,
+          i.location,
+          i.unit,
+          i.description ?? '',
+          i.symbol,
+        ])
+      : i.id;
+    const batch = groups.get(key) ?? [];
+    batch.push(i);
+    groups.set(key, batch);
+  }
+  return [...groups.values()];
+}
+const expandedGroups = new WeakMap<AbortSignal, Set<string>>();
 function Rows({
-  items,
+  groups,
+  inLocation = false,
   days,
   day,
 }: {
-  items: Item[];
+  groups: Item[][];
+  inLocation?: boolean;
   days: number;
   day: string;
 }) {
+  const [expanded] = useState(() => {
+    const scope = activeScope().signal;
+    const ids = expandedGroups.get(scope) ?? new Set<string>();
+    expandedGroups.set(scope, ids);
+    return ids;
+  });
+  const items = useMemo(() => groups.flat(), [groups]);
   const load = useCallback(
     async (s: Scope) => {
       try {
@@ -87,49 +127,94 @@ function Rows({
   );
   const key = items.map((i) => i.id + '-' + i.version).join(',');
   const owners = useResource(key, load);
+  const row = (i: Item, exactDate = false) => (
+    <StockRow
+      key={i.id}
+      item={i}
+      owners={owners.data?.[i.id]}
+      exactDate={exactDate}
+      showLocation={!inLocation}
+      day={day}
+      days={days}
+    />
+  );
   return (
-    <ul className="stock-list">
-      {items.map((i) => (
-        <li key={i.id}>
-          <Link to={'/inventory/' + i.id}>
-            <span className="row-main">
-              <strong>{i.name}</strong>
-              <span>
-                {quantity(i.quantity, i.unit)}
-                {i.location ? ' · ' + i.location : ''}
-              </span>
-              <Status item={i} days={days} day={day} />
-              {i.reserved_quantity > 0 && (
-                <small>
-                  {quantity(i.reserved_quantity, i.unit)} reserviert ·{' '}
-                  {quantity(i.free_quantity, i.unit)} frei ·{' '}
-                  {owners.data?.[i.id]
-                    ?.map(
-                      (o) => o.name + ' (' + quantity(o.quantity, i.unit) + ')',
-                    )
-                    .join(', ') ??
-                    (owners.error
-                      ? 'Namen nicht verfügbar'
-                      : 'Namen werden geladen …')}
-                </small>
+    <>
+      <ul className="stock-list">
+        {groups.map((batch) => {
+          const first = batch[0];
+          return (
+            <li key={first.id}>
+              {batch.length === 1 ? (
+                row(first)
+              ) : (
+                <details
+                  className="batch"
+                  open={expanded.has(first.id)}
+                  onToggle={(e) => {
+                    if (e.currentTarget.open) expanded.add(first.id);
+                    else expanded.delete(first.id);
+                  }}
+                >
+                  <summary>
+                    <ProductIcon name={first.name} symbol={first.symbol} />
+                    <span>
+                      <strong>{first.name}</strong>
+                      <small>
+                        {quantity(
+                          fromMillis(
+                            batch.reduce(
+                              (sum, i) => sum + millis(i.quantity),
+                              0,
+                            ),
+                          ),
+                          first.unit,
+                        )}{' '}
+                        {!inLocation &&
+                          ' · ' + (first.location || 'Ohne Lagerort')}
+                      </small>
+                      <small>
+                        {batch.length} Einträge ·{' '}
+                        {expiry(first.expiry_date, days, day).text}
+                      </small>
+                      {batch.some((i) => i.reserved_quantity > 0) && (
+                        <span className="reservation">
+                          <Glyph name="bookmark" size={12} /> Mit Reservierung
+                        </span>
+                      )}
+                    </span>
+                    <Glyph name="down" size={16} />
+                  </summary>
+                  {batch.map((i) => row(i, true))}
+                </details>
               )}
-            </span>
-            <span aria-hidden="true">›</span>
-          </Link>
-          {i.reserved_quantity > 0 && owners.error && (
-            <button className="text-button" onClick={invalidateInventory}>
-              Reservierungen neu laden
-            </button>
-          )}
-        </li>
-      ))}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+      {owners.error && <ReadFailure again={owners.again} />}
+    </>
   );
 }
-const preferences = new WeakMap<
-  AbortSignal,
-  { query: string; urgent: boolean; limit: number; scroll: number }
->();
+const filterLabels = {
+  all: 'Alle',
+  urgent: 'Ablaufhinweise',
+  soon: 'Bald ablaufend',
+  overdue: 'Datum überschritten',
+  reserved: 'Reserviert',
+  missing: 'Ohne Ablaufdatum',
+};
+type Filter = keyof typeof filterLabels;
+type Prefs = {
+  query: string;
+  filter: Filter;
+  place: string;
+  category: string;
+  order: 'place' | 'date';
+  limit: number;
+  scroll: number;
+};
+const preferences = new WeakMap<AbortSignal, Prefs>();
 export function InventoryList({
   overview,
   days,
@@ -138,23 +223,30 @@ export function InventoryList({
   days: number;
 }) {
   const scope = activeScope(),
-    location = useLocation(),
-    capture = useCapture();
+    location = useLocation();
+  const home = snapshot().account?.home;
+  const options = useMemo(() => inventoryOptions(home), [home]);
   const [prefs] = useState(() => {
-    const p = preferences.get(scope.signal) ?? {
-      query: '',
-      urgent: false,
-      limit: 30,
-      scroll: 0,
-    };
+    const p =
+      preferences.get(scope.signal) ??
+      ({
+        query: '',
+        filter: 'all',
+        place: '',
+        category: '',
+        order: 'place',
+        limit: 30,
+        scroll: 0,
+      } as Prefs);
+    if (!overview && location.search && !preferences.has(scope.signal)) {
+      if (location.search === '?ablauf') p.filter = 'urgent';
+      if (location.search === '?ohne-datum') p.filter = 'missing';
+    }
     preferences.set(scope.signal, p);
     return p;
   });
-  const [query, setQuery] = useState(prefs.query),
-    [urgent, setUrgent] = useState(
-      location.search === '?ablauf' || prefs.urgent,
-    ),
-    [limit, setLimit] = useState(prefs.limit);
+  const [view, setView] = useState({ ...prefs });
+  const [open, setOpen] = useState(false);
   const day = useToday(),
     list = useResource(overview ? 'start' : 'list', readInventory);
   const all = useMemo(() => sorted(list.data ?? []), [list.data]);
@@ -162,153 +254,354 @@ export function InventoryList({
     () => all.filter((i) => expiry(i.expiry_date, days, day).urgent),
     [all, day, days],
   );
+  const overdue = warnings.filter((i) => i.expiry_date! < day).length,
+    missing = all.filter((i) => !i.expiry_date).length;
   const found = useMemo(
     () =>
       overview
         ? warnings.slice(0, 3)
-        : (urgent ? warnings : all).filter((i) => matches(i.name, query)),
-    [overview, urgent, warnings, all, query],
+        : all.filter((i) => {
+            if (
+              !matches(i.name, view.query) ||
+              (view.category && view.category !== i.category) ||
+              (view.place && (i.location || 'Ohne Lagerort') !== view.place)
+            )
+              return false;
+            const status = expiry(i.expiry_date, days, day);
+            switch (view.filter) {
+              case 'urgent':
+                return status.urgent;
+              case 'soon':
+                return status.kind === 'today' || status.kind === 'soon';
+              case 'overdue':
+                return status.kind === 'overdue';
+              case 'reserved':
+                return i.reserved_quantity > 0;
+              case 'missing':
+                return !i.expiry_date;
+              default:
+                return true;
+            }
+          }),
+    [all, warnings, day, days, overview, view],
   );
-  const visible = useMemo(() => found.slice(0, limit), [found, limit]);
-  const [restore] = useState(() => prefs.scroll);
-  const loaded = !!list.data;
+  const grouped = useMemo(
+    () => groupItems(found, !overview),
+    [found, overview],
+  );
+  const byPlace = !overview && view.order === 'place';
+  const sections = useMemo(() => {
+    if (!byPlace) return [{ place: '', groups: grouped.slice(0, view.limit) }];
+    let remaining = view.limit;
+    return [...options.locations, 'Ohne Lagerort']
+      .map((place) => {
+        const groups = grouped
+          .filter((batch) => (batch[0].location || 'Ohne Lagerort') === place)
+          .slice(0, remaining);
+        remaining -= groups.length;
+        return { place, groups };
+      })
+      .filter((section) => section.groups.length > 0);
+  }, [grouped, byPlace, view.limit, options]);
+  const loaded = !!list.data,
+    [restore] = useState(prefs.scroll);
   useLayoutEffect(() => {
-    if (overview || !loaded) return;
+    if (!loaded || overview) return;
     window.scrollTo(0, restore);
-    // Die Schnellaktionen im leeren Vorrat erscheinen erst nach dem Lesen.
     const id = location.state?.captureFocus;
     if (
       document.activeElement?.tagName === 'MAIN' &&
       (id === 'scan-add' || id === 'manual-add')
-    ) {
+    )
       document.getElementById(id)?.focus({ preventScroll: true });
-    }
-  }, [overview, loaded, restore, location.state]);
+  }, [loaded, overview, restore, location.state]);
   useEffect(() => {
-    if (overview || !loaded) return;
+    if (!loaded || overview) return;
     const remember = () => {
       prefs.scroll = window.scrollY;
     };
     window.addEventListener('scroll', remember);
     return () => window.removeEventListener('scroll', remember);
   }, [loaded, overview, prefs]);
-  function filter(q: string, u: boolean) {
-    Object.assign(prefs, { query: q, urgent: u, limit: 30, scroll: 0 });
-    setQuery(q);
-    setUrgent(u);
-    setLimit(30);
+  function change(next: Partial<Prefs>) {
+    Object.assign(prefs, { limit: 30, scroll: 0 }, next);
+    setView({ ...prefs });
   }
+  function destination(filter: Filter) {
+    Object.assign(prefs, {
+      query: '',
+      filter,
+      place: '',
+      category: '',
+      limit: 30,
+      scroll: 0,
+    });
+  }
+  const date = new Date(day + 'T12:00:00Z');
+  const active = view.filter !== 'all' || !!view.place || !!view.category;
+  const warningLink = (
+    <Link
+      className="context-action"
+      to="/inventory?ablauf"
+      onClick={() => destination('urgent')}
+      aria-label="Alle Ablaufhinweise anzeigen"
+    >
+      Alle ansehen <Glyph name="next" size={15} />
+    </Link>
+  );
   return (
-    <>
-      <div className="screen-heading">
-        <h1>{overview ? 'Haltbarkeitsdaten prüfen' : 'Vorrat'}</h1>
-        {!overview && (
-          <button id="list-add" onClick={() => capture.open('list-add')}>
-            Hinzufügen
-          </button>
+    <div className="review-screen">
+      <div className="page-intro">
+        {overview && (
+          <p className="dateline">
+            {date.toLocaleDateString('de-CH', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              timeZone: 'Europe/Zurich',
+            })}
+          </p>
+        )}
+        <h1>
+          {overview
+            ? 'Hoi ' + (snapshot().account?.profile?.display_name ?? 'zusammen')
+            : 'Vorrat'}
+        </h1>
+        {!overview && loaded && (
+          <p>
+            {all.length} {all.length === 1 ? 'Eintrag' : 'Einträge'} im Haushalt
+          </p>
         )}
       </div>
       {!overview && (
-        <>
-          <label>
-            Produktname suchen
+        <div className="search-controls">
+          <div className="search-box">
+            <Glyph name="search" />
             <input
               type="search"
-              value={query}
-              onChange={(e) => filter(e.target.value, urgent)}
+              aria-label="Produktname suchen"
+              placeholder="Produkt suchen"
+              value={view.query}
+              onChange={(e) => change({ query: e.target.value })}
             />
-          </label>
-          <div className="filters">
-            {['Alle', 'Ablaufhinweise'].map((label, i) => (
+            {view.query && (
               <button
-                key={label}
-                aria-pressed={urgent === !!i}
-                onClick={() => filter(query, !!i)}
+                type="button"
+                className="icon-action"
+                aria-label="Suche leeren"
+                onClick={() => change({ query: '' })}
               >
-                {label}
+                <Glyph name="close" size={16} />
               </button>
-            ))}
+            )}
           </div>
-        </>
+          <button
+            type="button"
+            className={'filter-toggle' + (active ? ' selected' : '')}
+            aria-expanded={open}
+            aria-controls="list-options"
+            onClick={() => setOpen(!open)}
+          >
+            <Glyph name="filter" size={18} />
+            Filter
+          </button>
+        </div>
+      )}
+      {!overview && open && (
+        <div className="list-options" id="list-options">
+          <label>
+            Ansicht
+            <select
+              aria-label="Ansicht"
+              value={view.order}
+              onChange={(e) =>
+                change({ order: e.target.value as Prefs['order'] })
+              }
+            >
+              <option value="place">Nach Lagerort</option>
+              <option value="date">Nach Haltbarkeitsdatum</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select
+              aria-label="Status"
+              value={view.filter}
+              onChange={(e) => change({ filter: e.target.value as Filter })}
+            >
+              {Object.entries(filterLabels).map(([key, name]) => (
+                <option key={key} value={key}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Lagerort
+            <select
+              aria-label="Lagerort"
+              value={view.place}
+              onChange={(e) => change({ place: e.target.value })}
+            >
+              <option value="">Alle Lagerorte</option>
+              {[...options.locations, 'Ohne Lagerort'].map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Kategorie
+            <select
+              aria-label="Kategorie"
+              value={view.category}
+              onChange={(e) => change({ category: e.target.value })}
+            >
+              <option value="">Alle Kategorien</option>
+              {options.categories.map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+          </label>
+        </div>
       )}
       {list.error ? (
         <ReadFailure again={list.again} />
-      ) : !list.data ? (
+      ) : !loaded ? (
         <p role="status">Vorrat wird geladen …</p>
       ) : (
         <>
-          {visible.length ? (
-            <Rows items={visible} day={day} days={days} />
-          ) : (
-            <p className="empty">
-              {!all.length
-                ? 'Euer Vorrat ist noch leer.'
-                : overview || urgent
-                  ? query
-                    ? 'Keine passenden Ablaufhinweise.'
-                    : 'Aktuell gibt es keine Ablaufhinweise.'
-                  : 'Keine Lebensmittel mit diesem Namen gefunden.'}
-            </p>
-          )}
-          {!overview && (query || urgent) && (
-            <button className="text-button" onClick={() => filter('', false)}>
-              Suche und Filter zurücksetzen
-            </button>
-          )}
-          {!overview && found.length > limit && (
-            <button
-              className="secondary"
-              onClick={() => {
-                prefs.limit = limit + 30;
-                setLimit(limit + 30);
-              }}
-            >
-              Weitere Lebensmittel anzeigen
-            </button>
-          )}
           {overview && (
-            <>
-              <Link
-                to="/inventory?ablauf"
-                onClick={() =>
-                  Object.assign(prefs, { query: '', urgent: true, scroll: 0 })
-                }
-              >
-                Alle Ablaufhinweise anzeigen
-              </Link>
-              {all.some((i) => !i.expiry_date) && (
+            <div className="overview-card">
+              <div>
+                <div className="hero-kicker">
+                  <Glyph name="calendar" size={16} />
+                  Haltbarkeit
+                </div>
+                <h2>
+                  {warnings.length === 0
+                    ? 'Alles im grünen Bereich'
+                    : warnings.length === 1
+                      ? '1 Lebensmittel prüfen'
+                      : warnings.length + ' Lebensmittel prüfen'}
+                </h2>
                 <p>
-                  {all.filter((i) => !i.expiry_date).length} ohne erfasstes
-                  Haltbarkeitsdatum
+                  {overdue > 0
+                    ? overdue + ' mit überschrittenem Datum'
+                    : warnings.length
+                      ? days === 0
+                        ? 'Heute fällig.'
+                        : days === 1
+                          ? 'Heute oder morgen fällig.'
+                          : 'Heute oder in den nächsten ' +
+                            days +
+                            ' Tagen fällig.'
+                      : 'Aktuell gibt es keine Ablaufhinweise.'}
                 </p>
-              )}
+              </div>
+              <span className="calendar-leaf" aria-hidden="true">
+                <b>
+                  {date
+                    .toLocaleDateString('de-CH', { month: 'short' })
+                    .replace('.', '')}
+                </b>
+                <strong>{date.getUTCDate()}</strong>
+              </span>
+            </div>
+          )}
+          <section>
+            {(!byPlace || active) && (
+              <div className="section-title">
+                <h2>
+                  {overview
+                    ? 'Zuerst prüfen'
+                    : view.filter === 'all'
+                      ? 'Alle Lebensmittel'
+                      : filterLabels[view.filter]}
+                </h2>
+                {overview ? (
+                  warningLink
+                ) : (
+                  <span className="sort-note">
+                    <Glyph name="calendar" size={14} />
+                    {byPlace ? 'Nach Lagerort' : 'Nach Datum'}
+                  </span>
+                )}
+              </div>
+            )}
+            {!overview && view.category && (
+              <span className="sort-note">{view.category}</span>
+            )}
+            {!overview && view.place && (
+              <span className="sort-note">{view.place}</span>
+            )}
+            {grouped.length ? (
+              sections.map(({ place, groups }) => (
+                <section
+                  key={place}
+                  className="storage-section"
+                  aria-label={place || undefined}
+                >
+                  {byPlace && (
+                    <div className="section-title">
+                      <Glyph name="pin" size={18} />
+                      <h2>{place}</h2>
+                    </div>
+                  )}
+                  <Rows
+                    groups={groups}
+                    inLocation={byPlace}
+                    days={days}
+                    day={day}
+                  />
+                </section>
+              ))
+            ) : (
+              <p className="empty">
+                {!all.length
+                  ? 'Euer Vorrat ist noch leer.'
+                  : overview
+                    ? 'Zurzeit ist kein Lebensmittel fällig.'
+                    : 'Keine passenden Lebensmittel gefunden.'}
+              </p>
+            )}
+            {overview && missing > 0 && (
               <Link
-                className="secondary"
-                to="/inventory"
+                className="missing-date"
+                to="/inventory?ohne-datum"
+                onClick={() => destination('missing')}
+              >
+                <Glyph name="calendar" size={16} />
+                {missing} Lebensmittel ohne Ablaufdatum
+                <Glyph name="next" size={15} />
+              </Link>
+            )}
+            {!overview && (active || view.query) && (
+              <button
+                className="context-action"
                 onClick={() =>
-                  Object.assign(prefs, { query: '', urgent: false, scroll: 0 })
+                  change({ query: '', filter: 'all', place: '', category: '' })
                 }
               >
-                Gesamten Vorrat anzeigen
-              </Link>
-            </>
-          )}
+                Suche und Filter zurücksetzen
+              </button>
+            )}
+            {!overview && grouped.length > view.limit && (
+              <button
+                className="secondary"
+                onClick={() => change({ limit: view.limit + 30 })}
+              >
+                Weitere Lebensmittel anzeigen
+              </button>
+            )}
+          </section>
         </>
       )}
       {(overview || list.data?.length === 0) && (
-        <section className="capture-entry">
+        <section className="quick-capture">
           <h2>Lebensmittel hinzufügen</h2>
           <CaptureActions />
         </section>
       )}
-      <button
-        className="text-button"
-        disabled={!navigator.onLine}
-        onClick={list.again}
-      >
-        Vorrat aktualisieren
-      </button>
-      {overview && <Link to="/household">Haushalt öffnen</Link>}
-    </>
+    </div>
   );
 }

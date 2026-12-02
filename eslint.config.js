@@ -9,6 +9,7 @@ export default defineConfig([
     'dist',
     'coverage',
     'test-results',
+    '.worktrees',
     '.local-stack',
     '.npm-cache',
     '.vercel',
@@ -16,7 +17,7 @@ export default defineConfig([
   ]),
   js.configs.recommended,
   {
-    files: ['scripts/scanner/*.mjs'],
+    files: ['scripts/scanner/*.mjs', 'scripts/browser/*.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   ...tseslint.configs.recommended,

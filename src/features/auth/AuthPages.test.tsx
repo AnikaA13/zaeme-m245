@@ -10,6 +10,29 @@ vi.mock('./session', () => ({
   activeScope: () => ({ signal: identity.signal }),
 }));
 
+it('zeigt abweichende Passwörter und erzeugt noch keinen Rettungscode', async () => {
+  render(
+    <MemoryRouter>
+      <AuthForm mode="register" />
+    </MemoryRouter>,
+  );
+  fireEvent.change(screen.getByLabelText('Benutzername'), {
+    target: { value: 'anna' },
+  });
+  fireEvent.change(screen.getByLabelText('Passwort', { exact: true }), {
+    target: { value: 'acht-zeichen' },
+  });
+  fireEvent.change(
+    screen.getByLabelText('Passwort bestätigen', { exact: true }),
+    { target: { value: 'anderes-passwort' } },
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Weiter' }));
+  expect(
+    await screen.findAllByText('Die Passwörter stimmen nicht überein.'),
+  ).not.toHaveLength(0);
+  expect(screen.queryByLabelText('Neuer Rettungscode')).toBeNull();
+});
+
 it('meldet nach einem Kontowechsel trotz verspäteter Registrierungsantwort kein anderes Konto an', async () => {
   let finish!: () => void;
   vi.stubGlobal(
@@ -31,6 +54,9 @@ it('meldet nach einem Kontowechsel trotz verspäteter Registrierungsantwort kein
     );
     fireEvent.change(screen.getByLabelText('Benutzername'), {
       target: { value: 'Wechsel' },
+    });
+    fireEvent.change(screen.getByLabelText('Passwort bestätigen'), {
+      target: { value: 'acht-zeichen' },
     });
     fireEvent.change(screen.getByLabelText('Passwort', { exact: true }), {
       target: { value: 'acht-zeichen' },

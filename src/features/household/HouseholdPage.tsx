@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { HouseholdOptions } from './HouseholdOptions';
 import { useAction } from '../../components/ui/Forms';
 import { mutate } from '../../lib/operations/rpc';
 import { ProfileForm } from './Onboarding';
@@ -20,8 +20,8 @@ export function HouseholdPage({
   const context = { h: home.id, g: home.g };
   return (
     <>
-      <Link to="/">Zur Startseite</Link>
       <h1>{home.name}</h1>
+      <HouseholdOptions home={home} owner={owner} />
       <section>
         <h2>Mitglieder</h2>
         <ul>

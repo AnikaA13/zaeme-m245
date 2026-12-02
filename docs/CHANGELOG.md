@@ -1,12 +1,32 @@
 # Änderungsprotokoll
 
+## 2. Dezember 2026 · Projektbereinigung
+
+Abnahmekriterien und Gerätetestblätter liegen unter `docs/abnahme/`. Kopierpakete, generierte Screenshots und abgelöste Übergaben sind aus dem aktuellen Projektstand entfernt. Die Original-Logovarianten sind unter `public/` versioniert.
+
+## 2. Dezember 2026 · Haushalt personalisieren
+
+- Die erste Badge-Zeile unter «Lagerorte» und «Kategorien» erhält 16 px Abstand zum aufgeklappten Titel. Zwischen den Badges liegen 8 px.
+- Haushaltsnamen bearbeiten und eigene Lagerorte und Kategorien unter «Haushalt einrichten» ergänzen.
+- Eigene Bezeichnungen bei Erfassung, Bearbeitung, Vorratsgruppierung und Filterung verwenden.
+- Pro Vorratseintrag ein benanntes Lebensmittelsymbol wählen oder zur automatischen Illustration zurückkehren.
+
+## 2. Dezember 2026 · Drei Screens zur Designprüfung
+
+- Start mit violetter Ablaufübersicht, dringenden Produkten, verlinktem Datumsfilter und Erfassungsaktionen.
+- Vorrat nach Lagerort, Suche und Statusfilter, aufklappbare Chargen sowie reservierte Mengen mit Personenbezug.
+- Einkauf mit kompakter Erledigung, Zeitangabe, Urheberschaft ab Migration und kontextuellen Aktionen.
+- Produktbeschreibung aus Freitext oder externem Vorschlag, Validierung des Datums, Passwortbestätigung, temporäre Rückmeldungen und angepasster Kameraausschnitt.
+
+[Nachweise und offene Punkte](REDESIGN.md)
+
 ## Geschütztes PWA-Manifest · 2. Dezember 2026
 
 Der Browser sendet beim Laden des gleichnamigen Manifests auf dem zäme-Ursprung das bestehende Preview-Cookie mit. Eine Chromium-Prüfung mit Cookie-Pflicht deckt die Regression ab. Für den Testlink zur korrigierten Version verweist die README auf das geprüfte Deployment.
 
 ## Testanleitung und Hosted-Nachweis · 1. Dezember 2026
 
-Die README führt drei Testpersonen von der Kontoerstellung in denselben Haushalt. Anikas Vercel-Schritte sind separat aufklappbar. Die lokale Entwicklungsanleitung ist unter [Lokale Entwicklung](LOKALE_ENTWICKLUNG.md) erhalten. Die [Sitzungsübergabe](review/task011c/SITZUNGSUEBERGABE.md) dokumentiert die geprüfte App-Version, die Bereinigung und die offenen Freigaben.
+Die README führt drei Testpersonen von der Kontoerstellung in denselben Haushalt. Anikas Vercel-Schritte sind separat aufklappbar. Die lokale Entwicklungsanleitung ist unter [Lokale Entwicklung](LOKALE_ENTWICKLUNG.md) erhalten. Die [Sitzungsübergabe](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011c/SITZUNGSUEBERGABE.md) dokumentiert die geprüfte App-Version, die Bereinigung und die offenen Freigaben.
 
 ## Benutzerkonten · 1. Dezember 2026
 
@@ -14,9 +34,9 @@ Registrierung, Login und Passwortwiederherstellung erfolgen ohne Postfach. Die M
 
 ## Task 011C · Stand der Teilnehmerfreigabe
 
-Technische Abnahme aktualisiert: Anbieterzustand, anonymer Einstieg, 17 Fokustests und neun geschützte HTTPS-Ressourcen geprüft. Zwei physische Geräteprotokolle, gemeinsames Synchronisationsblatt und Mailprotokoll vorbereitet. Es gab keine Änderung an Anwendung, Datenbank oder Deployment. [Abnahmematrix und Prüfprotokolle](review/task011c/ABNAHME.md)
+Technische Abnahme aktualisiert: Anbieterzustand, anonymer Einstieg, 17 Fokustests und neun geschützte HTTPS-Ressourcen geprüft. Zwei physische Geräteprotokolle, gemeinsames Synchronisationsblatt und Mailprotokoll vorbereitet. Es gab keine Änderung an Anwendung, Datenbank oder Deployment. [Abnahmematrix und Prüfprotokolle](abnahme/ABNAHME.md)
 
-Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](review/task011b/RELEASE_ABNAHME.md)
+Der getestete und ausgelieferte Commit ist 123d02b. Die korrigierte Produktfunktion und vier getrennte Sitzungen haben die technische Prüfung auf der geschützten HTTPS-Preview bestanden. E-Mail-Zustellung, physische Geräte und Teilnehmerfreigabe sind offen. [Abschluss mit Messwerten und Gerätenachweis](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/docs/review/task011b/RELEASE_ABNAHME.md)
 
 Der serverseitige EAN-Import verwendet den kompilierten JavaScript-Modulpfad. Die vier Browser mit realem Hosted-Backend und die erste geschützte Preview sind dokumentiert. [Abnahmestand](USER_TEST_RELEASE.md)
 
@@ -36,7 +56,7 @@ Vier geschützte Einkaufs-RPCs und ein haushaltsbezogener Revisionszähler ergä
 
 ## Task 010B · Scannen im Haushalt
 
-Start und die zentrale Erfassung bieten Scannen und manuelles Hinzufügen an. Ein gültiger EAN-13 führt nach der Produktsuche ins gemeinsame Formular. Bei unbekanntem Produkt, Suchabbruch und Anbieterfehler bleibt die EAN erhalten. Nach bestätigtem Speichern kann die Person weiterscannen, manuell erfassen oder den Vorrat öffnen. [Prüfbericht und Geräteabnahme](../REVIEW_HANDOFF.md)
+Start und die zentrale Erfassung bieten Scannen und manuelles Hinzufügen an. Ein gültiger EAN-13 führt nach der Produktsuche ins gemeinsame Formular. Bei unbekanntem Produkt, Suchabbruch und Anbieterfehler bleibt die EAN erhalten. Nach bestätigtem Speichern kann die Person weiterscannen, manuell erfassen oder den Vorrat öffnen. [Prüfbericht und Geräteabnahme](https://github.com/AnikaA13/zaeme-m245/blob/acc212a425a3b7191260dd9ed1e0945939c465be/REVIEW_HANDOFF.md)
 
 ## Task 010A · EAN-13 und Produktabfrage
 

@@ -22,6 +22,7 @@ export type ShoppingMutation =
   'create_shopping' | 'edit_shopping' | 'check_shopping' | 'delete_shopping';
 type Mutation =
   | ShoppingMutation
+  | 'configure_household'
   | 'set_warning_days'
   | Inventory
   | 'create_household'
@@ -125,12 +126,14 @@ async function call<K extends keyof Functions>(
       .abortSignal(AbortSignal.any([scope.signal, AbortSignal.timeout(12000)]));
     if (scope.signal.aborted) throw new FlowError('FORBIDDEN');
     const result = interpret(reply);
-    if (name.endsWith('_shopping') || name === 'set_warning_days') {
+    const householdSetting =
+      name === 'configure_household' || name === 'set_warning_days';
+    if (name.endsWith('_shopping') || householdSetting) {
       if (
         !result.id ||
         !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(result.id) ||
         ('id' in args && result.id !== args.id) ||
-        (name === 'set_warning_days' && result.id !== scope.household) ||
+        (householdSetting && result.id !== scope.household) ||
         (name === 'delete_shopping'
           ? result.version !== null
           : !Number.isSafeInteger(result.version) ||
@@ -139,7 +142,7 @@ async function call<K extends keyof Functions>(
         ('v' in args &&
           name !== 'delete_shopping' &&
           result.version !== args.v + 1 &&
-          (name === 'set_warning_days' || result.version !== args.v))
+          (householdSetting || result.version !== args.v))
       )
         throw new FlowError('TRANSPORT');
     }

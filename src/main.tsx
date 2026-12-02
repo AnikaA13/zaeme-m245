@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router';
 import { App } from './app/App';
 import { AppErrorBoundary } from './app/AppErrorBoundary';
 import './styles/global.css';
+import './styles/mobile.css';
 import { startSession } from './features/auth/session';
 
 const sessionCleanup = startSession();
