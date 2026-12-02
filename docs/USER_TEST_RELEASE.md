@@ -4,6 +4,8 @@
 
 Die Projektleitung verteilt den vollständigen privaten Gastlink zur Testfassung. Bei einer neuen Veröffentlichung wird der Testalias nach der Prüfung auf die neue Fassung gesetzt. Testpersonen öffnen den Link, wählen «Registrieren» oder melden sich mit ihrem bestehenden zäme-Konto an und können danach einen Haushalt erstellen oder per Einladung beitreten.
 
+Die zweite Testrunde verwendet den geschützten Alias `zaeme-haushaltstest-zaeme1.vercel.app`. Zum Teilen braucht es die vollständige von der Projektleitung privat verteilte Freigabeadresse. Künftige geprüfte Previews diesem Alias zuweisen und denselben Gastlink in einem frischen Browser kontrollieren. Der App-Stand `142b64c` und alle zehn Testbackend-Migrationen sind bereitgestellt. Ohne Vercel-Konto geprüft wurden Start, Registrierung, Wechsel zur Anmeldung, das Manifest und zwei echte Namensabfragen sowie der Fall eines unbekannten Barcodes. [Deploymentverwaltung für die Projektleitung](https://vercel.com/zaeme1/zaeme-m245/91HKRVbwksNMG1apcAqsckFNBRH9)
+
 ## Geschütztes Manifest · 2. Dezember 2026
 
 Beim Test der Version `b91f81c` leitete Vercel den Manifestabruf zur Anmeldung um. Die Korrektur verwendet das bereits vorhandene Zugangscookie. Das im Konsolenbericht genannte Dialogskript stammt von der Vercel-Feedbackleiste. Die Freigabe für das Ersatz-Deployment gilt für die geschützte Preview. [Deployment und Ergebnisse des Hosted-Tests](https://github.com/AnikaA13/zaeme-m245/pull/11)
