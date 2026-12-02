@@ -1,6 +1,7 @@
 /* global caches, indexedDB -- Chromium-Prüfkontext */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createServer } from 'node:http';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { chromium } from 'playwright';
@@ -8,6 +9,47 @@ import { build, preview } from 'vite';
 import { apiFixture } from './api-fixture.mjs';
 import { operationId } from './fixtures.mjs';
 import { api, browserPort, localStatus } from './local.mjs';
+
+test('Manifest einer geschützten Preview mit Zugangscookie laden', async (t) => {
+  const html = await readFile(new URL('../../index.html', import.meta.url));
+  const manifest = await readFile(
+    new URL('../../public/manifest.webmanifest', import.meta.url),
+  );
+  const server = createServer((req, res) => {
+    if (req.url === '/') {
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Set-Cookie': 'preview-test=ok; HttpOnly; SameSite=Lax; Path=/',
+      });
+      return res.end(html);
+    }
+    if (req.url === '/manifest.webmanifest') {
+      if (req.headers.cookie !== 'preview-test=ok') {
+        res.writeHead(403);
+        return res.end();
+      }
+      res.writeHead(200, { 'Content-Type': 'application/manifest+json' });
+      return res.end(manifest);
+    }
+    res.writeHead(404);
+    res.end();
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  assert.equal(
+    (await page.request.get(origin + '/manifest.webmanifest')).status(),
+    403,
+  );
+  await page.goto(origin);
+  const cdp = await page.context().newCDPSession(page);
+  const app = await cdp.send('Page.getAppManifest');
+  assert.deepEqual(app.errors, []);
+  assert.equal(JSON.parse(app.data).name, 'zäme');
+});
 
 test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel', async (t) => {
   const f = apiFixture(t, true);

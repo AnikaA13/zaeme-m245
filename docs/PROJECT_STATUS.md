@@ -1,5 +1,9 @@
 # Projektstand
 
+## Manifest auf der geschützten Preview · 2. Dezember 2026
+
+Chromium holte das Manifest ohne das für die Preview benötigte Zugangscookie. Der lokale Browsertest reproduzierte den Fehler und las das Manifest nach der HTML-Korrektur erfolgreich. Das im Konsolenbericht genannte Dialogskript ist Teil der Vercel-Feedbackleiste. Für die neue geschützte Preview ist diese Leiste ausgeschaltet vorgesehen. Der tatsächliche Hosted-Stand und der Link für Anika stehen im [Release-PR](https://github.com/AnikaA13/zaeme-m245/pull/11).
+
 ## Geschützte Testversion · 1. Dezember 2026
 
 App-Commit `b91f81c` läuft als geschützte Preview. Registrierung und Passwortwiederherstellung mit Rettungscode sind auf HTTPS bestanden. Anika kann nach Freigabe einen privaten Link für dieselbe Bereitstellung ausstellen. Der Geräte- und Teilnehmernachweis ist offen. [Übergabe](review/task011c/SITZUNGSUEBERGABE.md)

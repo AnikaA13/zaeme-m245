@@ -28,7 +28,7 @@ Eine Person wählt **Hinzufügen → Manuell hinzufügen**, erfasst zum Beispiel
 <details>
 <summary>Anika needs to do … · Testlink in Vercel bereitstellen (nur für Anika)</summary>
 
-1. Melde dich bei Vercel an und öffne die [geprüfte Bereitstellung im Projekt zaeme-m245](https://vercel.com/zaeme1/zaeme-m245/5QFdBQj9mQX8XbHbengn69dA4iJx). Kontrolliere die Preview-Adresse `zaeme-m245-dduvjh6tk-zaeme1.vercel.app` und den App-Stand `b91f81c`.
+1. Öffne im [Freigabevermerk zur Manifest-Korrektur](https://github.com/AnikaA13/zaeme-m245/pull/11) den unter **Geprüfte Preview** verlinkten Vercel-Eintrag. Melde dich bei Vercel an. Vergleiche die Deployment-ID mit dem Freigabevermerk. Ein bereits verteilter, auf eine frühere Version festgelegter Testlink öffnet weiterhin diese frühere Version.
 2. Öffne **Share**. Wähle **Anyone with the link** und kopiere mit **Copy Link** den Freigabelink für **dieses Deployment**. Falls Vercel auch einen Link auf den jeweils neuesten Branch-Stand anbietet, wähle die feste Deployment-Version. Der vollständige Freigabelink ist vertraulich. Die Adresse aus der Browserzeile allein öffnet die App für Gäste nicht.
 3. Öffne den kopierten Link in einem privaten Browserfenster ohne Vercel-Anmeldung. Er soll die zäme-Startseite mit **Anmelden** öffnen. Falls eine Vercel-Anmeldung erscheint, prüfe die gewählte Freigabe vor dem Versenden.
 4. Nach der Testfreigabe schickst du jeder vorgesehenen Person **nur den privaten Testlink**, deinen privaten Kontakt für Rückmeldungen und das vereinbarte Testende. Sag einer Person, dass sie den Haushalt erstellt. Die anderen bekommen den Haushaltseinladungscode von ihr. Zugangsdaten für Vercel oder vorbereitete zäme-Konten musst du niemandem geben.
