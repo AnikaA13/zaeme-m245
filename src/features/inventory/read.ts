@@ -35,7 +35,7 @@ export function checked<T>(
   return result.data;
 }
 const columns =
-  'id,household_id,name,description,symbol,quantity,unit,category:assigned_category,location,expiry_date,date_type,barcode,version,reserved_quantity,own_quantity,free_quantity,consumable_quantity';
+  'id,household_id,name,description,symbol,quantity,unit,category:assigned_category,location,expiry_date,date_type,barcode,version,created_at,updated_at,reserved_quantity,own_quantity,free_quantity,consumable_quantity';
 const inventory = (s: Scope) =>
   backend()
     .from('active_inventory')
@@ -201,6 +201,17 @@ export const sorted = (rows: Item[]) =>
       a.name.localeCompare(b.name, 'de-CH') ||
       a.id.localeCompare(b.id),
   );
+/** Kennzeichnet Einträge, die in den letzten 24 Stunden neu oder geändert sind. */
+export function recent(
+  i: { created_at?: string | null; updated_at?: string | null },
+  now: number,
+) {
+  const within = (at?: string | null) => {
+    const time = at ? Date.parse(at) : NaN;
+    return Number.isFinite(time) && now - time < 86400000;
+  };
+  return within(i.created_at) ? 'Neu' : within(i.updated_at) ? 'Geändert' : '';
+}
 export const matches = (name: string, query: string) =>
   name
     .toLocaleLowerCase('de-CH')

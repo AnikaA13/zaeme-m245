@@ -205,7 +205,8 @@ export function validate(
   try {
     name = nameValue(d.name);
   } catch {
-    errors.name = 'Gib einen Produktnamen mit 1 bis 100 Zeichen ein.';
+    errors.name =
+      'Gib einen Produktnamen mit 1 bis 100 Zeichen ein. Erlaubt sind Buchstaben, Ziffern, Leerzeichen und Satzzeichen.';
   }
   try {
     amount = decimal(d.quantity, d.unit);

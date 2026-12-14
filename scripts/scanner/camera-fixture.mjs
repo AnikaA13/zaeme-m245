@@ -5,7 +5,8 @@ import { join } from 'node:path';
 
 export const barcode = '0034000470693';
 
-export async function cameraFixture(partialFrames = 0) {
+/** Balkenfolge des Testcodes: «1» ist ein dunkles Modul. */
+export function barcodeBits() {
   // EAN-13 mit erster Ziffer 0: alle sechs linken Zeichen verwenden L-Parität.
   const left = [
     '0001101',
@@ -22,12 +23,17 @@ export async function cameraFixture(partialFrames = 0) {
   const right = left.map((pattern) =>
     [...pattern].map((bit) => (bit === '1' ? '0' : '1')).join(''),
   );
-  const bits =
+  return (
     '101' +
     [...barcode.slice(1, 7)].map((n) => left[n]).join('') +
     '01010' +
     [...barcode.slice(7)].map((n) => right[n]).join('') +
-    '101';
+    '101'
+  );
+}
+
+export async function cameraFixture(partialFrames = 0) {
+  const bits = barcodeBits();
   const width = 640,
     height = 480;
   const frame = Buffer.alloc(width * height * 1.5, 128);

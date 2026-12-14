@@ -1,4 +1,5 @@
 import type { ScanResult } from './ean';
+import { nativeDetector } from './native';
 import type { createDecoder } from './decoder';
 
 type CameraError =
@@ -11,6 +12,26 @@ type CameraError =
 export type ScannerOutcome = ScanResult | { kind: 'stopped' | CameraError };
 export type ScannerState =
   ScannerOutcome['kind'] | 'idle' | 'requesting' | 'active' | 'unreadable';
+
+export type CameraChoice = { id: string; label: string };
+/** Messwerte für die Scan-Diagnose. Jede Meldung ergänzt die vorherigen. */
+export type ScanInfo = {
+  camera?: string;
+  cameraId?: string;
+  cameras?: CameraChoice[];
+  resolution?: string;
+  autofocus?: boolean;
+  engine?: string;
+  frames?: number;
+  seconds?: number;
+  error?: string;
+  torch?: (on: boolean) => Promise<void>;
+};
+export type ScannerOptions = {
+  deviceId?: string;
+  onInfo?: (info: ScanInfo) => void;
+};
+const rearCamera = /back|rear|rück|environment/i;
 
 let occupied = false;
 function cameraError(error: unknown): CameraError {
@@ -31,7 +52,11 @@ export function startScanner(
   video: HTMLVideoElement,
   signal: AbortSignal,
   onState: (state: ScannerState) => void,
+  { deviceId, onInfo }: ScannerOptions = {},
 ): Promise<ScannerOutcome> {
+  const info = (next: ScanInfo) => {
+    if (!signal.aborted) onInfo?.(next);
+  };
   function immediate(kind: CameraError | 'stopped'): Promise<ScannerOutcome> {
     onState(kind);
     return Promise.resolve({ kind });
@@ -87,13 +112,29 @@ export function startScanner(
           occupied = false;
           return;
         }
-        const granted = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1920 },
-          },
-        });
+        const request = (source: MediaTrackConstraints) =>
+          navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { ...source, width: { ideal: 1920 } },
+          });
+        const rear = { facingMode: { ideal: 'environment' } };
+        let granted: MediaStream;
+        try {
+          granted = await request(
+            deviceId ? { deviceId: { exact: deviceId } } : rear,
+          );
+        } catch (error) {
+          // Eine gemerkte Kamera kann fehlen. Dann gilt wieder die Rückkamera.
+          const name = (error as { name?: string } | null)?.name;
+          if (
+            !deviceId ||
+            done ||
+            (name !== 'OverconstrainedError' && name !== 'NotFoundError')
+          )
+            throw error;
+          info({ error: 'Gewählte Kamera nicht verfügbar' });
+          granted = await request(rear);
+        }
         requesting = false;
         if (done) {
           granted.getTracks().forEach((track) => track.stop());
@@ -119,6 +160,41 @@ export function startScanner(
         const camera = tracks[0];
         const caps = camera.getCapabilities?.() as
           (MediaTrackCapabilities & { focusMode?: string[] }) | undefined;
+        const settings = camera.getSettings?.() ?? {};
+        info({
+          camera: camera.label || 'Ohne Bezeichnung',
+          cameraId: settings.deviceId,
+          resolution:
+            settings.width && settings.height
+              ? settings.width + ' × ' + settings.height
+              : undefined,
+          autofocus: caps?.focusMode
+            ? caps.focusMode.includes('continuous')
+            : undefined,
+          torch:
+            caps && 'torch' in caps && caps.torch
+              ? (on) =>
+                  camera.applyConstraints({
+                    advanced: [{ torch: on } as MediaTrackConstraintSet],
+                  })
+              : undefined,
+        });
+        void navigator.mediaDevices
+          .enumerateDevices?.()
+          .then((devices) => {
+            const all = devices.filter(
+              (device) => device.kind === 'videoinput' && device.deviceId,
+            );
+            const back = all.filter((device) => rearCamera.test(device.label));
+            if (!done)
+              info({
+                cameras: (back.length ? back : all).map((device, index) => ({
+                  id: device.deviceId,
+                  label: device.label || 'Kamera ' + (index + 1),
+                })),
+              });
+          })
+          .catch(() => {});
         if (caps?.focusMode?.includes('continuous')) {
           void camera
             .applyConstraints({
@@ -149,28 +225,58 @@ export function startScanner(
         finish({ kind: 'decode-failure' });
         return;
       }
+      let native = await nativeDetector();
+      if (done) return;
+      const engine = () =>
+        info({ engine: native ? 'Browser-Erkennung und ZXing' : 'ZXing' });
+      engine();
       onState('active');
       const started = performance.now();
+      const seconds = () =>
+        Math.round((performance.now() - started) / 100) / 10;
       let hinted = false;
-      function tick() {
+      let frames = 0;
+      function hit(result: ScanResult) {
+        info({ frames, seconds: seconds() });
+        finish(result);
+      }
+      async function tick() {
         if (done) return;
+        frames++;
+        if (native && video.readyState >= 2) {
+          try {
+            const barcode = await native(video);
+            if (barcode) {
+              hit({ kind: 'detected', barcode });
+              return;
+            }
+          } catch {
+            // Manche Geräte melden die Erkennung an, ohne sie auszuführen.
+            native = null;
+            info({ error: 'Browser-Erkennung ausgefallen' });
+            engine();
+          }
+          if (done) return;
+        }
         try {
           const result = decode(video);
           if (result) {
-            finish(result);
+            hit(result);
             return;
           }
         } catch {
+          info({ frames, seconds: seconds(), error: 'ZXing-Fehler' });
           finish({ kind: 'decode-failure' });
           return;
         }
+        if (frames % 10 === 0) info({ frames, seconds: seconds() });
         if (!hinted && performance.now() - started >= 3000) {
           hinted = true;
           onState('unreadable');
         }
-        if (!done) timer = window.setTimeout(tick, 100);
+        if (!done) timer = window.setTimeout(() => void tick(), 100);
       }
-      tick();
+      void tick();
     }
     void run();
   });

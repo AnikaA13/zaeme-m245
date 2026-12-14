@@ -1,5 +1,13 @@
 # Technische Entscheidungen
 
+## Massnahmen aus dem Haushaltstest · 14. Dezember 2026
+
+- **Rückgängig ohne neue Serverfunktion.** Nach einem Teilverbrauch liest der Client die Charge neu und schreibt die frühere Menge über `edit_item` mit der aktuellen Version. Weicht der Bestand vom erwarteten Rest ab, wird nichts geschrieben. Nach einem Vollverbrauch legt `create_item` einen neuen Eintrag mit denselben Angaben an, weil verbrauchte Chargen nicht reaktiviert werden. Damit bleibt die Datenbank vor dem Pitch unverändert. Eigene Reservierungen werden nicht wiederhergestellt.
+- **Scanhilfe statt Technik auf dem Hauptbildschirm.** Testpersonen können nicht beurteilen, welche Kamera oder Erkennung die richtige ist. Der Scanbildschirm bleibt deshalb auf Kamerabild, Hinweis und «Manuell hinzufügen» beschränkt. Auswege erscheinen erst nach fünf Sekunden ohne Treffer, bei einem Kamerafehler oder auf Wunsch. Wichtigster Ausweg ist das Foto über die Kamera-App des Handys, weil sie Objektivwahl, Schärfe und Licht geräteeigen löst und auch ohne Kamerafreigabe im Browser funktioniert.
+- **Technische Angaben auf dem Gerät.** Die Messwerte werden nicht übertragen oder gespeichert. Sie stehen eingeklappt in der Scanhilfe und werden von der Testperson selbst kopiert. Sie enthalten Browserkennung und Kamerabezeichnung, aber keine Konto- oder Haushaltsdaten.
+- **Zwei Erkennungswege.** Wo der Browser `BarcodeDetector` für EAN-13 anbietet, läuft er vor ZXing. Fällt er aus, liest ZXing allein weiter. Die Hauptkamera lässt sich auf Geräten mit mehreren Rückkameras nicht zuverlässig bestimmen. zäme wechselt deshalb nicht selbst, sondern bietet «Andere Kamera ausprobieren» in der Scanhilfe an und merkt sich die Kamera erst nach einem gelungenen Scan. Meldet die aktive Kamera keinen Autofokus, öffnet sich die Hilfe sofort mit diesem Hinweis.
+- **Neu und geändert.** Die Kennzeichnung verwendet `created_at` und `updated_at` der bestehenden Lesesicht und ein festes Fenster von 24 Stunden. Ein gelesen-Status pro Person wird nicht gespeichert.
+
 ## Entfernbare Vorgaben · 2. Dezember 2026
 
 Welche Vorgaben aktiv sind, wird im Haushalt gespeichert. Eine erneut eingetragene Vorgabe erhält ihre ursprüngliche Schreibweise. Wenn «Sonstiges» entfernt ist, startet die Erfassung ohne Kategorie. Eine leere Kategorie wird als NULL gespeichert. Die bisherige Lesespalte liefert älteren Clients weiterhin eine darstellbare Bezeichnung. Neue Clients lesen die tatsächliche Zuordnung über `assigned_category`. Entfernte Namen bleiben in historischen Chargen erhalten.

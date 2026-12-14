@@ -17,6 +17,7 @@ import {
 import { ReadFailure, Status } from './List';
 import { useResource, useToday } from './resource';
 import { useWrite } from './writes';
+import { offerUndo } from './undo';
 import { FlowError } from '../../lib/operations/protocol';
 
 function AmountForm({
@@ -81,6 +82,16 @@ function AmountForm({
       else if (millis(n) === millis(item.quantity) && confirmed === undefined)
         setFull({ version: item.version, amount: n });
       else {
+        const done =
+          q(n) +
+          ' ' +
+          item.name +
+          (remove ? ' aus dem Bestand entfernt. ' : ' verbraucht. ') +
+          (confirmed !== undefined
+            ? 'Der Eintrag ist aufgebraucht.'
+            : 'Noch ' +
+              q(fromMillis(millis(item.quantity) - millis(n))) +
+              ' im Vorrat.');
         void write.submit(
           'consume_item',
           {
@@ -91,8 +102,11 @@ function AmountForm({
             ...(confirmed === undefined ? {} : { confirmed_v: confirmed }),
           },
           item.name,
-          q(n) + ' aus dem Vorrat entfernt.',
-          () => void nav(confirmed !== undefined ? '/inventory' : back),
+          done,
+          () => {
+            offerUndo(item, n, done);
+            void nav(confirmed !== undefined ? '/inventory' : back);
+          },
           changed,
         );
       }
@@ -100,11 +114,17 @@ function AmountForm({
       setError(e instanceof Error ? e.message : 'Prüfe die Menge.');
     }
   }
-  let remaining = '';
+  let remaining = '',
+    entered = '';
   try {
     const n = decimal(amount, item.unit, reserve);
-    if (!reserve && millis(n) <= millis(item.consumable_quantity))
-      remaining = q(fromMillis(millis(item.quantity) - millis(n)));
+    if (!reserve && millis(n) <= millis(item.consumable_quantity)) {
+      entered = q(n);
+      remaining =
+        millis(n) === millis(item.quantity)
+          ? ''
+          : q(fromMillis(millis(item.quantity) - millis(n)));
+    }
   } catch {
     /* Eingabe noch unvollständig. */
   }
@@ -165,7 +185,19 @@ function AmountForm({
         {reserve ? (
           <p>Maximal für dich reservierbar · {q(item.consumable_quantity)}</p>
         ) : (
-          remaining && <p>Danach im Vorrat · {remaining}</p>
+          entered && (
+            <p className="consume-summary">
+              {remove ? 'Du entfernst ' : 'Du verbrauchst '}
+              <strong>{entered}</strong>.{' '}
+              {remaining ? (
+                <>
+                  Danach bleiben <strong>{remaining}</strong> im Vorrat.
+                </>
+              ) : (
+                'Danach ist der Eintrag aufgebraucht.'
+              )}
+            </p>
+          )
         )}
         {(error || write.message || conflict) && (
           <p role="alert">{error || write.message || conflict}</p>
@@ -173,7 +205,11 @@ function AmountForm({
         <button
           disabled={stale || blocked || (!reserve && !item.consumable_quantity)}
         >
-          {reserve ? 'Reservierung speichern' : verb}
+          {reserve
+            ? 'Reservierung speichern'
+            : entered
+              ? entered + (remove ? ' aus Bestand entfernen' : ' verbrauchen')
+              : verb}
         </button>
       </form>
       {stale && (

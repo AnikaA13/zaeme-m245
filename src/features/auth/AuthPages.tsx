@@ -7,7 +7,7 @@ import { activeScope } from './session';
 import { intent } from './intent';
 import {
   canonicalUsername,
-  usernamePattern,
+  usernameError,
   newRecoveryCode,
   normalizeCode,
   authIdentifier,
@@ -44,7 +44,9 @@ async function changeAccount(
   if (result.code === 'code')
     throw new FormError('Benutzername oder Rettungscode stimmen nicht.');
   if (response.status === 400)
-    throw new FormError('Prüfe Benutzername, Passwort und Rettungscode.');
+    throw new FormError(
+      'Die Angaben wurden nicht angenommen. Prüfe den Benutzernamen (3 bis 32 Zeichen: a–z, 0–9, Bindestrich, Unterstrich), das Passwort (mindestens acht Zeichen) und den Rettungscode.',
+    );
   throw new FormError(retry);
 }
 
@@ -66,10 +68,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
   async function submit() {
     const scope = activeScope();
     const username = canonicalUsername(name);
-    if (!usernamePattern.test(username))
-      throw new FormError(
-        'Verwende 3 bis 32 Zeichen aus a–z, 0–9, Bindestrich oder Unterstrich. Beginne mit einem Buchstaben oder einer Ziffer.',
-      );
+    const invalid = usernameError(name);
+    if (invalid) throw new FormError(invalid);
     if (mode !== 'login') {
       if (password !== confirmation)
         throw new FormError('Die Passwörter stimmen nicht überein.');
@@ -78,7 +78,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
         new TextEncoder().encode(password).length > 72
       )
         throw new FormError(
-          'Verwende mindestens acht Zeichen und höchstens 72 Bytes für dein Passwort.',
+          'Passwort: Verwende mindestens acht Zeichen. Sehr lange Passwörter mit mehr als 72 Bytes sind nicht möglich.',
         );
       if (recovering && !/^[a-f0-9]{40}$/.test(normalizeCode(oldCode)))
         throw new FormError('Gib deinen vollständigen Rettungscode ein.');
@@ -134,8 +134,9 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' | 'forgot' }) {
         </label>
         {creating && (
           <p>
-            3–32 Zeichen aus a–z, 0–9, Bindestrich und Unterstrich. Gross- und
-            Kleinschreibung spielen keine Rolle.
+            3–32 Zeichen: Buchstaben a–z ohne Umlaute, Ziffern 0–9, Bindestrich
+            und Unterstrich. Keine Leerzeichen. Gross- und Kleinschreibung
+            spielen keine Rolle.
           </p>
         )}
         {recovering && (

@@ -280,14 +280,14 @@ export async function shoppingSync({
     ]);
     await link(a, 'Auf Einkaufsliste setzen').click();
     assert.equal(
-      await a.getByLabel('Name', { exact: true }).inputValue(),
+      await a.getByLabel('Produktname', { exact: true }).inputValue(),
       renamed,
     );
     assert.equal(await a.getByLabel('Menge (optional)').inputValue(), '');
     await link(a, 'Abbrechen').click();
     assert.equal(new URL(a.url()).pathname, detail());
     await link(a, 'Auf Einkaufsliste setzen').click();
-    await a.getByLabel('Name', { exact: true }).fill(wish);
+    await a.getByLabel('Produktname', { exact: true }).fill(wish);
     await a.getByLabel('Menge (optional)').fill('0,125');
     await button(a, 'Speichern').click();
     await a
@@ -367,7 +367,7 @@ export async function shoppingSync({
     assert.ok(!signals.get(d).includes(h), 'Fremdhaushalt bleibt isoliert');
     await button(b, 'Aktionen für ' + wish).click();
     await link(b, wish + ' bearbeiten').click();
-    await b.getByLabel('Name', { exact: true }).fill('Eigener Entwurf');
+    await b.getByLabel('Produktname', { exact: true }).fill('Eigener Entwurf');
     await b.evaluate(async () => {
       const { backend } = await import('/src/lib/supabase/client.ts');
       const { error } = await backend().auth.refreshSession();
@@ -375,12 +375,12 @@ export async function shoppingSync({
     });
     await ready(b);
     assert.equal(
-      await b.getByLabel('Name', { exact: true }).inputValue(),
+      await b.getByLabel('Produktname', { exact: true }).inputValue(),
       'Eigener Entwurf',
     );
     await button(a, 'Aktionen für ' + wish).click();
     await link(a, wish + ' bearbeiten').click();
-    await a.getByLabel('Name', { exact: true }).fill('Aprikosen neu');
+    await a.getByLabel('Produktname', { exact: true }).fill('Aprikosen neu');
     await measured(
       'Einkauf bearbeiten',
       a,
@@ -390,7 +390,7 @@ export async function shoppingSync({
     );
     await button(b, 'Aktuellen Stand als Grundlage verwenden').waitFor();
     assert.equal(
-      await b.getByLabel('Name', { exact: true }).inputValue(),
+      await b.getByLabel('Produktname', { exact: true }).inputValue(),
       'Eigener Entwurf',
     );
     assert.ok(await button(b, 'Speichern').isDisabled());
@@ -423,7 +423,7 @@ export async function shoppingSync({
     '009B · Unklare Einkaufsanlage und identischer Wiederholungsauftrag',
     async () => {
       await link(a, 'Eintrag hinzufügen').click();
-      await a.getByLabel('Name', { exact: true }).fill('Lauch');
+      await a.getByLabel('Produktname', { exact: true }).fill('Lauch');
       let original;
       await a.route(
         '**/rpc/create_shopping',
@@ -437,7 +437,9 @@ export async function shoppingSync({
       );
       await button(a, 'Speichern').click();
       await button(a, 'Ursprüngliche Anfrage identisch wiederholen').waitFor();
-      await a.getByLabel('Name', { exact: true }).fill('Anderer Entwurf');
+      await a
+        .getByLabel('Produktname', { exact: true })
+        .fill('Anderer Entwurf');
       assert.ok(await button(a, 'Speichern').isDisabled());
       const replay = a.waitForRequest((r) =>
         r.url().endsWith('/rpc/create_shopping'),
