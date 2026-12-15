@@ -120,7 +120,9 @@ export async function coreInventory({ a, b, step, layout, origin }) {
       await go(a, '/');
       await a.locator('.stock-list li').nth(2).waitFor();
       assert.deepEqual(
-        await a.locator('.stock-list strong').allTextContents(),
+        await a
+          .locator('.stock-list strong')
+          .evaluateAll((names) => names.map((n) => n.firstChild.textContent)),
         ['Joghurt', 'Joghurt', 'Birnen'],
       );
       await screenshot(a, 'start');

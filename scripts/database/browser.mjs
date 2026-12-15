@@ -316,10 +316,7 @@ try {
         release.resolve();
       }
       await finished.promise;
-      assert.equal(
-        await tab.getByText(fixture.name, { exact: true }).count(),
-        0,
-      );
+      assert.equal(await tab.getByText(fixture.name).count(), 0);
       await tab.context().close();
     },
   );

@@ -37,10 +37,13 @@ export async function shoppingSync({
   const go = (p, path) => p.goto(origin + path);
   const button = (p, name) => p.getByRole('button', { name, exact: true });
   const link = (p, name) => p.getByRole('link', { name, exact: true });
+  // Im Produktnamen steht bei jungen Einträgen zusätzlich die Kennzeichnung.
   const row = (p, name) =>
-    p
-      .locator('.stock-list li')
-      .filter({ has: p.getByText(name, { exact: true }) });
+    p.locator('.stock-list li').filter({
+      has: p.locator('strong', {
+        hasText: new RegExp('^' + name + '(?:Neu|Geändert)?$'),
+      }),
+    });
   const box = (p, name, checked) =>
     p.getByRole('checkbox', { name, exact: true, checked });
   async function measured(label, writer, rpc, act, visible) {
