@@ -120,7 +120,9 @@ export async function coreInventory({ a, b, step, layout, origin }) {
       await go(a, '/');
       await a.locator('.stock-list li').nth(2).waitFor();
       assert.deepEqual(
-        await a.locator('.stock-list strong').allTextContents(),
+        await a
+          .locator('.stock-list strong')
+          .evaluateAll((names) => names.map((n) => n.firstChild.textContent)),
         ['Joghurt', 'Joghurt', 'Birnen'],
       );
       await screenshot(a, 'start');
@@ -142,7 +144,7 @@ export async function coreInventory({ a, b, step, layout, origin }) {
       await link(a, 'Aus Bestand entfernen').waitFor();
       await link(a, 'Zurück zum Vorrat').click();
       assert.equal(await label(a, 'Produktname suchen').inputValue(), 'JOG');
-      await button(a, 'Suche und Filter zurücksetzen').click();
+      await button(a, 'Alle zurücksetzen').click();
       await screenshot(a, 'vorrat');
       await layout(a);
       for (const width of [320, 1280]) {
@@ -222,7 +224,7 @@ export async function coreInventory({ a, b, step, layout, origin }) {
     await a.getByText(/reicht der für dich/).waitFor();
     assert.equal(stored().quantity, 6);
     await label(a, 'Menge (Stück)').fill('2');
-    await button(a, 'Verbrauchen').click();
+    await button(a, '2 Stück verbrauchen').click();
     await heading(a, 'Haferflocken fein');
     assert.equal(stored().quantity, 4);
     await detail(b, '/reserve');

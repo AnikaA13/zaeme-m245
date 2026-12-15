@@ -154,9 +154,7 @@ test('Mobile Haushaltsabläufe mit zwei angemeldeten Mitgliedern', async (t) => 
   await page.locator('.product-row').click();
   await page.goBack();
   await page.getByRole('link', { name: /Haferflocken/ }).waitFor();
-  await page
-    .getByRole('button', { name: 'Suche und Filter zurücksetzen' })
-    .click();
+  await page.getByRole('button', { name: 'Alle zurücksetzen' }).click();
   await page.getByRole('link', { name: /Naturjoghurt/ }).click();
   await page.getByText('Nature, ohne Zuckerzusatz.').waitFor();
   await page.getByRole('link', { name: 'Bearbeiten', exact: true }).click();

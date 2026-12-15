@@ -8,7 +8,7 @@ import {
 import { Link, useLocation } from 'react-router';
 import { CaptureActions } from '../capture/CaptureActions';
 import { Glyph } from '../../components/ui/Glyph';
-import { StockRow } from './StockRow';
+import { Fresh, StockRow } from './StockRow';
 import { ProductIcon } from './ProductIcon';
 import { activeScope, snapshot } from '../auth/session';
 import { FlowError } from '../../lib/operations/protocol';
@@ -25,6 +25,7 @@ import {
   matches,
   readInventory,
   readOwners,
+  recent,
   sorted,
   type Item,
   type Scope,
@@ -94,11 +95,13 @@ function Rows({
   inLocation = false,
   days,
   day,
+  now,
 }: {
   groups: Item[][];
   inLocation?: boolean;
   days: number;
   day: string;
+  now: number;
 }) {
   const [expanded] = useState(() => {
     const scope = activeScope().signal;
@@ -136,6 +139,7 @@ function Rows({
       showLocation={!inLocation}
       day={day}
       days={days}
+      now={now}
     />
   );
   return (
@@ -143,6 +147,11 @@ function Rows({
       <ul className="stock-list">
         {groups.map((batch) => {
           const first = batch[0];
+          const change = batch.some((i) => recent(i, now) === 'Neu')
+            ? 'Neu'
+            : batch.some((i) => recent(i, now))
+              ? 'Geändert'
+              : '';
           return (
             <li key={first.id}>
               {batch.length === 1 ? (
@@ -159,7 +168,10 @@ function Rows({
                   <summary>
                     <ProductIcon name={first.name} symbol={first.symbol} />
                     <span>
-                      <strong>{first.name}</strong>
+                      <strong>
+                        {first.name}
+                        {change && <Fresh kind={change} />}
+                      </strong>
                       <small>
                         {quantity(
                           fromMillis(
@@ -202,6 +214,7 @@ const filterLabels = {
   soon: 'Bald ablaufend',
   overdue: 'Datum überschritten',
   reserved: 'Reserviert',
+  recent: 'Neu oder geändert',
   missing: 'Ohne Ablaufdatum',
 };
 type Filter = keyof typeof filterLabels;
@@ -247,6 +260,7 @@ export function InventoryList({
   });
   const [view, setView] = useState({ ...prefs });
   const [open, setOpen] = useState(false);
+  const [now] = useState(() => Date.now());
   const day = useToday(),
     list = useResource(overview ? 'start' : 'list', readInventory);
   const all = useMemo(() => sorted(list.data ?? []), [list.data]);
@@ -277,13 +291,15 @@ export function InventoryList({
                 return status.kind === 'overdue';
               case 'reserved':
                 return i.reserved_quantity > 0;
+              case 'recent':
+                return !!recent(i, now);
               case 'missing':
                 return !i.expiry_date;
               default:
                 return true;
             }
           }),
-    [all, warnings, day, days, overview, view],
+    [all, warnings, day, days, overview, view, now],
   );
   const grouped = useMemo(
     () => groupItems(found, !overview),
@@ -339,6 +355,14 @@ export function InventoryList({
   }
   const date = new Date(day + 'T12:00:00Z');
   const active = view.filter !== 'all' || !!view.place || !!view.category;
+  const chips: [label: string, clear: Partial<Prefs>][] = [];
+  if (view.query.trim())
+    chips.push(['Suche: ' + view.query.trim(), { query: '' }]);
+  if (view.filter !== 'all')
+    chips.push(['Status: ' + filterLabels[view.filter], { filter: 'all' }]);
+  if (view.place) chips.push(['Lagerort: ' + view.place, { place: '' }]);
+  if (view.category)
+    chips.push(['Kategorie: ' + view.category, { category: '' }]);
   const warningLink = (
     <Link
       className="context-action"
@@ -405,6 +429,37 @@ export function InventoryList({
             <Glyph name="filter" size={18} />
             Filter
           </button>
+        </div>
+      )}
+      {!overview && chips.length > 0 && (
+        <div className="active-filters" role="group" aria-label="Aktive Filter">
+          {chips.map(([label, clear]) => (
+            <button
+              key={label}
+              type="button"
+              className="filter-chip"
+              aria-label={label + ' entfernen'}
+              onClick={() => change(clear)}
+            >
+              {label}
+              <Glyph name="close" size={13} />
+            </button>
+          ))}
+          <button
+            type="button"
+            className="context-action"
+            onClick={() =>
+              change({ query: '', filter: 'all', place: '', category: '' })
+            }
+          >
+            Alle zurücksetzen
+          </button>
+          {loaded && (
+            <p role="status">
+              {found.length} von {all.length}{' '}
+              {all.length === 1 ? 'Eintrag' : 'Einträgen'} angezeigt
+            </p>
+          )}
         </div>
       )}
       {!overview && open && (
@@ -528,12 +583,6 @@ export function InventoryList({
                 )}
               </div>
             )}
-            {!overview && view.category && (
-              <span className="sort-note">{view.category}</span>
-            )}
-            {!overview && view.place && (
-              <span className="sort-note">{view.place}</span>
-            )}
             {grouped.length ? (
               sections.map(({ place, groups }) => (
                 <section
@@ -548,6 +597,7 @@ export function InventoryList({
                     </div>
                   )}
                   <Rows
+                    now={now}
                     groups={groups}
                     inLocation={byPlace}
                     days={days}
@@ -574,16 +624,6 @@ export function InventoryList({
                 {missing} Lebensmittel ohne Ablaufdatum
                 <Glyph name="next" size={15} />
               </Link>
-            )}
-            {!overview && (active || view.query) && (
-              <button
-                className="context-action"
-                onClick={() =>
-                  change({ query: '', filter: 'all', place: '', category: '' })
-                }
-              >
-                Suche und Filter zurücksetzen
-              </button>
             )}
             {!overview && grouped.length > view.limit && (
               <button

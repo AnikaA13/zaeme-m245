@@ -415,7 +415,7 @@ test('Haushaltsname, eigene Vorratsauswahl und Produktsymbol über zwei Sitzunge
     ['Brot', 'Coop'],
   ]) {
     await page.getByRole('link', { name: 'Eintrag hinzufügen' }).click();
-    await page.getByLabel('Name', { exact: true }).fill(name);
+    await page.getByLabel('Produktname', { exact: true }).fill(name);
     await page.getByLabel('Supermarkt (optional)').fill(store);
     await page.getByRole('button', { name: 'Speichern', exact: true }).click();
     await page.getByRole('checkbox', { name, exact: true }).waitFor();

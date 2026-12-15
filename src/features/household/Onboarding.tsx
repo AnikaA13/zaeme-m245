@@ -25,13 +25,13 @@ export function ProfileForm({ account }: { account: Account }) {
           const home = account.home;
           const scope = activeScope();
           const receipt = await mutate('save_profile', {
-            name: nameValue(name),
+            name: nameValue(name, 'Anzeigename'),
             v: base?.version ?? 0,
             ...(home ? { h: home.id, g: home.g } : {}),
           });
           if (!scope.signal.aborted && receipt.version) {
             setBase({
-              display_name: nameValue(name),
+              display_name: nameValue(name, 'Anzeigename'),
               version: receipt.version,
             });
             announce('Dein Anzeigename ist gespeichert.');
@@ -70,7 +70,9 @@ export function CreatePage() {
       <Form
         submit={() =>
           void action.run(async () => {
-            await mutate('create_household', { name: nameValue(name) });
+            await mutate('create_household', {
+              name: nameValue(name, 'Haushaltsname'),
+            });
           })
         }
       >

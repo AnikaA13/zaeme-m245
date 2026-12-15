@@ -29,10 +29,10 @@ export function ShoppingForm({
   function save() {
     if (stale || invalidVersion) return;
     try {
-      const validName = nameValue(name);
+      const validName = nameValue(name, 'Produktname');
       if (Boolean(amount) !== Boolean(unit))
         throw new Error(
-          'Gib Menge und Einheit zusammen an oder lasse beide Felder leer.',
+          'Menge und Einheit: Gib beide zusammen an oder lasse beide Felder leer.',
         );
       const fields = {
         name: validName,
@@ -79,10 +79,12 @@ export function ShoppingForm({
         }}
       >
         <label>
-          Name
+          Produktname
           <input
             value={name}
             required
+            maxLength={100}
+            aria-invalid={error.startsWith('Produktname')}
             onChange={(e) => setName(e.target.value)}
           />
         </label>

@@ -1,9 +1,16 @@
 import type { CompositeTypes } from '../../database.types';
 export class FormError extends Error {}
-export function nameValue(input: string) {
+/** Mit `field` nennt die Meldung das betroffene Feld und die zulässigen Zeichen. */
+export function nameValue(input: string, field?: string) {
   const name = input.replace(/^[\s\u0085]+|[\s\u0085]+$/gu, '');
   if (!name || [...name].length > 100 || name.includes('\0'))
-    throw new FormError('Gib einen Namen mit 1 bis 100 Zeichen ein.');
+    throw new FormError(
+      field
+        ? field +
+            (name ? ' ist zu lang.' : ' fehlt.') +
+            ' Erlaubt sind 1 bis 100 Zeichen: Buchstaben, Ziffern, Leerzeichen und Satzzeichen.'
+        : 'Gib einen Namen mit 1 bis 100 Zeichen ein.',
+    );
   return name;
 }
 export function passwordValid(value: string) {

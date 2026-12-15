@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## 14. Dezember 2026 · Massnahmen aus dem Haushaltstest
+
+Seit dem 14. Dezember 2026 zeigt der Testalias auf diese Fassung (App-Commit `ba95e10`, keine Migration).
+
+- Scan: ruhiger Scanbildschirm mit Auswegen bei Bedarf unter «Scan klappt nicht?»: «Barcode fotografieren» über die Kamera-App des Handys, «Nummer eintippen», «Andere Kamera ausprobieren». Die Kamera eines gelungenen Scans wird gemerkt. «Licht» als Schalter auf dem Kamerabild. Barcode-Erkennung des Browsers zusätzlich zu ZXing. Kopierbare technische Angaben für das Projektteam.
+- Vorrat: aktive Suche und Filter als entfernbare Marken mit «Alle zurücksetzen» und Trefferzahl. Kennzeichnung «Neu» und «Geändert» für 24 Stunden, Statusfilter «Neu oder geändert». «Alle zurücksetzen» ersetzt «Suche und Filter zurücksetzen».
+- Verbrauch: Menge und Restbestand auf der Schaltfläche, im Hinweis und in der Bestätigung. «Rückgängig» während 20 Sekunden.
+- Texte: «Produktname» in der Einkaufsliste. Fehlermeldungen zu Produktname, Anzeigename, Haushaltsname, Benutzername, Passwort und Barcode nennen Feld und zulässige Zeichen.
+
 ## Ergänzung zur zweiten Testrunde
 
 Auch vorgegebene Lagerorte und Kategorien lassen sich pro Haushalt entfernen und erneut hinzufügen. Belegte Werte sind weiterhin geschützt. Die sichtbaren Marken sind einheitlich kompakt und enthalten das Entfernen-Symbol. Beim Verbrauchen, Reservieren und Bearbeiten haben die Aktionen einen gemeinsamen vertikalen Abstand, auch vor Trennlinien.

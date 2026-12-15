@@ -25,6 +25,7 @@ import { ShoppingPage } from '../features/shopping/ShoppingPage';
 import { ShoppingForm } from '../features/shopping/ShoppingForm';
 import { HouseholdSync } from '../features/household/HouseholdSync';
 import { PendingWrites } from '../features/inventory/writes';
+import { UndoConsume } from '../features/inventory/undo';
 import {
   CaptureSelection,
   ScannerLoading,
@@ -221,7 +222,7 @@ export function Application() {
           eine Verbindung.
         </p>
       )}
-      {state.notice && (
+      {state.notice ? (
         <div className="snackbar">
           <span role="status">{state.notice}</span>
           <button
@@ -232,6 +233,8 @@ export function Application() {
             ×
           </button>
         </div>
+      ) : (
+        user && account?.home && <UndoConsume />
       )}
       {page()}
       {user && account?.home && <Navigation />}

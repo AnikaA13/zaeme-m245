@@ -9,6 +9,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest';
 import { ProductForm } from '../capture/ProductForm';
 import { Detail } from './Detail';
+import { offerUndo, UndoConsume } from './undo';
 import * as auth from '../auth/session';
 import * as rpc from '../../lib/operations/rpc';
 import * as reads from './read';
@@ -29,6 +30,8 @@ const item: reads.Item = {
   symbol: null,
   location: null,
   version: 1,
+  created_at: '2026-01-01T00:00:00Z',
+  updated_at: '2026-01-01T00:00:00Z',
   reserved_quantity: 0,
   own_quantity: 0,
   free_quantity: 1,
@@ -161,12 +164,12 @@ it('bindet auch ein Einzelstück an einen separaten bestätigten Vollverbrauch',
       <Detail id={item.id} action="consume" days={3} />
     </MemoryRouter>,
   );
-  await screen.findByRole('button', { name: 'Verbrauchen' });
-  fireEvent.click(button('Verbrauchen'));
+  await screen.findByRole('button', { name: '1 Stück verbrauchen' });
+  fireEvent.click(button('1 Stück verbrauchen'));
   expect(screen.getByRole('dialog')).toBeVisible();
   fireEvent.click(button('Abbrechen'));
   expect(mutation).not.toHaveBeenCalled();
-  fireEvent.click(button('Verbrauchen'));
+  fireEvent.click(button('1 Stück verbrauchen'));
   row = {
     ...item,
     version: 2,
@@ -177,9 +180,9 @@ it('bindet auch ein Einzelstück an einen separaten bestätigten Vollverbrauch',
   act(invalidateInventory);
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   expect(mutation).not.toHaveBeenCalled();
-  expect(button('Verbrauchen')).toBeDisabled();
+  expect(button('1 Stück verbrauchen')).toBeDisabled();
   fireEvent.click(button('Aktuellen Stand übernehmen'));
-  fireEvent.click(button('Verbrauchen'));
+  fireEvent.click(button('1 Stück verbrauchen'));
   await waitFor(() =>
     expect(mutation).toHaveBeenCalledWith('consume_item', {
       h: 'haus',
@@ -190,4 +193,44 @@ it('bindet auch ein Einzelstück an einen separaten bestätigten Vollverbrauch',
       confirm_full: false,
     }),
   );
+});
+it('macht einen Teilverbrauch nur bei unverändertem Bestand rückgängig', async () => {
+  const before = { ...item, quantity: 3, free_quantity: 3 };
+  let row = { ...before, quantity: 2, version: 2 };
+  vi.spyOn(reads, 'readItem').mockImplementation(async () => row);
+  const mutation = vi.spyOn(rpc, 'mutate').mockResolvedValue(receipt);
+  const notice = vi.spyOn(auth, 'announce');
+  render(<UndoConsume />);
+  const text = '1 Stück Birne verbraucht. Noch 2 Stück im Vorrat.';
+  act(() => offerUndo(before, '1', text));
+  expect(screen.getByRole('status')).toHaveTextContent(text);
+  fireEvent.click(button('Rückgängig'));
+  await waitFor(() =>
+    expect(mutation).toHaveBeenCalledWith(
+      'edit_item',
+      expect.objectContaining({
+        id: item.id,
+        v: 2,
+        ack: false,
+        fields: expect.objectContaining({ name: 'Birne', quantity: '3' }),
+      }),
+    ),
+  );
+  await waitFor(() =>
+    expect(notice).toHaveBeenCalledWith(
+      'Verbrauch rückgängig gemacht. Wieder 3 Stück Birne im Vorrat.',
+      true,
+    ),
+  );
+  expect(screen.queryByRole('button', { name: 'Rückgängig' })).toBeNull();
+  mutation.mockClear();
+  row = { ...row, quantity: 1, version: 3 };
+  act(() => offerUndo(before, '1', text));
+  fireEvent.click(button('Rückgängig'));
+  await waitFor(() =>
+    expect(notice).toHaveBeenCalledWith(
+      expect.stringContaining('Der Bestand wurde inzwischen geändert'),
+    ),
+  );
+  expect(mutation).not.toHaveBeenCalled();
 });

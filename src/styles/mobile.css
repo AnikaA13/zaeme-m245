@@ -808,3 +808,169 @@ button.catalog-toggle[aria-expanded='true'] {
 .row-actions {
   flex-wrap: wrap;
 }
+
+/* Rückmeldungen aus dem Haushaltstest */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: -12px;
+}
+.active-filters [role='status'] {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-purple);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--color-violet-dark);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.fresh {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--neutral-bg);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.fresh.new {
+  background: var(--color-mint);
+  color: var(--color-violet-dark);
+}
+.consume-summary {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.snackbar .undo {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-mint);
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.scan-light {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: #1c1840b3;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.scan-light[aria-pressed='true'] {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+  color: var(--color-violet-dark);
+}
+.scan-help-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.scan-help {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.scan-help h2,
+.scan-help p {
+  margin: 0;
+}
+.scan-help h2 {
+  font-size: 1rem;
+}
+.scan-help button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.scan-help form {
+  display: grid;
+  gap: 12px;
+}
+.scan-help-note,
+.scan-technical {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.scan-help-note {
+  margin-top: -6px;
+}
+.scan-photo-input {
+  display: none !important;
+}
+.scan-technical summary {
+  min-height: 44px;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.scan-technical[open] summary svg {
+  transform: rotate(180deg);
+}
+.scan-technical button {
+  justify-self: start;
+}
+.scan-technical[open] {
+  display: grid;
+  gap: 10px;
+}
+.scan-technical h3 {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.scan-technical dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.scan-technical dl div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 8px;
+}
+.scan-technical dt {
+  font-weight: 650;
+}
+.scan-technical dd {
+  margin: 0;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

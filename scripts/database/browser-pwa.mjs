@@ -140,7 +140,9 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
     .getByRole('heading', { name: 'Lebensmittel hinzugefügt' })
     .waitFor();
   await page.goto(origin + '/inventory');
-  await page.getByText('PWA-Prüfcharge', { exact: true }).waitFor();
+  await page
+    .locator('.stock-list strong', { hasText: 'PWA-Prüfcharge' })
+    .waitFor();
   await page.goto(origin + '/shopping');
   await page.getByText('Keine offenen Einkaufseinträge.').waitFor();
   await page.goto(origin + '/household');
@@ -218,7 +220,9 @@ test('011B · Produktionsbuild, private Sitzung, Offline-Start und Workerwechsel
   await page.context().setOffline(false);
   await page.getByRole('link', { name: 'Erneut öffnen' }).click();
   await page.getByRole('link', { name: 'Vorrat', exact: true }).click();
-  await page.getByText('PWA-Prüfcharge', { exact: true }).waitFor();
+  await page
+    .locator('.stock-list strong', { hasText: 'PWA-Prüfcharge' })
+    .waitFor();
   await page.goto(origin + '/household');
   await page.getByRole('button', { name: 'Abmelden' }).click();
   await page.getByText('Du bist auf diesem Gerät abgemeldet.').waitFor();
